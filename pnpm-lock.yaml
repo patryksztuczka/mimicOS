@@ -295,6 +295,9 @@ importers:
       '@mediapipe/tasks-vision':
         specifier: 1.4.0
         version: 1.4.0
+      '@mimic-os/client-runtime':
+        specifier: workspace:*
+        version: link:../client-runtime
       '@mimic-os/domain':
         specifier: workspace:*
         version: link:../domain
