@@ -13,6 +13,22 @@ The first start takes a few seconds while the pose model and the knight load. Le
 
 The picture stays on your machine. Capture records nothing and sends nothing.
 
+## Choose a camera
+
+**Camera** lists the cameras your system offers: the built-in one, a webcam, an iPhone that your Mac uses as a camera. **System default** leaves the choice to your browser or system.
+
+Until you have allowed the camera once, your browser keeps the cameras' names back. The list then holds only **System default**, or it numbers the cameras as **Camera 1**, **Camera 2**. Start capture and the names appear.
+
+You can choose another camera while capture runs. Capture restarts on it. When a camera you chose is unplugged, the list calls it **Camera not connected**. Plug it in again or choose another.
+
+## Turn the picture
+
+A laptop camera is wider than it is tall, so a standing person fills little of its picture. Stand the laptop or the phone on its side and your whole body fits. The picture then shows you lying down. Choose **Turn left** or **Turn right** until you stand upright.
+
+Each one turns the picture a quarter turn, and the number beside them says how far it is turned. The preview, the skeleton and the knight all follow the turned picture. You can turn the picture before you start and while capture runs. Capture restarts with the new turn.
+
+mimicOS keeps the camera and the turn until you reload the page or close the app. After that, choose them again.
+
 ## The numbers under the preview
 
 - **Frame rate**: how many camera frames mimicOS tracks each second. It cannot exceed what the camera delivers, which is 30 on most cameras.
@@ -35,12 +51,12 @@ The knight stands beside the preview and follows your arms, your legs, the lean 
 
 - Capture follows one person. With several people in the picture it picks one of them.
 - A body point the camera cannot see is not drawn, and neither are the bones that end in it.
-- Capture uses the camera your browser or system offers first. You cannot choose another one yet.
+- Capture uses one camera at a time.
 
 ## When capture does not start
 
 - **mimicOS may not use the camera**: allow the camera for the page in your browser's site settings, or for the app in your system settings, then choose **Try again**.
-- **No camera was found**: connect a camera, then choose **Try again**.
+- **No camera was found**: connect a camera or choose another one under **Camera**, then choose **Try again**.
 - **The camera stopped or another app is using it**: close the other app or reconnect the camera, then choose **Try again**.
 - **The pose model did not load**: reload the page.
 

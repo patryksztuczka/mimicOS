@@ -4,7 +4,7 @@ Real-time motion capture from ordinary cameras, driving a 3D character live. Sta
 
 ## Status
 
-Two slices work, in a browser and in the desktop app: the capture page shows the camera with your skeleton drawn over it and reports the frame rate and the tracking time, and a 3D knight beside it moves as you do ([Capture](docs/user/capture.md)). Recording, choosing a character and more than one camera are not built yet.
+Two slices work, in a browser and in the desktop app: the capture page shows the camera you choose with your skeleton drawn over it, turned upright when the camera stands on its side, and reports the frame rate and the tracking time, and a 3D knight beside it moves as you do ([Capture](docs/user/capture.md)). Recording, choosing a character and more than one camera at once are not built yet.
 
 ## Stack
 
