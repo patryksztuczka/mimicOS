@@ -1,6 +1,6 @@
-import { enabledProviders, SocialSignIn } from "@boberstack/auth";
-import { Api } from "@boberstack/domain/api";
-import { SignInMethods } from "@boberstack/domain/identity/sign-in-methods";
+import { enabledProviders, SocialSignIn } from "@mimic-os/auth";
+import { Api } from "@mimic-os/domain/api";
+import { SignInMethods } from "@mimic-os/domain/identity/sign-in-methods";
 import { Effect, Layer } from "effect";
 import { HttpApiBuilder } from "effect/http-api";
 

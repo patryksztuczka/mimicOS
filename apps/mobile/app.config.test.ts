@@ -16,9 +16,9 @@ describe("appVariant", () => {
 
 describe("appConfig", () => {
   it.each([
-    ["development", "boberstack (dev)", "com.boberstack.app.dev", "boberstack-dev"],
-    ["preview", "boberstack (preview)", "com.boberstack.app.preview", "boberstack-preview"],
-    ["production", "boberstack", "com.boberstack.app", "boberstack"],
+    ["development", "mimic-os (dev)", "com.mimicos.app.dev", "mimic-os-dev"],
+    ["preview", "mimic-os (preview)", "com.mimicos.app.preview", "mimic-os-preview"],
+    ["production", "mimic-os", "com.mimicos.app", "mimic-os"],
   ] as const)(
     "gives the %s variant its own name, identifiers and scheme",
     (variant, name, id, scheme) => {

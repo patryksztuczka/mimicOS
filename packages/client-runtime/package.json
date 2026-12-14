@@ -1,5 +1,5 @@
 {
-  "name": "@boberstack/client-runtime",
+  "name": "@mimic-os/client-runtime",
   "private": true,
   "type": "module",
   "exports": {
@@ -9,7 +9,7 @@
     "test": "vp test"
   },
   "dependencies": {
-    "@boberstack/domain": "workspace:*",
+    "@mimic-os/domain": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

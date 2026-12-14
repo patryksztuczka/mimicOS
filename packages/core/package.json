@@ -1,5 +1,5 @@
 {
-  "name": "@boberstack/core",
+  "name": "@mimic-os/core",
   "private": true,
   "type": "module",
   "exports": {
@@ -9,7 +9,7 @@
     "test": "vp test"
   },
   "dependencies": {
-    "@boberstack/domain": "workspace:*",
+    "@mimic-os/domain": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

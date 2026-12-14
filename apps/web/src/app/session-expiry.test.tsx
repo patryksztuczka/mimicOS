@@ -1,8 +1,8 @@
-import { ApiOrigin } from "@boberstack/client-runtime/api-origin";
-import { clientLayer } from "@boberstack/client-runtime/atom-runtime";
-import { SignInMethodsHttpClientLayer } from "@boberstack/client-runtime/identity";
-import { TodosHttpClientLayer } from "@boberstack/client-runtime/todos";
 import { RegistryProvider } from "@effect/atom-react";
+import { ApiOrigin } from "@mimic-os/client-runtime/api-origin";
+import { clientLayer } from "@mimic-os/client-runtime/atom-runtime";
+import { SignInMethodsHttpClientLayer } from "@mimic-os/client-runtime/identity";
+import { TodosHttpClientLayer } from "@mimic-os/client-runtime/todos";
 import { render, screen } from "@testing-library/react";
 import { Effect, Layer } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";

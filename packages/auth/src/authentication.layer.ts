@@ -1,10 +1,10 @@
-import { HttpAuthentication, RpcAuthentication } from "@boberstack/domain/identity/authentication";
+import { HttpAuthentication, RpcAuthentication } from "@mimic-os/domain/identity/authentication";
 import {
   AuthenticationUnavailableError,
   UnauthorizedError,
-} from "@boberstack/domain/identity/authentication.errors";
-import { CurrentUser } from "@boberstack/domain/identity/current-user";
-import { User, UserId } from "@boberstack/domain/identity/user";
+} from "@mimic-os/domain/identity/authentication.errors";
+import { CurrentUser } from "@mimic-os/domain/identity/current-user";
+import { User, UserId } from "@mimic-os/domain/identity/user";
 import { Effect, Layer } from "effect";
 import type { Headers } from "effect/http";
 import { HttpServerRequest } from "effect/http";

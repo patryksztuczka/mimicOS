@@ -1,12 +1,12 @@
-import { implement } from "@boberstack/capability";
-import { TodosService } from "@boberstack/core/todos";
-import { CurrentUser } from "@boberstack/domain/identity/current-user";
+import { implement } from "@mimic-os/capability";
+import { TodosService } from "@mimic-os/core/todos";
+import { CurrentUser } from "@mimic-os/domain/identity/current-user";
 import {
   CreateTodo,
   ListTodos,
   RemoveTodo,
   UpdateTodo,
-} from "@boberstack/domain/todos/todos.contracts";
+} from "@mimic-os/domain/todos/todos.contracts";
 import { Effect } from "effect";
 
 export const TodosCapabilities = [

@@ -1,4 +1,4 @@
-import { BEAVER_LOOK_REACH } from "@boberstack/ui/beaver";
+import { BEAVER_LOOK_REACH } from "@mimic-os/ui/beaver";
 
 export interface Vector {
   readonly x: number;

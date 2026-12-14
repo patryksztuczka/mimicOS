@@ -1,5 +1,5 @@
-import type { TodosClientError } from "@boberstack/client-runtime/todos";
-import type { TodoNotFoundError } from "@boberstack/domain/todos/todo.errors";
+import type { TodosClientError } from "@mimic-os/client-runtime/todos";
+import type { TodoNotFoundError } from "@mimic-os/domain/todos/todo.errors";
 import { Match } from "effect";
 import { AsyncResult } from "effect/reactivity";
 

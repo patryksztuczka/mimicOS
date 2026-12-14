@@ -1,5 +1,5 @@
-import { BEAVER_ART } from "@boberstack/ui/beaver";
-import type { BeaverNode } from "@boberstack/ui/beaver";
+import { BEAVER_ART } from "@mimic-os/ui/beaver";
+import type { BeaverNode } from "@mimic-os/ui/beaver";
 import { describe, expect, it } from "vite-plus/test";
 
 import * as motion from "./keyframes.ts";

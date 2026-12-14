@@ -1,9 +1,9 @@
-import { removeTodo, updateTodo } from "@boberstack/client-runtime/todos";
-import type { Todo } from "@boberstack/domain/todos/todo";
-import { Button } from "@boberstack/ui/components/button";
-import { Checkbox } from "@boberstack/ui/components/checkbox";
-import { Label } from "@boberstack/ui/components/label";
 import { useAtom } from "@effect/atom-react";
+import { removeTodo, updateTodo } from "@mimic-os/client-runtime/todos";
+import type { Todo } from "@mimic-os/domain/todos/todo";
+import { Button } from "@mimic-os/ui/components/button";
+import { Checkbox } from "@mimic-os/ui/components/checkbox";
+import { Label } from "@mimic-os/ui/components/label";
 import { Trash2Icon } from "lucide-react";
 
 import { m } from "../../../paraglide/messages.js";

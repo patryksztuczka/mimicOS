@@ -2,8 +2,8 @@ import {
   McpClientDirectoryUnavailableError,
   McpClientNotFoundError,
   McpClientProfile,
-} from "@boberstack/client-runtime/identity";
-import type { McpClientDirectoryApi } from "@boberstack/client-runtime/identity";
+} from "@mimic-os/client-runtime/identity";
+import type { McpClientDirectoryApi } from "@mimic-os/client-runtime/identity";
 import { screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { Effect, Option } from "effect";

@@ -1,11 +1,11 @@
-import { AccessTokenUserNotFoundError, Auth } from "@boberstack/auth";
-import { layerSubprocess } from "@boberstack/capability/code-mode";
-import { TodosService } from "@boberstack/core/todos";
-import { User, UserId } from "@boberstack/domain/identity/user";
-import { Todo, TodoId, TodoTitle } from "@boberstack/domain/todos/todo";
-import { TodoNotFoundError } from "@boberstack/domain/todos/todo.errors";
 import { NodeServices } from "@effect/platform-node";
 import { assert, describe, it } from "@effect/vitest";
+import { AccessTokenUserNotFoundError, Auth } from "@mimic-os/auth";
+import { layerSubprocess } from "@mimic-os/capability/code-mode";
+import { TodosService } from "@mimic-os/core/todos";
+import { User, UserId } from "@mimic-os/domain/identity/user";
+import { Todo, TodoId, TodoTitle } from "@mimic-os/domain/todos/todo";
+import { TodoNotFoundError } from "@mimic-os/domain/todos/todo.errors";
 import { DateTime, Effect, Layer, Option, Schema } from "effect";
 import { HttpRouter } from "effect/http";
 

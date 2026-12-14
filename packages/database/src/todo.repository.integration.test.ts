@@ -1,7 +1,7 @@
-import { TodoStore } from "@boberstack/core/todos";
-import { UserId } from "@boberstack/domain/identity/user";
-import { TodoId, TodoTitle } from "@boberstack/domain/todos/todo";
 import { assert, describe, layer } from "@effect/vitest";
+import { TodoStore } from "@mimic-os/core/todos";
+import { UserId } from "@mimic-os/domain/identity/user";
+import { TodoId, TodoTitle } from "@mimic-os/domain/todos/todo";
 import { DateTime, Effect, Layer, Option } from "effect";
 import { SqlClient } from "effect/sql";
 

@@ -3,7 +3,7 @@ import type { OxlintConfig } from "vite-plus/lint";
 const skill = ".agents/skills/effect-best-practices/references";
 
 const clientStateMessage =
-  "Client state lives in Effect atoms from @boberstack/client-runtime (root ADR 0010), not React Query.";
+  "Client state lives in Effect atoms from @mimic-os/client-runtime (root ADR 0010), not React Query.";
 
 const antiSlopRules = {
   "anti-slop/no-array-filter-map": "error",
@@ -32,10 +32,10 @@ const antiSlopRules = {
 } satisfies OxlintConfig["rules"];
 
 const effectRules = {
-  "@boberstack/effect/branded-ids": "error",
-  "@boberstack/effect/config-in-env-schema": "error",
-  "@boberstack/effect/effect-fn-name": "error",
-  "@boberstack/effect/layer-config-only-in-roots": [
+  "@mimic-os/effect/branded-ids": "error",
+  "@mimic-os/effect/config-in-env-schema": "error",
+  "@mimic-os/effect/effect-fn-name": "error",
+  "@mimic-os/effect/layer-config-only-in-roots": [
     "error",
     {
       allow: [
@@ -48,9 +48,9 @@ const effectRules = {
       ],
     },
   ],
-  "@boberstack/effect/layer-naming": "error",
-  "@boberstack/effect/log-literal-message": "error",
-  "@boberstack/effect/module-boundaries": [
+  "@mimic-os/effect/layer-naming": "error",
+  "@mimic-os/effect/log-literal-message": "error",
+  "@mimic-os/effect/module-boundaries": [
     "error",
     {
       sourceRoot: "packages/core/src",
@@ -58,19 +58,19 @@ const effectRules = {
       rootFiles: ["apps/*/src/*"],
     },
   ],
-  "@boberstack/effect/no-decode-sync": "error",
-  "@boberstack/effect/no-domain-adapters": "error",
-  "@boberstack/effect/no-domain-sql": "error",
-  "@boberstack/effect/no-error-instanceof": "error",
-  "@boberstack/effect/no-error-subclass": "error",
-  "@boberstack/effect/no-new-promise": "error",
-  "@boberstack/effect/no-store-fakes": "error",
-  "@boberstack/effect/no-throw-in-effect": "error",
-  "@boberstack/effect/no-try-in-tests": "error",
-  "@boberstack/effect/no-untyped-failure": "error",
-  "@boberstack/effect/redacted-secrets": "error",
-  "@boberstack/effect/retry-requires-while": "error",
-  "@boberstack/effect/run-only-in-entry-points": [
+  "@mimic-os/effect/no-decode-sync": "error",
+  "@mimic-os/effect/no-domain-adapters": "error",
+  "@mimic-os/effect/no-domain-sql": "error",
+  "@mimic-os/effect/no-error-instanceof": "error",
+  "@mimic-os/effect/no-error-subclass": "error",
+  "@mimic-os/effect/no-new-promise": "error",
+  "@mimic-os/effect/no-store-fakes": "error",
+  "@mimic-os/effect/no-throw-in-effect": "error",
+  "@mimic-os/effect/no-try-in-tests": "error",
+  "@mimic-os/effect/no-untyped-failure": "error",
+  "@mimic-os/effect/redacted-secrets": "error",
+  "@mimic-os/effect/retry-requires-while": "error",
+  "@mimic-os/effect/run-only-in-entry-points": [
     "error",
     {
       allow: [
@@ -81,26 +81,26 @@ const effectRules = {
       ],
     },
   ],
-  "@boberstack/effect/service-explicit-shape": "error",
-  "@boberstack/effect/service-id-matches-path": [
+  "@mimic-os/effect/service-explicit-shape": "error",
+  "@mimic-os/effect/service-id-matches-path": [
     "error",
     {
-      prefix: "boberstack/core",
+      prefix: "mimic-os/core",
       sourceRoot: "packages/core/src",
       extraRoots: {
-        "packages/*/src": "boberstack/*",
+        "packages/*/src": "mimic-os/*",
       },
       idSource: "class",
     },
   ],
-  "@boberstack/effect/tagged-error-naming": ["error", { filePattern: "\\.errors\\.ts$" }],
-  "@boberstack/effect/try-requires-catch": "error",
+  "@mimic-os/effect/tagged-error-naming": ["error", { filePattern: "\\.errors\\.ts$" }],
+  "@mimic-os/effect/try-requires-catch": "error",
 } satisfies OxlintConfig["rules"];
 
 const testHygieneRules = {
-  "@boberstack/test-hygiene/no-polling-loop-in-tests": "error",
-  "@boberstack/test-hygiene/no-real-time-wait-in-tests": "error",
-  "@boberstack/test-hygiene/no-test-timeout-or-unreasoned-skip": "error",
+  "@mimic-os/test-hygiene/no-polling-loop-in-tests": "error",
+  "@mimic-os/test-hygiene/no-real-time-wait-in-tests": "error",
+  "@mimic-os/test-hygiene/no-test-timeout-or-unreasoned-skip": "error",
   "vitest/no-disabled-tests": "off",
   "vitest/no-focused-tests": "off",
 } satisfies OxlintConfig["rules"];
@@ -111,27 +111,27 @@ const lint = {
   jsPlugins: [
     { name: "anti-slop", specifier: "./tools/oxlint/anti-slop/index.ts" },
     { name: "anti-slop-effect", specifier: "./tools/oxlint/anti-slop/effect/index.ts" },
-    { name: "@boberstack/effect", specifier: "./tools/oxlint/boberstack/effect/index.ts" },
+    { name: "@mimic-os/effect", specifier: "./tools/oxlint/mimic-os/effect/index.ts" },
     {
-      name: "@boberstack/no-comments",
-      specifier: "./tools/oxlint/boberstack/no-comments/index.ts",
+      name: "@mimic-os/no-comments",
+      specifier: "./tools/oxlint/mimic-os/no-comments/index.ts",
     },
     {
-      name: "@boberstack/suppressions",
-      specifier: "./tools/oxlint/boberstack/suppressions/index.ts",
+      name: "@mimic-os/suppressions",
+      specifier: "./tools/oxlint/mimic-os/suppressions/index.ts",
     },
     {
-      name: "@boberstack/test-hygiene",
-      specifier: "./tools/oxlint/boberstack/test-hygiene/index.ts",
+      name: "@mimic-os/test-hygiene",
+      specifier: "./tools/oxlint/mimic-os/test-hygiene/index.ts",
     },
-    { name: "@boberstack/frontend", specifier: "./tools/oxlint/boberstack/frontend/index.ts" },
+    { name: "@mimic-os/frontend", specifier: "./tools/oxlint/mimic-os/frontend/index.ts" },
   ],
   categories: { correctness: "error" },
   env: { builtin: true, es2024: true },
   rules: {
     ...antiSlopRules,
-    "@boberstack/no-comments/no-comments": "error",
-    "@boberstack/suppressions/require-suppression-reason": "error",
+    "@mimic-os/no-comments/no-comments": "error",
+    "@mimic-os/suppressions/require-suppression-reason": "error",
     "no-alert": "error",
     "no-debugger": "error",
     "no-unused-vars": "off",
@@ -159,7 +159,7 @@ const lint = {
     {
       files: ["apps/web/src/**"],
       rules: {
-        "@boberstack/frontend/feature-boundaries": [
+        "@mimic-os/frontend/feature-boundaries": [
           "error",
           {
             featuresRoot: "apps/web/src/features",
@@ -172,7 +172,7 @@ const lint = {
     {
       files: ["apps/mobile/src/**"],
       rules: {
-        "@boberstack/frontend/feature-boundaries": [
+        "@mimic-os/frontend/feature-boundaries": [
           "error",
           {
             featuresRoot: "apps/mobile/src/features",
@@ -180,7 +180,7 @@ const lint = {
             roots: ["apps/mobile/src/runtime.ts"],
           },
         ],
-        "@boberstack/frontend/accessible-controls": "error",
+        "@mimic-os/frontend/accessible-controls": "error",
       },
     },
     {

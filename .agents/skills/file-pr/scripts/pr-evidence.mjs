@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { basename, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const PROJECT = "boberstack";
+const PROJECT = "mimic-os";
 
 const BUCKET = `${PROJECT}-pr-evidence`;
 

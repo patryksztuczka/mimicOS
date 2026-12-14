@@ -8,12 +8,12 @@ const StateLayer = Layer.unwrap(
   Effect.gen(function* () {
     const dev = yield* Alchemy.ALCHEMY_DEV;
 
-    return dev ? Alchemy.localState() : Cloudflare.state({ name: "boberstack" });
+    return dev ? Alchemy.localState() : Cloudflare.state({ name: "mimic-os" });
   }).pipe(Effect.orDie),
 );
 
 export default Alchemy.Stack(
-  "Boberstack",
+  "MimicOs",
   {
     providers: Cloudflare.providers(),
     state: StateLayer,

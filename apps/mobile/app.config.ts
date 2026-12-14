@@ -10,19 +10,19 @@ interface Variant {
 
 export const VARIANTS: Readonly<Record<AppVariant, Variant>> = {
   development: {
-    name: "boberstack (dev)",
-    identifier: "com.boberstack.app.dev",
-    scheme: "boberstack-dev",
+    name: "mimic-os (dev)",
+    identifier: "com.mimicos.app.dev",
+    scheme: "mimic-os-dev",
   },
   preview: {
-    name: "boberstack (preview)",
-    identifier: "com.boberstack.app.preview",
-    scheme: "boberstack-preview",
+    name: "mimic-os (preview)",
+    identifier: "com.mimicos.app.preview",
+    scheme: "mimic-os-preview",
   },
   production: {
-    name: "boberstack",
-    identifier: "com.boberstack.app",
-    scheme: "boberstack",
+    name: "mimic-os",
+    identifier: "com.mimicos.app",
+    scheme: "mimic-os",
   },
 };
 
@@ -45,7 +45,7 @@ export const appConfig = (variant: AppVariant, apiUrl: string | undefined): Expo
 
   return {
     name,
-    slug: "boberstack",
+    slug: "mimic-os",
     scheme,
     version: "0.1.0",
     platforms: ["ios", "android"],

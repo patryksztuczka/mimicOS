@@ -1,6 +1,6 @@
-import { HttpAuthenticationLayer } from "@boberstack/auth";
-import { toHttpApiHandlers } from "@boberstack/capability";
-import { Api } from "@boberstack/domain/api";
+import { HttpAuthenticationLayer } from "@mimic-os/auth";
+import { toHttpApiHandlers } from "@mimic-os/capability";
+import { Api } from "@mimic-os/domain/api";
 import { Layer } from "effect";
 import { HttpApiBuilder, HttpApiScalar } from "effect/http-api";
 

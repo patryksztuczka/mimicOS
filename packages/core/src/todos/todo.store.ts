@@ -1,5 +1,5 @@
-import type { UserId } from "@boberstack/domain/identity/user";
-import type { Todo, TodoId, TodoPatch, TodoTitle } from "@boberstack/domain/todos/todo";
+import type { UserId } from "@mimic-os/domain/identity/user";
+import type { Todo, TodoId, TodoPatch, TodoTitle } from "@mimic-os/domain/todos/todo";
 import { Context } from "effect";
 import type { DateTime, Effect, Option } from "effect";
 
@@ -21,5 +21,5 @@ export interface TodoStoreApi {
 }
 
 export class TodoStore extends Context.Service<TodoStore, TodoStoreApi>()(
-  "boberstack/core/todos/TodoStore",
+  "mimic-os/core/todos/TodoStore",
 ) {}

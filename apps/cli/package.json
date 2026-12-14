@@ -1,18 +1,18 @@
 {
-  "name": "@boberstack/cli",
+  "name": "@mimic-os/cli",
   "private": true,
   "bin": {
-    "boberstack": "./src/main.ts"
+    "mimic-os": "./src/main.ts"
   },
   "type": "module",
   "scripts": {
     "start": "node src/main.ts"
   },
   "dependencies": {
-    "@boberstack/database": "workspace:*",
-    "@boberstack/domain": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/sql-pg": "catalog:",
+    "@mimic-os/database": "workspace:*",
+    "@mimic-os/domain": "workspace:*",
     "effect": "catalog:"
   }
 }

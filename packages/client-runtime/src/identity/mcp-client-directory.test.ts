@@ -1,5 +1,5 @@
-import { McpClientId } from "@boberstack/domain/identity/mcp-client";
 import { assert, describe, it } from "@effect/vitest";
+import { McpClientId } from "@mimic-os/domain/identity/mcp-client";
 import { Effect, Layer, Option, Ref } from "effect";
 import { HttpClient, HttpClientError, HttpClientResponse } from "effect/http";
 

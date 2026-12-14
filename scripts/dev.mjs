@@ -107,7 +107,7 @@ const migrate = (root, variables, log) =>
   runLogged(
     root,
     "pnpm",
-    ["--silent", "--filter", "@boberstack/cli", "start", "db", "migrate"],
+    ["--silent", "--filter", "@mimic-os/cli", "start", "db", "migrate"],
     variables,
     log,
   );
@@ -247,8 +247,8 @@ async function up(root) {
 
   if (prepareDatabase(root, variables) !== 0) return 1;
 
-  const api = startChild(root, "api", ["--filter", "@boberstack/infra", "run", "dev"], variables);
-  const web = startChild(root, "web", ["--filter", "@boberstack/web", "run", "dev"], variables);
+  const api = startChild(root, "api", ["--filter", "@mimic-os/infra", "run", "dev"], variables);
+  const web = startChild(root, "web", ["--filter", "@mimic-os/web", "run", "dev"], variables);
   const children = [api, web];
 
   const state = {
@@ -361,7 +361,7 @@ function desktop(root, args) {
     DESKTOP_USER_DATA_DIR: join(root, ".dev", "desktop"),
   };
 
-  const build = spawnSync("pnpm", ["--silent", "--filter", "@boberstack/desktop", "run", "build"], {
+  const build = spawnSync("pnpm", ["--silent", "--filter", "@mimic-os/desktop", "run", "build"], {
     cwd: root,
     stdio: "inherit",
   });
@@ -372,7 +372,7 @@ function desktop(root, args) {
 
   const electron = spawnSync(
     "pnpm",
-    ["--silent", "--filter", "@boberstack/desktop", "exec", "electron", ".", ...args],
+    ["--silent", "--filter", "@mimic-os/desktop", "exec", "electron", ".", ...args],
     { cwd: root, stdio: "inherit", env: { ...environment, ...variables } },
   );
 
@@ -405,7 +405,7 @@ function mobile(root, args) {
     [
       "--silent",
       "--filter",
-      "@boberstack/mobile",
+      "@mimic-os/mobile",
       "exec",
       "expo",
       "run:ios",
@@ -465,7 +465,7 @@ async function main(argv) {
       [
         "--silent",
         "--filter",
-        "@boberstack/cli",
+        "@mimic-os/cli",
         "start",
         ...argv.slice(1).filter((argument) => argument !== "--"),
       ],
