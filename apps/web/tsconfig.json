@@ -14,6 +14,12 @@
       "path": "../../packages/client-runtime"
     },
     {
+      "path": "../../packages/domain"
+    },
+    {
+      "path": "../../packages/mediapipe"
+    },
+    {
       "path": "../../packages/ui"
     }
   ]

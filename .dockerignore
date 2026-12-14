@@ -12,3 +12,4 @@
 .repos
 .scratch
 apps/web/src/paraglide
+apps/web/public/models

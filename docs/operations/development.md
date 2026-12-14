@@ -43,6 +43,38 @@ Electron downloads its binary the first time it starts, not at install. Run it f
 
 The window and the Dock show Electron's default icon until the app has one of its own. Packaging comes later: electron-builder will build the macOS `.icns` and the Windows `.ico` from that icon, and sign the app.
 
+## Capture
+
+Capture needs the pose model, a 9 MB file that is not in Git. `pnpm install` downloads it: the web app's `prepare` script runs `scripts/fetch-pose-model.mjs`, which fetches the pinned MediaPipe model, checks its SHA-256 and writes it to `apps/web/public/models/`. The script skips the download when the file is already there with the right checksum, so an install without a network works once the file exists. To fetch it by hand:
+
+```sh
+node scripts/fetch-pose-model.mjs
+```
+
+The image build runs the same script, and so does every CI job that installs. To change the model, change the URL and the checksum in the script together. The WebAssembly runtime needs no step: it comes from `@mediapipe/tasks-vision` through the bundler.
+
+Open `/capture` on the web URL and start capture. The browser asks for the camera once per origin; `localhost` counts as a secure origin, so the camera works without HTTPS.
+
+### A fake camera
+
+Chromium can play a file as the camera, which is how capture is checked without a person in front of the machine. The file is an MJPEG or Y4M clip:
+
+```sh
+CLIP=/absolute/path/to/person.mjpeg
+pnpm -s browser --args "--use-fake-ui-for-media-stream,--use-fake-device-for-media-stream,--use-file-for-fake-video-capture=$CLIP" open <web URL>/capture
+pnpm dev:desktop -- --use-fake-device-for-media-stream --use-file-for-fake-video-capture=$CLIP --remote-debugging-port=9333
+```
+
+Keep a clip of a real person out of the repository, and its screenshots in `.scratch/evidence/`.
+
+Leave `--use-fake-ui-for-media-stream` out when you start the desktop app. It makes Chromium grant every camera and microphone request before the app's own permission rules run, so a run with it proves nothing about them.
+
+### The camera in the desktop app
+
+The desktop app answers permission requests itself, without a prompt. It grants the camera to its own origin, which is the web URL in development and the app URL in bundle mode, and only when the page asks for video alone. A request that includes the microphone, any other permission and any other origin are refused. The rule is `allowsPermission` in `apps/desktop/src/permissions.ts`.
+
+macOS asks for camera access on top of that. In development the app is the Electron binary started from your terminal, so the system prompt names the terminal or the editor, and the grant belongs to it. A packaged app will need its own camera usage description; packaging comes later.
+
 ## Before you push
 
 `pnpm check:changed` checks the files you touched. `pnpm verify` runs what CI runs, and the pre-push hook runs it too. Add `pnpm test:integration` when you touched SQL, migrations or an endpoint.

@@ -22,6 +22,7 @@ const CONTENT_TYPES = {
 
 const PAGES = [
   { path: "/", element: "main h2", landsOn: "/" },
+  { path: "/capture", element: "main h2", landsOn: "/capture" },
   { path: "/no-such-page", element: 'main a[href="/"]', landsOn: "/no-such-page" },
 ];
 

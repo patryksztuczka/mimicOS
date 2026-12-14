@@ -33,7 +33,9 @@ packages/database/                   # adapter: the only SQL (root ADR 0003)
     testing/pg-test.ts               # Testcontainers Postgres layer (12)
   migrations/                        # NNNN_name.sql (root ADR 0011)
 packages/capability/src/             # defineContract, implement, the projections onto each transport (root ADR 0014)
-packages/client-runtime/src/         # what the apps share: api clients per context, their atoms (x.atoms.ts), clientRuntime, ApiOrigin
+packages/client-runtime/src/         # what the apps share: api clients and browser ports per context, their atoms (x.atoms.ts), clientRuntime, ApiOrigin
+  capture/pose-source.ts             # a browser port: PoseSource (Capture ADR 0001)
+packages/mediapipe/src/              # browser adapter: provides PoseSource; only apps/web/src/runtime.ts imports it
 
 apps/api/src/                        # a composition root
   server.ts                          # entry point on Node (10)
@@ -86,7 +88,10 @@ A port that is not storage is named after its job: `PasswordHasher`, `MailSender
 | a core module → a root file (`app.layer.ts`, `server.ts`), tests included                                                                       | no      | `@mimic-os/effect/module-boundaries` (`rootFiles`)                                                               |
 | a core module → `@mimic-os/auth`, `@mimic-os/mail`, `better-auth`, `alchemy`, `pg`, `fetch`, `node:http`                                        | no      | `@mimic-os/effect/no-domain-adapters`                                                                            |
 | a core module, tests included → `effect/sql`, `@effect/sql-pg`, `@mimic-os/database`, `packages/database/`; a core file named `*.repository.ts` | no      | `@mimic-os/effect/no-domain-sql`                                                                                 |
-| `apps/web` → `@mimic-os/core` or an adapter package                                                                                             | no      | not in `apps/web/package.json`, so pnpm cannot resolve it                                                        |
+| `apps/web` → `@mimic-os/core` or an adapter package of the api                                                                                  | no      | not in `apps/web/package.json`, so pnpm cannot resolve it                                                        |
+| `apps/web/src/runtime.ts` → a browser adapter package's index (`@mimic-os/mediapipe`)                                                           | yes     |                                                                                                                  |
+| any other file in `apps/` or `packages/` → `@mimic-os/mediapipe`                                                                                | no      | `no-restricted-imports` in `tools/oxlint/lint.config.ts`                                                         |
+| a browser adapter package → `@mimic-os/client-runtime/<context>`, `@mimic-os/domain`, a vendor SDK                                              | yes     |                                                                                                                  |
 | any file outside `tools/oxlint` → `node:fs`, `node:path`, `node:child_process`, `node:timers`                                                   | no      | Effect diagnostic `nodeBuiltinImport`                                                                            |
 | `packages/*` → an app                                                                                                                           | no      | review                                                                                                           |
 | an app → another app's `src/`; share through a package                                                                                          | no      | review                                                                                                           |
@@ -112,6 +117,8 @@ A module owns the port: the service tag, its API and its typed errors. Code that
 A value a module needs from the deployment is a port too, named after what the module does with it (`TrustedOrigins`, not `Env`). Its `layerConfig` lives in the adapter package, and only composition roots use it ([07](07-configuration.md)).
 
 A new adapter package needs no lint config change: the Effect rules cover every `packages/*`, its service ids take `mimic-os/<package>` from the folder name, and core may import no `@mimic-os/*` package but `@mimic-os/domain`.
+
+A capability that exists only in the browser, such as a camera or a model on WebGL, follows the same shape one layer over (Capture ADR 0001). The port, its typed errors and its atoms live in `packages/client-runtime/src/<context>/`, because the browser cannot import `packages/core`. The adapter is its own package, and `apps/web/src/runtime.ts` is the composition root that provides it. A browser adapter does need lint config, in the same change: the `browser` environment for its folder, and its name in the `no-restricted-imports` fence that keeps every file but `runtime.ts` from importing it.
 
 ### structure.stores: a store port in the module, its SQL in a repository
 
@@ -186,6 +193,6 @@ apps/web/src/
   shared/
 ```
 
-A feature imports the contract from `@mimic-os/domain`, the atoms from `@mimic-os/client-runtime/<context>` and UI from `@mimic-os/ui`, never from `@mimic-os/core`, an adapter package or `apps/api`. `runtime.ts` builds the client layer from `FetchHttpClient.layer` and `ApiOrigin.layer(globalThis.location.origin)` and seeds `clientLayer` with it. Components never build requests or run Effects; they read atoms with `useAtomValue`, `useAtom` and `useAtomRefresh` and match on the `AsyncResult` (root ADR 0010).
+A feature imports the contract from `@mimic-os/domain`, the atoms from `@mimic-os/client-runtime/<context>` and UI from `@mimic-os/ui`, never from `@mimic-os/core`, an adapter package or `apps/api`. `runtime.ts` is the web app's composition root and the only file that imports a browser adapter package. It builds the client layer from what the atoms need, `FetchHttpClient.layer` and `ApiOrigin.layer(globalThis.location.origin)` for api clients and `MediapipePoseSource.layer` for capture, and seeds `clientLayer` with it. Components never build requests or run Effects; they read atoms with `useAtomValue`, `useAtom` and `useAtomRefresh` and match on the `AsyncResult` (root ADR 0010).
 
 Source for the id convention: `effect/AGENTS.md` (Context.Service: "include the package name and the subdirectory path"). The rest is house convention.

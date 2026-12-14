@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "node_modules/.cache/tsc",
+    "lib": ["es2024", "dom"],
+    "types": ["node", "vite-plus/client"]
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../client-runtime"
+    },
+    {
+      "path": "../domain"
+    }
+  ]
+}
