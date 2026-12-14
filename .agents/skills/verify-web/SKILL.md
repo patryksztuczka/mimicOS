@@ -5,7 +5,7 @@ description: Prove a change works in the running app, not only in tests. Use aft
 
 # Verify web
 
-Green tests are not proof. In this repo the todo form passed typecheck, lint and every unit test while the second add after a reset did nothing under the React Compiler. A person clicking twice found it in ten seconds. This skill is that person.
+Green tests are not proof. In this repo a form passed typecheck, lint and every unit test while the second add after a reset did nothing under the React Compiler. A person clicking twice found it in ten seconds. This skill is that person.
 
 Run the five steps in order. A step that fails is the result; do not skip to the next one and report success.
 
@@ -35,7 +35,7 @@ pnpm dev    # runs until stopped, so start it as a background task
 pnpm dev:doctor
 ```
 
-It checks the launcher and its children, Postgres, that every file in `packages/database/migrations` is applied, `/api/health` on the api and through the web proxy, the HTML shell, the demo user, and an authenticated `GET /api/todos`. It creates the demo user when it is missing:
+It checks the launcher and its children, Postgres, that every file in `packages/database/migrations` is applied, `/api/health` on the api and through the web proxy, the HTML shell, and the demo user. It creates the demo user when it is missing:
 
 ```
 demo@example.com / demo12345
@@ -49,7 +49,6 @@ Open the feature file for what you changed and follow its "Drive" steps:
 
 - [features/auth.md](features/auth.md): sign up, sign in, sign out, redirects
 - [features/errors.md](features/errors.md): missing URLs, render crashes and recovery
-- [features/todos.md](features/todos.md): list, add, toggle, remove
 
 Use the browser you have, in this order:
 
@@ -67,8 +66,8 @@ pnpm -s browser snapshot -i
 pnpm -s browser fill @e1 "demo@example.com"
 pnpm -s browser fill @e2 "demo12345"
 pnpm -s browser click @e3
-pnpm -s browser wait --url "**/todos"
-pnpm -s browser screenshot "$EVIDENCE/todos.png"
+pnpm -s browser wait --url "$WEB/"
+pnpm -s browser screenshot "$EVIDENCE/home.png"
 pnpm -s browser record stop
 pnpm -s browser errors
 pnpm -s browser console
@@ -96,7 +95,6 @@ If you could not drive a step, say which and why. "Verified" without this eviden
 - Stop a `pnpm dev` you started: `pnpm dev:stop`. Leave one you reused running.
 - The Postgres container stays up between runs. Stop it with `node scripts/dev.mjs db:down`; its volume and the demo user survive.
 - Close browser tabs you opened, and the `agent-browser` session with `pnpm -s browser close`.
-- Remove your test todos only when the feature file asks for a clean list.
 
 ## When the app lies
 

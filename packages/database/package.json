@@ -10,8 +10,6 @@
     "test:integration": "vp test --project integration"
   },
   "dependencies": {
-    "@mimic-os/core": "workspace:*",
-    "@mimic-os/domain": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

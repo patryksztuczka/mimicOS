@@ -14,19 +14,21 @@ const fillAndSubmit = async () => {
 
 describe("SignInPage", () => {
   it("returns to the page the user wanted after signing in", async () => {
-    const router = renderAuthPage(<SignInPage />, { path: "/sign-in?redirectTo=%2Ftodos%3Fx%3D1" });
+    const router = renderAuthPage(<SignInPage />, {
+      path: "/sign-in?redirectTo=%2Fprivate%3Fx%3D1",
+    });
 
     await fillAndSubmit();
 
     expect(await screen.findByText("elsewhere")).toBeInTheDocument();
-    expect(`${router.state.location.pathname}${router.state.location.search}`).toBe("/todos?x=1");
+    expect(`${router.state.location.pathname}${router.state.location.search}`).toBe("/private?x=1");
   });
 
   it("stays in the app after a normal Sign-in even when the server names a URL", async () => {
     const followRedirect = vi.fn<AuthGateway["followRedirect"]>();
 
     const gateway = fakeAuthGateway({
-      signInEmail: () => Promise.resolve({ ok: true, url: "http://localhost/todos" }),
+      signInEmail: () => Promise.resolve({ ok: true, url: "http://localhost/private" }),
       followRedirect,
     });
 
@@ -35,7 +37,7 @@ describe("SignInPage", () => {
     await fillAndSubmit();
 
     expect(await screen.findByText("elsewhere")).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe("/todos");
+    expect(router.state.location.pathname).toBe("/");
     expect(followRedirect).not.toHaveBeenCalled();
   });
 
@@ -51,7 +53,7 @@ describe("SignInPage", () => {
 
     const gateway = fakeAuthGateway({ signInEmail });
 
-    renderAuthPage(<SignInPage />, { path: "/sign-in?redirectTo=%2Ftodos%3Fx%3D1", gateway });
+    renderAuthPage(<SignInPage />, { path: "/sign-in?redirectTo=%2Fprivate%3Fx%3D1", gateway });
 
     await fillAndSubmit();
 
@@ -64,7 +66,7 @@ describe("SignInPage", () => {
     expect(signInEmail).toHaveBeenCalledWith(
       "ana@example.com",
       "correct-horse",
-      `${globalThis.location.origin}/todos?x=1`,
+      `${globalThis.location.origin}/private?x=1`,
     );
   });
 
@@ -84,14 +86,14 @@ describe("SignInPage", () => {
     const followRedirect = vi.fn<AuthGateway["followRedirect"]>();
 
     renderAuthPage(<SignInPage />, {
-      path: "/sign-in?redirectTo=%2Ftodos",
+      path: "/sign-in?redirectTo=%2Fprivate",
       providers: ["github"],
       gateway: fakeAuthGateway({ signInSocial, followRedirect }),
     });
 
     await userEvent.click(screen.getByRole("button", { name: "Continue with GitHub" }));
 
-    expect(signInSocial).toHaveBeenCalledWith("github", `${globalThis.location.origin}/todos`);
+    expect(signInSocial).toHaveBeenCalledWith("github", `${globalThis.location.origin}/private`);
     expect(followRedirect).toHaveBeenCalledWith(providerPage);
   });
 

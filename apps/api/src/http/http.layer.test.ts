@@ -1,7 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
 import { Auth, SocialSignIn } from "@mimic-os/auth";
-import { TodosService } from "@mimic-os/core/todos";
-import { Cause, Effect, Layer, Logger, Option } from "effect";
+import { Effect, Layer, Option } from "effect";
 import { HttpRouter, HttpServer } from "effect/http";
 
 import { HttpLayer } from "./http.layer.ts";
@@ -9,65 +8,42 @@ import { HttpLayer } from "./http.layer.ts";
 const send = (handler: (request: Request) => Promise<Response>, request: Request) =>
   Effect.promise(() => handler(request));
 
-interface LoggedError {
-  readonly message: unknown;
-  readonly cause: string;
-}
+const serve = Effect.gen(function* () {
+  const { handler, dispose } = HttpRouter.toWebHandler(
+    HttpLayer.pipe(
+      Layer.provide(SocialSignIn.layer({ github: Option.none(), google: Option.none() })),
+      Layer.provide(Layer.mock(Auth)({})),
+      Layer.provide(HttpServer.layerServices),
+    ),
+    { disableLogger: true },
+  );
 
-const serve = (sessionOf: typeof Auth.Service.sessionOf, logged: Array<LoggedError>) =>
-  Effect.gen(function* () {
-    const capture = Logger.make(({ message, cause }) => {
-      if (Cause.hasFails(cause) || Cause.hasDies(cause)) {
-        logged.push({ message, cause: Cause.pretty(cause) });
-      }
-    });
+  yield* Effect.addFinalizer(() => Effect.promise(dispose));
 
-    const { handler, dispose } = HttpRouter.toWebHandler(
-      HttpLayer.pipe(
-        Layer.provide(Layer.mock(TodosService)({ list: () => Effect.succeed([]) })),
-        Layer.provide(SocialSignIn.layer({ github: Option.none(), google: Option.none() })),
-        Layer.provide(Layer.mock(Auth)({ sessionOf })),
-        Layer.provide(HttpServer.layerServices),
-        Layer.provide(Logger.layer([capture])),
-      ),
-      { disableLogger: true },
-    );
+  return handler;
+});
 
-    yield* Effect.addFinalizer(() => Effect.promise(dispose));
-
-    return handler;
-  });
-
-describe("HttpLayer authentication", () => {
-  it.effect("answers 503 and logs why when the session cannot be read", () =>
+describe("HttpLayer", () => {
+  it.effect("answers the health check", () =>
     Effect.gen(function* () {
-      const logged: Array<LoggedError> = [];
+      const handler = yield* serve;
+      const response = yield* send(handler, new Request("http://localhost/api/health"));
 
-      const handler = yield* serve(
-        () => Effect.die(new Error("Failed to decrypt private key")),
-        logged,
-      );
-
-      const response = yield* send(
-        handler,
-        new Request("http://localhost/api/todos", { headers: { cookie: "session=1" } }),
-      );
-
-      assert.strictEqual(response.status, 503);
-      assert.strictEqual(logged.length, 1);
-      assert.include(logged[0]?.cause ?? "", "Failed to decrypt private key");
+      assert.strictEqual(response.status, 200);
+      assert.deepStrictEqual(yield* Effect.promise(() => response.json()), { status: "ok" });
     }),
   );
 
-  it.effect("logs nothing when there is simply no session", () =>
+  it.effect("lists the sign-in methods without a session", () =>
     Effect.gen(function* () {
-      const logged: Array<LoggedError> = [];
-      const handler = yield* serve(() => Effect.succeed(null), logged);
+      const handler = yield* serve;
+      const response = yield* send(handler, new Request("http://localhost/api/sign-in-methods"));
 
-      const response = yield* send(handler, new Request("http://localhost/api/todos"));
-
-      assert.strictEqual(response.status, 401);
-      assert.deepStrictEqual(logged, []);
+      assert.strictEqual(response.status, 200);
+      assert.deepStrictEqual(yield* Effect.promise(() => response.json()), {
+        emailVerificationRequired: true,
+        socialProviders: [],
+      });
     }),
   );
 });

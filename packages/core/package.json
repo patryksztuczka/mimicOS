@@ -9,7 +9,6 @@
     "test": "vp test"
   },
   "dependencies": {
-    "@mimic-os/domain": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

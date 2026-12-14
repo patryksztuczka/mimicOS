@@ -1,7 +1,6 @@
 import { RegistryProvider } from "@effect/atom-react";
 import { clientLayer } from "@mimic-os/client-runtime/atom-runtime";
 import { SignInMethodsClient } from "@mimic-os/client-runtime/identity";
-import { TodosClient } from "@mimic-os/client-runtime/todos";
 import { SignInMethods } from "@mimic-os/domain/identity/sign-in-methods";
 import type { SocialProvider } from "@mimic-os/domain/identity/sign-in-methods";
 import { render } from "@testing-library/react";
@@ -30,16 +29,13 @@ export const fakeAuthGateway = (overrides: Partial<AuthGateway> = {}): AuthGatew
 });
 
 const clientsFor = (providers: ReadonlyArray<SocialProvider>) =>
-  Layer.mergeAll(
-    Layer.succeed(
-      SignInMethodsClient,
-      SignInMethodsClient.of({
-        list: Effect.succeed(
-          new SignInMethods({ emailVerificationRequired: true, socialProviders: [...providers] }),
-        ),
-      }),
-    ),
-    Layer.mock(TodosClient, {}),
+  Layer.succeed(
+    SignInMethodsClient,
+    SignInMethodsClient.of({
+      list: Effect.succeed(
+        new SignInMethods({ emailVerificationRequired: true, socialProviders: [...providers] }),
+      ),
+    }),
   );
 
 export const renderAuthPage = (

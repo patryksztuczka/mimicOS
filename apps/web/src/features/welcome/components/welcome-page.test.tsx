@@ -12,13 +12,9 @@ const renderPage = () =>
   );
 
 describe("WelcomePage", () => {
-  it("links to the todo example and to sign-up", () => {
+  it("links to sign-up", () => {
     renderPage();
 
-    expect(screen.getByRole("link", { name: "Open the todo example" })).toHaveAttribute(
-      "href",
-      "/todos",
-    );
     expect(screen.getByRole("link", { name: "Create an account" })).toHaveAttribute(
       "href",
       "/sign-up",

@@ -1,7 +1,6 @@
 import type { Database as AuthDatabase } from "@alchemy.run/better-auth/Database";
 import { Auth, SocialSignIn } from "@mimic-os/auth";
-import { TodosService } from "@mimic-os/core/todos";
-import { TodoRepositoryLayer } from "@mimic-os/database";
+import type { Mailer } from "@mimic-os/core/mail";
 import { MailpitMailer } from "@mimic-os/mail";
 import { Config, Effect, Layer } from "effect";
 import { HttpMiddleware, HttpRouter, HttpServerRequest } from "effect/http";
@@ -9,17 +8,14 @@ import type { SqlClient } from "effect/sql";
 
 import { HttpLayer } from "./http/http.layer.ts";
 
-export const AppLayer = HttpLayer.pipe(
-  Layer.provide(TodosService.layer),
-  Layer.provide(TodoRepositoryLayer),
-);
+export const AppLayer = HttpLayer;
 
 export const isApiPath = (pathname: string) => pathname === "/api" || pathname.startsWith("/api/");
 
 const isAuthPath = (pathname: string) =>
   pathname === "/api/auth" || pathname.startsWith("/api/auth/");
 
-const MailerLayer = Layer.unwrap(
+const MailerLayer: Layer.Layer<Mailer, Config.ConfigError> = Layer.unwrap(
   Effect.map(
     Config.Literals(["mailpit"], "MAIL_TRANSPORT"),
     (transport) => ({ mailpit: MailpitMailer.layerConfig })[transport],

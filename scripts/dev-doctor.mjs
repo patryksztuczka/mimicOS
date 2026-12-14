@@ -163,7 +163,6 @@ async function main() {
   }
 
   const results = [];
-  let session = undefined;
 
   await check(results, "launcher", () => {
     const dead = Object.entries(state.children).filter(([, pid]) => !isAlive(pid));
@@ -245,21 +244,9 @@ async function main() {
   });
 
   await check(results, "demo user", async () => {
-    session = await signedInCookie(state.urls.web, state.urls.mailpit);
+    const session = await signedInCookie(state.urls.web, state.urls.mailpit);
 
     return `${DEMO_USER.email} / ${DEMO_USER.password}${session.verified ? " verified through the mail in Mailpit," : ""} sign-in 200`;
-  });
-
-  await check(results, "todos api", async () => {
-    if (session === undefined) fail("skipped: no session");
-
-    const todos = await request(`${state.urls.web}/api/todos`, {
-      headers: { cookie: session.cookie },
-    });
-
-    if (todos.status !== 200) fail(`GET /api/todos answered ${String(todos.status)} ${todos.body}`);
-
-    return `GET /api/todos as demo → 200, ${String(JSON.parse(todos.body).todos.length)} todo(s)`;
   });
 
   for (const result of results) {

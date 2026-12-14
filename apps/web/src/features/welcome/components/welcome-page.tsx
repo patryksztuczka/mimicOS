@@ -21,9 +21,6 @@ export const WelcomePage = () => (
       </div>
       <div className="flex flex-wrap justify-center gap-3">
         <Button asChild className={ACTION}>
-          <Link to="/todos">{m.welcome_open_example()}</Link>
-        </Button>
-        <Button asChild variant="outline" className={`${ACTION} border-[1.5px] border-foreground`}>
           <Link to="/sign-up">{m.welcome_create_account()}</Link>
         </Button>
       </div>

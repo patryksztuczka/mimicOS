@@ -11,18 +11,12 @@ import {
   SignInPage,
   SignUpPage,
 } from "../features/auth/index.ts";
-import { TodosPage } from "../features/todos/index.ts";
 import { WelcomePage } from "../features/welcome/index.ts";
 import { AppLayout } from "./app-layout.tsx";
 import { NotFoundPage, RouteError } from "./route-error.tsx";
 import { SignedInLayout } from "./signed-in-layout.tsx";
 
-export const privateRoutes: Array<RouteObject> = [
-  {
-    path: "todos",
-    element: <TodosPage />,
-  },
-];
+export const privateRoutes: Array<RouteObject> = [];
 
 export const routes: Array<RouteObject> = [
   {
