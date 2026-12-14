@@ -1,4 +1,5 @@
 import { BODY_POINTS, BONES } from "@mimic-os/domain/capture/body-point";
+import type { PictureSize } from "@mimic-os/domain/capture/picture-size";
 import type { Pose } from "@mimic-os/domain/capture/pose";
 import { Option } from "effect";
 
@@ -16,11 +17,6 @@ export type Pen = Pick<
   | "lineWidth"
   | "lineCap"
 >;
-
-export interface PictureSize {
-  readonly width: number;
-  readonly height: number;
-}
 
 export const VISIBLE_FROM = 0.5;
 

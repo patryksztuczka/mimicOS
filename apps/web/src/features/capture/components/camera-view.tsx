@@ -1,48 +1,68 @@
 import { useAtomSubscribe } from "@effect/atom-react";
 import { latestFrame } from "@mimic-os/client-runtime/capture";
+import type { PictureSize } from "@mimic-os/domain/capture/picture-size";
+import type { Rotation } from "@mimic-os/domain/capture/rotation";
 import { Option } from "effect";
 import { useEffect, useRef } from "react";
 
+import { previewBox, turnedPreview } from "./preview-layout.ts";
 import { drawSkeleton } from "./skeleton-drawing.ts";
 
-export const CameraView = ({ preview }: { readonly preview: MediaStream }) => {
+export const CameraView = ({
+  preview,
+  rotation,
+  picture,
+}: {
+  readonly preview: MediaStream;
+  readonly rotation: Rotation;
+  readonly picture: PictureSize;
+}) => {
   const video = useRef<HTMLVideoElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const picture = video.current;
+    const camera = video.current;
 
-    if (picture === null) return undefined;
+    if (camera === null) return undefined;
 
-    picture.srcObject = preview;
+    camera.srcObject = preview;
 
     return () => {
-      picture.srcObject = null;
+      camera.srcObject = null;
     };
   }, [preview]);
 
   useAtomSubscribe(latestFrame, (frame) => {
-    const picture = video.current;
-    const surface = canvas.current;
-    const pen = surface?.getContext("2d") ?? null;
+    const pen = canvas.current?.getContext("2d") ?? null;
 
-    if (picture === null || surface === null || pen === null) return;
-
-    if (surface.width !== picture.videoWidth) surface.width = picture.videoWidth;
-
-    if (surface.height !== picture.videoHeight) surface.height = picture.videoHeight;
+    if (pen === null) return;
 
     drawSkeleton(
       pen,
       Option.flatMap(frame, (tracked) => tracked.pose),
-      surface,
+      picture,
     );
   });
 
   return (
-    <div className="relative overflow-hidden rounded-[10px] bg-foreground">
-      <video ref={video} autoPlay muted playsInline className="block w-full" />
-      <canvas ref={canvas} className="absolute inset-0 size-full" />
+    <div
+      className="relative mx-auto overflow-hidden rounded-[10px] bg-foreground"
+      style={previewBox(picture)}
+    >
+      <video
+        ref={video}
+        autoPlay
+        muted
+        playsInline
+        className="absolute top-1/2 left-1/2 block max-w-none"
+        style={turnedPreview(rotation, picture)}
+      />
+      <canvas
+        ref={canvas}
+        width={picture.width}
+        height={picture.height}
+        className="absolute inset-0 size-full"
+      />
     </div>
   );
 };

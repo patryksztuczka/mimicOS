@@ -1,4 +1,5 @@
 import type { PoseLandmarkerResult } from "@mediapipe/tasks-vision";
+import type { PictureTurn } from "@mimic-os/client-runtime/capture";
 import type { Landmark } from "@mimic-os/domain/capture/landmark";
 import type { Pose } from "@mimic-os/domain/capture/pose";
 import { Option } from "effect";
@@ -15,26 +16,31 @@ const NOT_REPORTED: Landmark = {
   visibility: 0,
 };
 
-const landmarkAt = (image: ImageLandmarks, world: WorldLandmarks, index: number): Landmark => {
+const landmarkAt = (
+  image: ImageLandmarks,
+  world: WorldLandmarks,
+  index: number,
+  turn: PictureTurn,
+): Landmark => {
   const inPicture = image[index];
   const inSpace = world[index];
 
   if (inPicture === undefined || inSpace === undefined) return NOT_REPORTED;
 
   return {
-    image: { x: inPicture.x, y: inPicture.y },
-    world: { x: inSpace.x, y: inSpace.y, z: inSpace.z },
+    image: turn.imagePoint({ x: inPicture.x, y: inPicture.y }),
+    world: turn.worldPoint({ x: inSpace.x, y: inSpace.y, z: inSpace.z }),
     visibility: Math.min(1, Math.max(0, inPicture.visibility)),
   };
 };
 
-export const poseFromResult = (result: PoseLandmarks): Option.Option<Pose> => {
+export const poseFromResult = (result: PoseLandmarks, turn: PictureTurn): Option.Option<Pose> => {
   const image = result.landmarks[0];
   const world = result.worldLandmarks[0];
 
   if (image === undefined || world === undefined) return Option.none();
 
-  const at = (index: number) => landmarkAt(image, world, index);
+  const at = (index: number) => landmarkAt(image, world, index, turn);
 
   return Option.some({
     landmarks: {

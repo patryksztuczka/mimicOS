@@ -12,6 +12,8 @@ import type { CharacterRendererApi, ShownCharacter } from "./character-renderer.
 import { character } from "./character.atoms.ts";
 import { CharacterModelLoadError } from "./character.errors.ts";
 
+type Session = ReturnType<PoseSourceApi["open"]>;
+
 interface Followed {
   readonly pose: Pose;
   readonly capturedAt: number;
@@ -33,12 +35,17 @@ const frame = (capturedAt: number, pose: Option.Option<Pose>): TrackedFrame => (
   pose,
 });
 
-const sessionOf = (frames: ReadonlyArray<TrackedFrame>) =>
-  Effect.succeed({ preview, frames: Stream.fromIterable(frames) });
+const sessionOf = (frames: ReadonlyArray<TrackedFrame>): Session =>
+  Effect.succeed({
+    preview,
+    rotation: 0,
+    picture: { width: 640, height: 480 },
+    frames: Stream.fromIterable(frames),
+  });
 
-const noCamera: PoseSourceApi["open"] = Effect.never;
+const noCamera: Session = Effect.never;
 
-const registryWith = (open: PoseSourceApi["open"], show: CharacterRendererApi["show"]) =>
+const registryWith = (session: Session, show: CharacterRendererApi["show"]) =>
   Effect.acquireRelease(
     Effect.sync(() =>
       AtomRegistry.make({
@@ -46,7 +53,10 @@ const registryWith = (open: PoseSourceApi["open"], show: CharacterRendererApi["s
           Atom.initialValue(
             clientLayer,
             Layer.mergeAll(
-              Layer.succeed(PoseSource, PoseSource.of({ open })),
+              Layer.succeed(
+                PoseSource,
+                PoseSource.of({ cameras: Stream.never, open: () => session }),
+              ),
               Layer.succeed(CharacterRenderer, CharacterRenderer.of({ show })),
             ),
           ),

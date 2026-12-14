@@ -4,7 +4,7 @@ Find what you need by who you are.
 
 ## I use the product
 
-- [Capture](user/capture.md): see the camera with your skeleton drawn over it and a knight that moves as you do, and what the frame rate, tracking time and skipped frames mean
+- [Capture](user/capture.md): choose a camera, turn its picture upright, see your skeleton drawn over it and a knight that moves as you do, and what the frame rate, tracking time and skipped frames mean
 
 ## I run or deploy it
 
@@ -22,7 +22,7 @@ Start with [AGENTS.md](../AGENTS.md) for the commands, where code goes and the s
 Then the [Context Map](../CONTEXT-MAP.md): it names the bounded contexts, how they relate, and links each one's folder under `internals/`. Each folder holds the context's glossary (`GLOSSARY.md`), its decisions (`adr/`) and, once written, one file per module recording the decisions and traps the code does not show.
 
 - [System-wide ADRs](internals/system/adr): the monorepo, Effect, the container host and Postgres, SQL and tests, comments, migrations, the shared contract, packages, the desktop app, client state in Effect atoms
-- [Capture](internals/capture): its [glossary](internals/capture/GLOSSARY.md) and [ADRs](internals/capture/adr): the Pose Source port and the MediaPipe adapter package
+- [Capture](internals/capture): its [glossary](internals/capture/GLOSSARY.md), [ADRs](internals/capture/adr) and the [Pose Source](internals/capture/pose-source.md) module file: the Pose Source port, the MediaPipe adapter package, Cameras and the Rotation
 - [Character](internals/character): its [glossary](internals/character/GLOSSARY.md) and [ADRs](internals/character/adr): the Character Renderer port, Retargeting and the three.js adapter package
 - [ADR template](internals/adr-template.md)
 

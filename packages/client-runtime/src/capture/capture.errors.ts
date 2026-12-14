@@ -15,6 +15,11 @@ export class CameraUnavailableError extends Schema.TaggedError<
   { readonly brand: unique symbol }
 >()("CameraUnavailableError", { cause: Schema.Defect() }) {}
 
+export class CameraListError extends Schema.TaggedError<
+  CameraListError,
+  { readonly brand: unique symbol }
+>()("CameraListError", { cause: Schema.Defect() }) {}
+
 export class PoseDetectorLoadError extends Schema.TaggedError<
   PoseDetectorLoadError,
   { readonly brand: unique symbol }

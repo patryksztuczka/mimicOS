@@ -7,19 +7,27 @@ Capture turns what a camera sees into the pose of the person in front of it, fra
 ### Session
 
 **Capture Session**:
-One run of capture, from the moment the user starts it until they stop it or it fails. While it is open it holds the Camera and yields a Tracked Frame for every camera frame it tracks.
+One run of capture, from the moment the user starts it until they stop it or it fails. While it is open it holds one Camera, turns its picture by one Rotation and yields a Tracked Frame for every camera frame it tracks.
 _Avoid_: Recording, stream, run
 
 **Camera**:
-The device whose picture a Capture Session tracks.
+A video input the system offers: a built-in camera, a webcam, a phone used as one. It has an id and a name, and the system may keep the name back until the user allows cameras. A Capture Session tracks the picture of one Camera.
 _Avoid_: Webcam, device, input
 
+**Rotation**:
+How far a Capture Session turns the Camera's picture: 0, 90, 180 or 270 degrees clockwise. Its Preview and its Landmarks are in the turned picture, so with the right Rotation the person stands upright when the Camera stands on its side.
+_Avoid_: Orientation, angle, flip
+
+**Capture Settings**:
+What the user chooses for a Capture Session: the Camera, or none to take the one the system picks, and the Rotation.
+_Avoid_: Options, config, preferences
+
 **Preview**:
-The live picture from the Camera, shown so the user can see what is being tracked.
+The live picture from the Camera, shown turned by the Rotation so the user can see what is being tracked.
 _Avoid_: Feed, viewfinder
 
 **Pose Source**:
-Whatever opens a Capture Session. It owns a Camera and finds the Pose in its frames. A model running in the browser is one Pose Source; a phone or a native detector would be another.
+Whatever lists the Cameras and opens a Capture Session on one of them. It finds the Pose in the Camera's frames. A model running in the browser is one Pose Source; a phone or a native detector would be another.
 _Avoid_: Detector, tracker, engine
 
 ### Pose
@@ -33,7 +41,7 @@ A named place on the body that a Pose locates, such as the left wrist or the rig
 _Avoid_: Joint, keypoint
 
 **Landmark**:
-Where one Body Point is in one Pose. It gives the position twice, in the camera picture and in space around the person's hips, with a Visibility. The position in space is in metres from the middle of the hips, with x toward the right edge of the picture, y down and z away from the Camera. Every Pose Source reports it this way.
+Where one Body Point is in one Pose. It gives the position twice, in the picture as the Rotation turned it and in space around the person's hips, with a Visibility. The position in space is in metres from the middle of the hips, with x toward the right edge of the turned picture, y down and z away from the Camera. Every Pose Source reports it this way.
 _Avoid_: Keypoint, coordinate
 
 **Visibility**:
