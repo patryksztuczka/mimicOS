@@ -4,7 +4,7 @@ Real-time motion capture from ordinary cameras, driving a 3D character live. Sta
 
 ## Status
 
-The project is at its starting point. The repository runs a home page, an api with a health check and a desktop window around the web app. Camera capture, pose tracking and the character are not built yet.
+The first slice works: the capture page shows the camera with your skeleton drawn over it and reports the frame rate and the tracking time, in a browser and in the desktop app ([Capture](docs/user/capture.md)). The 3D character, recording and more than one camera are not built yet.
 
 ## Stack
 

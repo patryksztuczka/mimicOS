@@ -5,7 +5,7 @@ Capture shows the picture from your camera with your skeleton drawn over it. Use
 ## Start and stop
 
 1. On the home page, choose **Open capture**.
-2. Choose **Start capture**. In a browser, allow the camera when the browser asks. The desktop app does not ask.
+2. Choose **Start capture**. In a browser, allow the camera when the browser asks. The desktop app does not ask, but your system may ask once whether the app may use the camera.
 3. Stand where the camera sees your whole body. The preview shows a dot on every body point and a line for every bone.
 4. Choose **Stop capture** to turn the camera off.
 
