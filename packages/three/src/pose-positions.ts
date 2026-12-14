@@ -9,6 +9,8 @@ export interface PosePositions {
   readonly visibility: Record<BodyPoint, number>;
 }
 
+export const FOLLOWED_FROM = 0.5;
+
 export const toCharacterSpace = (world: WorldPoint, into: Vector3): Vector3 =>
   into.set(world.x, -world.y, -world.z);
 
