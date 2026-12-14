@@ -5,22 +5,13 @@
       "path": "packages/capability"
     },
     {
-      "path": "packages/auth"
-    },
-    {
       "path": "packages/client-runtime"
-    },
-    {
-      "path": "packages/core"
     },
     {
       "path": "packages/database"
     },
     {
       "path": "packages/domain"
-    },
-    {
-      "path": "packages/mail"
     },
     {
       "path": "packages/ui"

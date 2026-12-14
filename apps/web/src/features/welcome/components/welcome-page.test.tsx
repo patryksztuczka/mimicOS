@@ -12,13 +12,10 @@ const renderPage = () =>
   );
 
 describe("WelcomePage", () => {
-  it("links to sign-up", () => {
+  it("shows what the project is", () => {
     renderPage();
 
-    expect(screen.getByRole("link", { name: "Create an account" })).toHaveAttribute(
-      "href",
-      "/sign-up",
-    );
+    expect(screen.getByRole("heading", { name: /Mistakes stop at the dam/ })).toBeInTheDocument();
   });
 
   it("lets keyboard users poke the beaver", () => {

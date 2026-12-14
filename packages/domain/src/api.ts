@@ -1,9 +1,7 @@
 import { HttpApi, OpenApi } from "effect/http-api";
 
-import { SignInMethodsHttpApi } from "./identity/sign-in-methods.http-api.ts";
 import { HealthHttpApi } from "./system/health.http-api.ts";
 
 export class Api extends HttpApi.make("mimic-os")
   .add(HealthHttpApi)
-  .add(SignInMethodsHttpApi)
   .annotateMerge(OpenApi.annotations({ title: "mimic-os API" })) {}

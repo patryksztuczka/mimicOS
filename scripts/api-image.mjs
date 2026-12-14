@@ -15,9 +15,8 @@ const READY_TIMEOUT_MS = 60_000;
 
 const CHECKS = [
   { path: "/api/health", status: 200, contentType: "application/json" },
-  { path: "/api/auth/get-session", status: 200, contentType: "application/json" },
   { path: "/", status: 200, contentType: "text/html", accept: "text/html" },
-  { path: "/sign-in", status: 200, contentType: "text/html", accept: "text/html" },
+  { path: "/no-such-page", status: 200, contentType: "text/html", accept: "text/html" },
 ];
 
 const suffix = randomBytes(4).toString("hex");
@@ -165,14 +164,6 @@ async function main() {
       `${String(HOST_PORT)}:3000`,
       "--env",
       `DATABASE_URL=postgres://postgres:postgres@${database}:5432/app`,
-      "--env",
-      `AUTH_SECRET=${randomBytes(32).toString("hex")}`,
-      "--env",
-      `AUTH_BASE_URL=http://localhost:${String(HOST_PORT)}`,
-      "--env",
-      "MAIL_TRANSPORT=mailpit",
-      "--env",
-      "MAILPIT_URL=http://mailpit.invalid:8025",
       IMAGE,
     ],
     { quiet: true },

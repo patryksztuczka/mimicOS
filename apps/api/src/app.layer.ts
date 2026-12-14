@@ -1,9 +1,5 @@
-import type { Database as AuthDatabase } from "@alchemy.run/better-auth/Database";
-import { Auth, SocialSignIn } from "@mimic-os/auth";
-import type { Mailer } from "@mimic-os/core/mail";
-import { MailpitMailer } from "@mimic-os/mail";
-import { Config, Effect, Layer } from "effect";
-import { HttpMiddleware, HttpRouter, HttpServerRequest } from "effect/http";
+import { Effect, Layer } from "effect";
+import { HttpMiddleware, HttpRouter } from "effect/http";
 import type { SqlClient } from "effect/sql";
 
 import { HttpLayer } from "./http/http.layer.ts";
@@ -12,42 +8,9 @@ export const AppLayer = HttpLayer;
 
 export const isApiPath = (pathname: string) => pathname === "/api" || pathname.startsWith("/api/");
 
-const isAuthPath = (pathname: string) =>
-  pathname === "/api/auth" || pathname.startsWith("/api/auth/");
-
-const MailerLayer: Layer.Layer<Mailer, Config.ConfigError> = Layer.unwrap(
-  Effect.map(
-    Config.Literals(["mailpit"], "MAIL_TRANSPORT"),
-    (transport) => ({ mailpit: MailpitMailer.layerConfig })[transport],
-  ),
-);
-
-export const AuthLayer = <E, R, DE, DR>(
-  auth: Layer.Layer<Auth, E, R>,
-  database: Layer.Layer<AuthDatabase, DE, DR>,
-) =>
-  auth.pipe(
-    Layer.provide(database),
-    Layer.provide(MailerLayer),
-    Layer.provide(SocialSignIn.layerConfig),
-  );
-
 export const ApiHandler = <E, R>(sql: Layer.Layer<SqlClient.SqlClient, E, R>) =>
   Effect.gen(function* () {
-    const auth = yield* Auth;
+    const app = yield* HttpRouter.toHttpEffect(AppLayer.pipe(Layer.provide(sql)));
 
-    const app = yield* HttpRouter.toHttpEffect(
-      AppLayer.pipe(Layer.provide(sql), Layer.provide(SocialSignIn.layerConfig)),
-    );
-
-    return {
-      fetch: HttpMiddleware.logger(
-        Effect.gen(function* () {
-          const request = yield* HttpServerRequest.HttpServerRequest;
-          const { pathname } = new URL(request.url, "http://localhost");
-
-          return isAuthPath(pathname) ? yield* auth.handle : yield* app;
-        }),
-      ),
-    };
+    return { fetch: HttpMiddleware.logger(app) };
   });

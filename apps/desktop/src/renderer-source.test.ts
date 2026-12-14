@@ -60,7 +60,7 @@ describe("resolveBundleRequest", () => {
     for (const url of [
       "https://app.example.com/",
       "https://app.example.com/takes/42",
-      "https://app.example.com/sign-in?x=1",
+      "https://app.example.com/settings?x=1",
     ]) {
       expect(resolve(url)).toEqual(file("index.html"));
     }

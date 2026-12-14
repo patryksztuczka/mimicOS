@@ -3,12 +3,12 @@
 An agent cannot drag a file into the GitHub editor, so the screenshots and recordings `verify-web` saves to `.scratch/evidence/` never reach the pull request. `pnpm -s pr-evidence <files>` uploads them to a public Cloudflare R2 bucket and prints the Markdown to paste into the Verification section:
 
 ```sh
-pnpm -s pr-evidence .scratch/evidence/home.png .scratch/evidence/sign-in.mp4
+pnpm -s pr-evidence .scratch/evidence/home.png .scratch/evidence/home.mp4
 ```
 
 ```md
 ![home](https://pub-….r2.dev/2026-10-31/6f1c…/home.png)
-[![sign in](https://pub-….r2.dev/2026-10-31/0b9e…/sign-in.png)](https://pub-….r2.dev/2026-10-31/0b9e…/sign-in.mp4)
+[![home](https://pub-….r2.dev/2026-10-31/0b9e…/home.png)](https://pub-….r2.dev/2026-10-31/0b9e…/home.mp4)
 ```
 
 GitHub plays only videos uploaded through its own editor, so a recording becomes an H.264 MP4 behind a still of its last frame; a click opens the video.

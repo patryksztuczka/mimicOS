@@ -20,7 +20,7 @@
 
 A beaver does not ask the river to behave; it builds a dam that holds. This starter works the same way. Every rule that a tool can check is a lint rule, a type, an Effect diagnostic, a hook or a CI step, so a mistake fails `pnpm verify` on your machine instead of waiting for a reviewer. Whatever no tool can check is written down once, short, in [AGENTS.md](AGENTS.md).
 
-It ships a working product, not a hello world: sign-in with a confirmation mail, an api served over HttpApi, Postgres migrations tested against a real database, and a welcome page with the beaver. Each piece shows how that layer is meant to be written, and each one can be cut (see [Keep or cut](.agents/skills/keep-or-cut/SKILL.md#6-keep-or-cut)).
+It ships a working product, not a hello world: an api served over HttpApi, Postgres migrations tested against a real database, a desktop shell, and a welcome page with the beaver. Each piece shows how that layer is meant to be written, and each one can be cut (see [Keep or cut](.agents/skills/keep-or-cut/SKILL.md#6-keep-or-cut)).
 
 ## Stack
 
@@ -28,7 +28,6 @@ It ships a working product, not a hello world: sign-in with a confirmation mail,
 - **A Node server in a container** for the api and the static SPA, one process on one origin. Cloudflare Workers is the alternative host.
 - **Any Postgres**: yours in production, Docker locally, Testcontainers in tests.
 - **Alchemy 2** (beta): the infrastructure is an Effect program in `apps/infra/alchemy.run.ts`.
-- **better-auth** for sign-in, wired through `@alchemy.run/better-auth`.
 - **React 19** with React Router, Effect atoms for data, React Hook Form (validated by the same Effect Schemas the api decodes), Tailwind 4, shadcn components and Paraglide for UI strings (English; add a locale in `apps/web/project.inlang`).
 - **Vite+ 1.4.0** (`vp`): dev server, build, Vitest, oxlint, oxfmt, task runner and Git hooks.
 - **TypeScript 7** with Effect diagnostics, **pnpm 11**, **Node 26**.
@@ -40,7 +39,7 @@ pnpm install
 pnpm dev
 ```
 
-[Local development](docs/operations/development.md) covers what to install first, the demo user, ports, mail, environment variables and social sign-in.
+[Local development](docs/operations/development.md) covers what to install first, ports, environment variables and the desktop app.
 
 ## Deploy
 
@@ -49,7 +48,7 @@ pnpm build
 pnpm run deploy      # alchemy deploy; plain `pnpm deploy` is a pnpm built-in
 ```
 
-One Alchemy stack builds the api image and runs it on a Docker host, this machine or a server over SSH, against a Postgres you bring. Point `DATABASE_URL` at the database and add a mail transport first. [Deploy](docs/operations/deploy.md) covers that and the Cloudflare host.
+One Alchemy stack builds the api image and runs it on a Docker host, this machine or a server over SSH, against a Postgres you bring. Point `DATABASE_URL` at the database first. [Deploy](docs/operations/deploy.md) covers that and the Cloudflare host.
 
 ## Make it yours
 

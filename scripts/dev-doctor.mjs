@@ -6,8 +6,6 @@ import { fileURLToPath } from "node:url";
 import { DATABASE_NAME, repositoryRoot } from "./dev-ports.mjs";
 import { isAlive, readState } from "./dev.mjs";
 
-const DEMO_USER = { name: "Demo", email: "demo@example.com", password: "demo12345" };
-
 const MIGRATION_FILE = /^(\d+)_[^.]+\.sql$/;
 
 function migrationIds(fileNames) {
@@ -21,11 +19,6 @@ function migrationIds(fileNames) {
 }
 
 const missingMigrations = (expected, applied) => expected.filter((id) => !applied.includes(id));
-
-const cookieHeader = (setCookies) => setCookies.map((cookie) => cookie.split(";")[0]).join("; ");
-
-const alreadyExists = (status, body) =>
-  status >= 400 && status < 500 && body.includes("USER_ALREADY_EXISTS");
 
 function compose(state, args) {
   return spawnSync("docker", ["compose", ...args], {
@@ -42,15 +35,8 @@ async function request(url, init) {
     ...init,
   });
 
-  return { status: response.status, body: await response.text(), headers: response.headers };
+  return { status: response.status, body: await response.text() };
 }
-
-const postJson = (url, body, headers) =>
-  request(url, {
-    method: "POST",
-    headers: { "content-type": "application/json", ...headers },
-    body: JSON.stringify(body),
-  });
 
 async function check(results, name, run) {
   try {
@@ -80,74 +66,6 @@ async function healthOf(url) {
   }
 
   return `GET ${url}/api/health → 200 ${response.body}`;
-}
-
-const VERIFY_LINK = /https?:\/\/\S*\/api\/auth\/verify-email\?\S+/;
-
-const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
-
-const signInDemo = (web) =>
-  postJson(
-    `${web}/api/auth/sign-in/email`,
-    { email: DEMO_USER.email, password: DEMO_USER.password },
-    {},
-  );
-
-async function verificationLink(mailpit) {
-  for (let attempt = 0; attempt < 20; attempt += 1) {
-    const search = await request(
-      `${mailpit}/api/v1/search?query=${encodeURIComponent(`to:${DEMO_USER.email}`)}`,
-      {},
-    );
-
-    const latest = JSON.parse(search.body).messages?.[0];
-
-    if (latest !== undefined) {
-      const message = JSON.parse(
-        (await request(`${mailpit}/api/v1/message/${latest.ID}`, {})).body,
-      );
-
-      const link = VERIFY_LINK.exec(message.Text)?.[0];
-
-      if (link !== undefined) return link;
-    }
-
-    await delay(250);
-  }
-
-  return fail(`no verification mail for ${DEMO_USER.email} in ${mailpit}`);
-}
-
-async function signedInCookie(web, mailpit) {
-  const signUp = await postJson(`${web}/api/auth/sign-up/email`, DEMO_USER, {});
-
-  if (signUp.status !== 200 && !alreadyExists(signUp.status, signUp.body)) {
-    fail(`sign-up answered ${String(signUp.status)} ${signUp.body.slice(0, 200)}`);
-  }
-
-  let signIn = await signInDemo(web);
-  let verified = false;
-
-  if (signIn.status === 403 && signIn.body.includes("EMAIL_NOT_VERIFIED")) {
-    const link = await verificationLink(mailpit);
-    const confirmation = await request(link, {});
-
-    if (confirmation.status >= 400) {
-      fail(`the verification link answered ${String(confirmation.status)}`);
-    }
-
-    verified = true;
-    signIn = await signInDemo(web);
-  }
-
-  if (signIn.status !== 200) {
-    fail(`sign-in answered ${String(signIn.status)} ${signIn.body.slice(0, 200)}`);
-  }
-
-  return {
-    verified,
-    cookie: cookieHeader(signIn.headers.getSetCookie()),
-  };
 }
 
 async function main() {
@@ -221,15 +139,6 @@ async function main() {
     return `applied ${applied.join(", ")}`;
   });
 
-  await check(results, "mailpit", async () => {
-    const info = await request(`${state.urls.mailpit}/api/v1/info`, {});
-
-    if (info.status !== 200)
-      fail(`GET ${state.urls.mailpit}/api/v1/info answered ${String(info.status)}`);
-
-    return `${state.urls.mailpit} (Mailpit ${String(JSON.parse(info.body).Version)})`;
-  });
-
   await check(results, "api", () => healthOf(state.urls.api));
   await check(results, "web proxy", () => healthOf(state.urls.web));
 
@@ -241,12 +150,6 @@ async function main() {
     }
 
     return `GET ${state.urls.web} → 200`;
-  });
-
-  await check(results, "demo user", async () => {
-    const session = await signedInCookie(state.urls.web, state.urls.mailpit);
-
-    return `${DEMO_USER.email} / ${DEMO_USER.password}${session.verified ? " verified through the mail in Mailpit," : ""} sign-in 200`;
   });
 
   for (const result of results) {

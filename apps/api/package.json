@@ -11,15 +11,10 @@
     "test": "vp test"
   },
   "dependencies": {
-    "@alchemy.run/better-auth": "catalog:",
     "@effect/platform-node": "catalog:",
     "@effect/sql-pg": "catalog:",
-    "@mimic-os/auth": "workspace:*",
-    "@mimic-os/core": "workspace:*",
     "@mimic-os/domain": "workspace:*",
-    "@mimic-os/mail": "workspace:*",
-    "effect": "catalog:",
-    "pg": "8.23.1"
+    "effect": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",

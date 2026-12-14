@@ -4,7 +4,7 @@ This file is the repo law for agents and contributors: what the project is for, 
 
 ## Project thesis
 
-`mimic-os` is a starting point for a TypeScript product built on Effect v4 end to end: an api that runs as a Node server in a container, a React SPA served by the same server, a Node CLI, and Postgres from any provider, deployed as one Alchemy stack. A Cloudflare Workers host ships as the alternative. The sign-in example is there to be replaced.
+`mimic-os` is a starting point for a TypeScript product built on Effect v4 end to end: an api that runs as a Node server in a container, a React SPA served by the same server, a Node CLI, and Postgres from any provider, deployed as one Alchemy stack. A Cloudflare Workers host ships as the alternative.
 
 It optimises for a codebase an agent can extend without making it worse. Every rule that can be a lint rule, a type or a hook is one, so a mistake fails `pnpm verify` instead of waiting for a reviewer. Rules that cannot be checked live in one place each and are short.
 
@@ -14,8 +14,8 @@ When a project starts from this template, the `keep-or-cut` skill rewrites this 
 
 - If `.agents/skills/keep-or-cut/` exists, nobody has set this project up from the template yet. Run the `keep-or-cut` skill before any other task.
 - Read [CONTEXT-MAP.md](CONTEXT-MAP.md) and the context's `GLOSSARY.md` before naming anything. Code uses the glossary's words.
-- Features are service methods in `packages/core/src/<context>/`; apps compose them and transports stay thin (root ADR 0007). An operation is one contract, implemented once and projected onto HttpApi (root ADR 0014). Its capability reads the Current User, calls one service method and maps its errors, if they are not already wire errors. Pure work (a slug, a label, a calculation) can be a plain function next to the service.
-- Before writing or reviewing Effect code, load the `effect-best-practices` skill. Before using an Effect, Alchemy or better-auth API you have not seen in this repo, read it at the pinned version: `pnpm sources:fetch` clones the tagged sources into `.repos/` (gitignored). Do not invent APIs.
+- Features are service methods in `packages/core/src/<context>/`; apps compose them and transports stay thin (root ADR 0007). An operation is one contract, implemented once and projected onto HttpApi (root ADR 0014). Its capability calls one service method and maps its errors, if they are not already wire errors. Pure work (a slug, a label, a calculation) can be a plain function next to the service.
+- Before writing or reviewing Effect code, load the `effect-best-practices` skill. Before using an Effect or Alchemy API you have not seen in this repo, read it at the pinned version: `pnpm sources:fetch` clones the tagged sources into `.repos/` (gitignored). Do not invent APIs.
 - SQL lives only in `packages/database/`, and a store is tested on real Postgres, never with an in-memory fake (root ADR 0003).
 - No prose comments in code. A workaround for someone else's bug keeps a `VENDOR:` comment (root ADR 0004).
 - Add a lint rule before cleaning up a pattern by hand, so it cannot come back. When you are corrected for the same thing twice, use the `correct` skill.
@@ -45,18 +45,18 @@ When a project starts from this template, the `keep-or-cut` skill rewrites this 
 | `pnpm env:check`                                      | `varlock load`: validates the environment, `.env.local` included, against `.env.schema`                                                                                 |
 | `pnpm check:suppressions`                             | counts lint and type-check suppressions against `suppressions.baseline.json`; reports growth, never fails                                                               |
 | `pnpm check:changed`                                  | format, lint, typecheck and unit tests for the files changed since `master`                                                                                             |
-| `pnpm dev:doctor`                                     | checks the running dev stack and Mailpit, and creates and verifies the demo user `demo@example.com` / `demo12345` through the mail                                      |
+| `pnpm dev:doctor`                                     | checks the running dev stack: the launcher, Postgres, the migrations, the api and the web app                                                                           |
 | `pnpm dev:desktop`                                    | builds `apps/desktop` and opens it on this checkout's running `pnpm dev`, with its own user data in `.dev/desktop`; arguments after `--` go to Electron                 |
 | `pnpm dev:status`, `pnpm dev:stop`, `pnpm db:down`    | show or stop the dev stack of this checkout; `db:down` also stops its Postgres                                                                                          |
 | `pnpm cli <command>`                                  | runs `apps/cli` (`db migrate`, `openapi`, `health`) against this checkout's database and api                                                                            |
 | `pnpm pr-evidence <files>`                            | uploads screenshots and recordings to the R2 bucket and prints the Markdown for a pull request ([pr-evidence](docs/operations/pr-evidence.md))                          |
-| `pnpm sources:fetch`                                  | clones the pinned sources of Effect, Alchemy and better-auth into `.repos/`                                                                                             |
+| `pnpm sources:fetch`                                  | clones the pinned sources of Effect, Alchemy and Electron into `.repos/`                                                                                                |
 | `pnpm run deploy`                                     | builds, migrates, then `alchemy deploy` of the container stack `apps/infra/alchemy.run.ts`. Plain `pnpm deploy` is pnpm's own command                                   |
 | `pnpm init:project -- --name <name> --scope <@scope>` | renames the project, the package scope and the service-id prefix                                                                                                        |
 
-`pnpm dev` derives its ports from a hash of the checkout path, so worktrees run side by side; each also gets its own Compose project, database and Mailpit inbox (local mail, root ADR 0006). `node scripts/dev.mjs ports` prints them, `.dev/state.json` holds the running URLs and pids, `.dev/logs/` the logs, and `DEV_WEB_PORT`, `DEV_API_PORT`, `DEV_POSTGRES_PORT` and `DEV_MAILPIT_PORT` override them.
+`pnpm dev` derives its ports from a hash of the checkout path, so worktrees run side by side; each also gets its own Compose project and database. `node scripts/dev.mjs ports` prints them, `.dev/state.json` holds the running URLs and pids, `.dev/logs/` the logs, and `DEV_WEB_PORT`, `DEV_API_PORT` and `DEV_POSTGRES_PORT` override them.
 
-Build the change first, then check it once at the end: `pnpm check:changed` for what you touched, then `pnpm verify`, plus `pnpm test:integration` when you touched SQL, migrations, auth or an endpoint, plus the `verify-web` skill when you touched the web UI.
+Build the change first, then check it once at the end: `pnpm check:changed` for what you touched, then `pnpm verify`, plus `pnpm test:integration` when you touched SQL, migrations or an endpoint, plus the `verify-web` skill when you touched the web UI.
 
 Git hooks come from Vite+: `pre-commit` runs `vp staged`, `commit-msg` checks the Conventional Commit subject, `pre-push` runs `pnpm verify`.
 
@@ -71,8 +71,7 @@ Git hooks come from Vite+: `pre-commit` runs `vp staged`, `commit-msg` checks th
 | a typed api client the apps share      | a port and its HttpApi layer in `packages/client-runtime/src/<context>/`; the app provides `HttpClient` and `ApiOrigin`                                                                                      |
 | data a screen reads or changes         | an atom in `packages/client-runtime/src/<context>/x.atoms.ts` on `clientRuntime`; the app reads it with `@effect/atom-react` (root ADR 0010)                                                                 |
 | a call to another system               | a port in the core module, the adapter in its own package, `packages/<system>/` (root ADR 0007)                                                                                                              |
-| an email                               | a template in `packages/core/src/mail/templates/`, sent through the `Mailer` port (root ADR 0006)                                                                                                            |
-| an entry point that runs services      | a composition root in `apps/<name>/` that provides core with adapter packages, and its own source of identity (root ADR 0007)                                                                                |
+| an entry point that runs services      | a composition root in `apps/<name>/` that provides core with adapter packages (root ADR 0007)                                                                                                                |
 | an env var or secret                   | a line in `.env.schema` (`@sensitive` for a secret), read with `Config` in a `layerConfig` in an adapter package; the local value in `.env.local`                                                            |
 | a screen                               | `apps/web/src/features/<name>/`; what other features may use is exported from its `index.ts`                                                                                                                 |
 | a UI primitive                         | `packages/ui`                                                                                                                                                                                                |
@@ -81,6 +80,8 @@ Git hooks come from Vite+: `pre-commit` runs `vp staged`, `commit-msg` checks th
 | a decision worth remembering           | an ADR (the `domain-modeling` skill)                                                                                                                                                                         |
 | how a user does something              | a section in `docs/user/<feature>.md`, in the product's voice ([docs/README.md](docs/README.md#writing-user-docs))                                                                                           |
 | a setup, deploy or debugging procedure | `docs/operations/`                                                                                                                                                                                           |
+
+`packages/core` does not exist yet: setup cut the template's only contexts, and a package with no source fails the checks. The first context creates it again (`package.json`, `tsconfig.json` and `vite.config.ts`, as in the template) and adds it to the root `tsconfig.json`.
 
 ## Autonomy
 

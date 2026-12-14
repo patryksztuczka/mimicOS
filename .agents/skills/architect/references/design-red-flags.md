@@ -10,7 +10,7 @@ A large interface that hides little. Callers coordinate several methods to finis
 
 ## Information leakage
 
-Several modules depend on the same internal decision, so changing it means coordinated edits. Putting a transport, storage or framework type on a public signature is leakage: a SQL row, a better-auth object, a Cloudflare binding. Decode into domain types behind the interface (the `principle-boundary-discipline` skill).
+Several modules depend on the same internal decision, so changing it means coordinated edits. Putting a transport, storage or framework type on a public signature is leakage: a SQL row, a vendor SDK object, a Cloudflare binding. Decode into domain types behind the interface (the `principle-boundary-discipline` skill).
 
 ## Split by step instead of by knowledge
 

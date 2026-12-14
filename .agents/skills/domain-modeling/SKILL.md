@@ -22,7 +22,7 @@ Build and sharpen the project's domain model while you design. This skill is the
     │   ├── GLOSSARY.md       ← what each term means
     │   ├── adr/              ← the decisions, in the order they were made
     │   └── <module>.md       ← a module file: decisions and traps the code does not show
-    └── identity/
+    └── <another context>/
 ```
 
 A context folder mirrors a context folder in code: `packages/core/src/<context>/` and `packages/domain/src/<context>/`. Create files lazily, only when you have something to write. A context with no `adr/` folder gets one with its first ADR.
@@ -71,7 +71,7 @@ If a definition needs one of the forbidden items to make sense, it describes the
 
 When two contexts use a term, one owns it and carries the full definition. The other keeps one sentence on how it frames the term, plus a link to the owner's entry. Two full definitions in different words are a defect: the day they disagree, nobody can say which is right.
 
-Pick the owner by asking which context would have to change if the term's meaning changed. The context that produces the thing usually owns the word. Identity owns User, for example; another context that says a row belongs to a User links to Identity's entry.
+Pick the owner by asking which context would have to change if the term's meaning changed. The context that produces the thing usually owns the word. A Billing context owns Invoice, for example; another context that says a row belongs to an Invoice links to Billing's entry.
 
 One home per piece of knowledge is the general rule, in [docs/README.md](../../../docs/README.md#where-a-sentence-belongs); what a comment may say is root ADR 0004. This skill covers `GLOSSARY.md`, `CONTEXT-MAP.md`, module files and ADRs.
 
@@ -91,7 +91,7 @@ A new bounded context gets, in one change: a line in `CONTEXT-MAP.md` with its r
 
 ### Recording a decision
 
-An ADR goes in the owning context's `docs/internals/<context>/adr/`, or in `docs/internals/system/adr/` when it belongs to no single context. Number it one past the highest number in that folder; numbering is per folder, and it is cited as "Identity ADR 0001" or "root ADR 0004". Never renumber an existing ADR. Start from [`docs/internals/adr-template.md`](../../../docs/internals/adr-template.md).
+An ADR goes in the owning context's `docs/internals/<context>/adr/`, or in `docs/internals/system/adr/` when it belongs to no single context. Number it one past the highest number in that folder; numbering is per folder, and it is cited as "<Context> ADR 0001" or "root ADR 0004". Never renumber an existing ADR. Start from [`docs/internals/adr-template.md`](../../../docs/internals/adr-template.md).
 
 In the same change, update the module file the decision affects, so the current state and the history never disagree. If the decision changes a term's meaning, update the glossary entry too. When an ADR replaces an older one, set the older one's status to `superseded by <context> ADR NNNN` and leave its text alone.
 

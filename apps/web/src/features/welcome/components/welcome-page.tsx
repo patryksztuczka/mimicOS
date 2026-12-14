@@ -1,10 +1,5 @@
-import { Button } from "@mimic-os/ui/components/button";
-import { Link } from "react-router";
-
 import { m } from "../../../paraglide/messages.js";
 import { Beaver } from "./beaver.tsx";
-
-const ACTION = "h-11 rounded-[10px] px-[22px] text-[15px] font-semibold";
 
 export const WelcomePage = () => (
   <div className="flex flex-col gap-24 pt-8 sm:pt-[72px]">
@@ -18,11 +13,6 @@ export const WelcomePage = () => (
         <p className="max-w-[560px] text-lg leading-7 text-pretty text-muted-foreground">
           {m.welcome_lead()}
         </p>
-      </div>
-      <div className="flex flex-wrap justify-center gap-3">
-        <Button asChild className={ACTION}>
-          <Link to="/sign-up">{m.welcome_create_account()}</Link>
-        </Button>
       </div>
     </section>
   </div>

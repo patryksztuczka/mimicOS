@@ -1,11 +1,9 @@
-import { CloudflareHyperdrive } from "@alchemy.run/better-auth/CloudflareHyperdrive";
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as SQL from "@alchemy.run/sql/Postgres";
-import { ApiHandler, AuthLayer } from "@mimic-os/api/app";
-import { Auth } from "@mimic-os/auth";
+import { ApiHandler } from "@mimic-os/api/app";
 import * as Alchemy from "alchemy";
 import * as Http from "alchemy/Http";
-import { Config, Effect, Layer, Redacted } from "effect";
+import { Config, Effect, Redacted } from "effect";
 
 const LOCAL_DATABASE_URL = "postgres://postgres:postgres@localhost:5432/app";
 
@@ -43,10 +41,6 @@ const Database = Effect.gen(function* () {
   });
 });
 
-const WorkerAuthLayer = Layer.unwrap(
-  Effect.map(Database, (connection) => AuthLayer(Auth.layer, CloudflareHyperdrive(connection))),
-);
-
 export default class Api extends Cloudflare.Worker<Api>()(
   "Api",
   Effect.map(Config.Port("DEV_API_PORT").pipe(Config.withDefault(1337)), (port) => ({
@@ -66,7 +60,5 @@ export default class Api extends Cloudflare.Worker<Api>()(
     return yield* ApiHandler(SQL.PostgresLayer({ url: hyperdrive.connectionString })).pipe(
       Effect.provide(Http.Platform),
     );
-  }).pipe(
-    Effect.provide(WorkerAuthLayer.pipe(Layer.provideMerge(Cloudflare.Hyperdrive.ConnectBinding))),
-  ),
+  }).pipe(Effect.provide(Cloudflare.Hyperdrive.ConnectBinding)),
 ) {}

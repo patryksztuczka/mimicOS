@@ -1,6 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import { Auth, SocialSignIn } from "@mimic-os/auth";
-import { Effect, Layer, Option } from "effect";
+import { Effect, Layer } from "effect";
 import { HttpRouter, HttpServer } from "effect/http";
 
 import { HttpLayer } from "./http.layer.ts";
@@ -10,11 +9,7 @@ const send = (handler: (request: Request) => Promise<Response>, request: Request
 
 const serve = Effect.gen(function* () {
   const { handler, dispose } = HttpRouter.toWebHandler(
-    HttpLayer.pipe(
-      Layer.provide(SocialSignIn.layer({ github: Option.none(), google: Option.none() })),
-      Layer.provide(Layer.mock(Auth)({})),
-      Layer.provide(HttpServer.layerServices),
-    ),
+    HttpLayer.pipe(Layer.provide(HttpServer.layerServices)),
     { disableLogger: true },
   );
 
@@ -34,16 +29,12 @@ describe("HttpLayer", () => {
     }),
   );
 
-  it.effect("lists the sign-in methods without a session", () =>
+  it.effect("answers 404 for a path the api does not serve", () =>
     Effect.gen(function* () {
       const handler = yield* serve;
-      const response = yield* send(handler, new Request("http://localhost/api/sign-in-methods"));
+      const response = yield* send(handler, new Request("http://localhost/api/nope"));
 
-      assert.strictEqual(response.status, 200);
-      assert.deepStrictEqual(yield* Effect.promise(() => response.json()), {
-        emailVerificationRequired: true,
-        socialProviders: [],
-      });
+      assert.strictEqual(response.status, 404);
     }),
   );
 });

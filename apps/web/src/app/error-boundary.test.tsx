@@ -37,7 +37,7 @@ describe("error recovery", () => {
       {
         element: (
           <>
-            <nav>session navigation</nav>
+            <nav>header navigation</nav>
             <Outlet />
           </>
         ),

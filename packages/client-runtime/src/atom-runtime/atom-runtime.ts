@@ -1,13 +1,11 @@
 import { Effect, Layer } from "effect";
 import { Atom } from "effect/reactivity";
 
-import type { SignInMethodsClient } from "../identity/index.ts";
-import { SessionExpiry } from "../session/index.ts";
 import { ClientLayerMissingError } from "./atom-runtime.errors.ts";
 
-export type ClientServices = SignInMethodsClient;
+export type ClientServices = never;
 
-export type ClientLayer = Layer.Layer<ClientServices, never, SessionExpiry>;
+export type ClientLayer = Layer.Layer<ClientServices>;
 
 const layerUnset: ClientLayer = Layer.effectContext(
   Effect.die(
@@ -19,6 +17,4 @@ const layerUnset: ClientLayer = Layer.effectContext(
 
 export const clientLayer = Atom.make<ClientLayer>(layerUnset).pipe(Atom.keepAlive);
 
-export const clientRuntime = Atom.runtime((get) =>
-  get(clientLayer).pipe(Layer.provide(SessionExpiry.layer)),
-);
+export const clientRuntime = Atom.runtime((get) => get(clientLayer));

@@ -1,6 +1,6 @@
 # Business logic in packages/core, each adapter in its own package
 
-**Status:** accepted, 2026-11-08.
+**Status:** accepted, 2026-11-08. The todos example, authentication and mail were cut on 2026-12-14 when this project was set up from the template, so `packages/core`, `packages/auth` and `packages/mail` named below do not exist until a context needs them. The rule stands.
 
 A CLI command, an MCP server or a local backend for a desktop app needs the same rules as the api. If the services lived in `apps/api`, each of them would have to call the api over HTTP, import `@mimic-os/api` with all its host dependencies, or implement the rules a second time.
 

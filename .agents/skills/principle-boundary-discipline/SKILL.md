@@ -21,7 +21,7 @@ Validate where data enters the system. Inside, trust the types. Validation scatt
 ## Rules
 
 - Decode once, at the edge, with `Schema.decodeUnknownEffect`. Inside, take the decoded type and do not check it again.
-- Do not pass the edge's own representation inward or outward: no raw request, SQL row, better-auth object or Cloudflare binding in a service signature. Expose the domain type.
+- Do not pass the edge's own representation inward or outward: no raw request, SQL row, vendor SDK object or Cloudflare binding in a service signature. Expose the domain type.
 - Handlers decode, call one service method and map its errors (`services.placement`). Logic in a handler is logic that cannot be tested without HTTP.
 - Work that needs no services is a pure function next to the service.
 

@@ -27,7 +27,7 @@ DEPLOY_DOCKER_HOST=ssh://deploy@example.com
 API_PORT=3000
 ```
 
-The image is built on that server, so a laptop on a different CPU architecture needs no cross-build. The container publishes `API_PORT` (3000 by default) and has no TLS: put Caddy, Traefik or a load balancer in front of it, and set `AUTH_BASE_URL` to the public origin.
+The image is built on that server, so a laptop on a different CPU architecture needs no cross-build. The container publishes `API_PORT` (3000 by default) and has no TLS: put Caddy, Traefik or a load balancer in front of it.
 
 ### Deploy
 
@@ -35,7 +35,7 @@ The image is built on that server, so a laptop on a different CPU architecture n
 pnpm run deploy      # plain `pnpm deploy` is a pnpm built-in
 ```
 
-The deploy builds every package, applies `packages/database/migrations/` to `DATABASE_URL` with `cli db migrate` (root ADR 0011), then runs `alchemy deploy` on `apps/infra/alchemy.run.ts`. The stack generates better-auth's signing secret, builds `apps/infra/api.Dockerfile` and starts the container with `restart: unless-stopped`. It passes the container `DATABASE_URL`, the generated `AUTH_SECRET`, and the `AUTH_*`, `MAIL_*`, `GITHUB_*` and `GOOGLE_*` variables that are set. No secret goes in a committed file.
+The deploy builds every package, applies `packages/database/migrations/` to `DATABASE_URL` with `cli db migrate` (root ADR 0011), then runs `alchemy deploy` on `apps/infra/alchemy.run.ts`. The stack builds `apps/infra/api.Dockerfile` and starts the container with `restart: unless-stopped`. It passes the container `DATABASE_URL`. No secret goes in a committed file.
 
 `pnpm --filter @mimic-os/infra run destroy` removes the container and the image.
 
@@ -68,7 +68,3 @@ pnpm --filter @mimic-os/infra run deploy:cloudflare
 ## Before a deploy
 
 A deploy to a shared stage, `alchemy destroy`, and a deploy whose plan replaces or deletes a resource need the owner's approval before you run them ([AGENTS.md](../../AGENTS.md#ask-first)).
-
-## Mail transport
-
-Sign-up sends a confirmation link, so a deployed api needs a way to send mail. Only Mailpit exists today, and without a real transport the api refuses to start. Root ADR 0006 describes how to add one and set `MAIL_TRANSPORT`.

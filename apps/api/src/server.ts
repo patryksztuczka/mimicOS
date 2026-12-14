@@ -1,14 +1,12 @@
 // @effect-diagnostics nodeBuiltinImport:off -- NodeHttpServer listens on a server that node:http creates
 import { createServer } from "node:http";
 
-import { Postgres as AuthPostgres } from "@alchemy.run/better-auth/Postgres";
 import { NodeHttpServer, NodeRuntime } from "@effect/platform-node";
 import { PgClient } from "@effect/sql-pg";
-import { Auth } from "@mimic-os/auth";
 import { Config, Effect, Layer, Option } from "effect";
 import { HttpServer, HttpServerRequest, HttpStaticServer } from "effect/http";
 
-import { ApiHandler, AuthLayer, isApiPath } from "./app.layer.ts";
+import { ApiHandler, isApiPath } from "./app.layer.ts";
 
 const DatabaseUrl = Config.Redacted("DATABASE_URL");
 
@@ -16,10 +14,6 @@ const ServerLayer = Layer.unwrap(
   Effect.map(Config.Port("PORT").pipe(Config.withDefault(3000)), (port) =>
     NodeHttpServer.layer(createServer, { port }),
   ),
-);
-
-const ServerAuthLayer = Layer.unwrap(
-  Effect.map(DatabaseUrl, (url) => AuthLayer(Auth.layerConfig, AuthPostgres(url))),
 );
 
 const WebApp = Effect.gen(function* () {
@@ -46,7 +40,6 @@ const Handler = Effect.gen(function* () {
 });
 
 Layer.unwrap(Effect.map(Handler, ({ fetch }) => HttpServer.serve(fetch))).pipe(
-  Layer.provide(ServerAuthLayer),
   Layer.provide(ServerLayer),
   Layer.launch,
   NodeRuntime.runMain,
