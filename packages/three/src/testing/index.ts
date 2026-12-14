@@ -86,6 +86,7 @@ export const FIGURE_RIG: Rig = {
     rightToes: "toes.r",
   },
   hidden: ["sword"],
+  faces: "forward",
 };
 
 const LIMB_AXIS = { x: new Vector3(1, 0, 0), y: new Vector3(0, 1, 0) };
@@ -162,4 +163,14 @@ export const figure = (options: FigureOptions): Object3D => {
   if (sword !== undefined) part(sword, "sword", [-0.7, 0.95, 0.1]);
 
   return root;
+};
+
+export const facingBack = (options: FigureOptions): Object3D => {
+  const model = new Object3D();
+  const turned = figure(options);
+
+  turned.rotation.y = Math.PI;
+  model.add(turned);
+
+  return model;
 };

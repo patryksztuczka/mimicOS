@@ -29,4 +29,5 @@ export const KNIGHT: Rig = {
     "Round_Shield",
     "Spike_Shield",
   ],
+  faces: "forward",
 };

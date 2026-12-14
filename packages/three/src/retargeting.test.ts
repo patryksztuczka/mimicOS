@@ -2,10 +2,11 @@ import { Result } from "effect";
 import { Object3D, Quaternion, Vector3 } from "three";
 import { describe, expect, it } from "vite-plus/test";
 
+import { castFigure } from "./figure.ts";
 import { emptyPosePositions, readPose } from "./pose-positions.ts";
 import { bindRig, poseRig, standOnGround } from "./retargeting.ts";
 import type { BoundRig } from "./retargeting.ts";
-import { figure, FIGURE_RIG, standing } from "./testing/index.ts";
+import { facingBack, figure, FIGURE_RIG, standing } from "./testing/index.ts";
 
 const UP = new Vector3(0, 1, 0);
 
@@ -162,6 +163,20 @@ describe("poseRig", () => {
     expect(
       facing(posed(figure({ limbsRestAlong: "y" }), standing())).angleTo(FORWARD),
     ).toBeLessThan(CLOSE);
+  });
+
+  it("poses a model whose file faces back like one that faces forward", () => {
+    const root = posed(
+      castFigure(facingBack({ limbsRestAlong: "y" }), { ...FIGURE_RIG, faces: "back" }),
+      standing({ left_elbow: [0.2, -0.8, 0], left_wrist: [0.2, -1.05, 0] }),
+    );
+
+    expect(facing(root).angleTo(FORWARD)).toBeLessThan(CLOSE);
+    expect(heading(root, "upperarml", "lowerarml").angleTo(UP)).toBeLessThan(CLOSE);
+    expect(heading(root, "upperarmr", "lowerarmr").angleTo(LEFT.clone().negate())).toBeLessThan(
+      CLOSE,
+    );
+    expect(heading(root, "footl", "toesl").z).toBeGreaterThan(0.9);
   });
 
   it("turns the head to the side the person looks to", () => {
