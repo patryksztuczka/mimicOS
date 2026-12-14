@@ -177,6 +177,9 @@ importers:
       '@mimic-os/client-runtime':
         specifier: workspace:*
         version: link:../../packages/client-runtime
+      '@mimic-os/mediapipe':
+        specifier: workspace:*
+        version: link:../../packages/mediapipe
       '@mimic-os/ui':
         specifier: workspace:*
         version: link:../../packages/ui

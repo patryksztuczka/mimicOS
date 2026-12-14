@@ -1,9 +1,10 @@
 import { Effect, Layer } from "effect";
 import { Atom } from "effect/reactivity";
 
+import type { PoseSource } from "../capture/index.ts";
 import { ClientLayerMissingError } from "./atom-runtime.errors.ts";
 
-export type ClientServices = never;
+export type ClientServices = PoseSource;
 
 export type ClientLayer = Layer.Layer<ClientServices>;
 

@@ -2,6 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import { Effect, Layer } from "effect";
 import { Atom, AtomRegistry } from "effect/reactivity";
 
+import { PoseSource } from "../capture/index.ts";
 import { ClientLayerMissingError } from "./atom-runtime.errors.ts";
 import { clientLayer, clientRuntime } from "./atom-runtime.ts";
 import type { ClientLayer } from "./atom-runtime.ts";
@@ -21,7 +22,7 @@ const registryOf = (layers: ReadonlyArray<ClientLayer>) =>
 describe("clientRuntime", () => {
   it.effect("runs an atom on the client layer the app seeded", () =>
     Effect.gen(function* () {
-      const registry = yield* registryOf([Layer.empty]);
+      const registry = yield* registryOf([Layer.mock(PoseSource, {})]);
 
       assert.strictEqual(yield* AtomRegistry.getResult(registry, ready), "ready");
     }),
