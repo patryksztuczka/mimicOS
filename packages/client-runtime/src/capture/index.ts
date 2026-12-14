@@ -16,6 +16,10 @@ export { summarizeFrames } from "./frame-statistics.ts";
 
 export type { FrameStatistics } from "./frame-statistics.ts";
 
+export { pictureTurn, turnedClockwise, turnedCounterclockwise } from "./picture-turn.ts";
+
+export type { PictureTurn } from "./picture-turn.ts";
+
 export { capture, latestFrame } from "./capture.atoms.ts";
 
 export type { Capture } from "./capture.atoms.ts";
