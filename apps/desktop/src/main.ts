@@ -5,6 +5,7 @@ import type { Event, WebContents } from "electron";
 
 import { BundleReadError, RendererLoadError } from "./desktop.errors.ts";
 import { NavigationVerdict, navigationVerdict } from "./navigation.ts";
+import { allowsPermission } from "./permissions.ts";
 import {
   appUrl,
   RendererSource,
@@ -82,19 +83,37 @@ const serveBundle = (bundle: Bundle) =>
     );
   });
 
-const denyPermissions = Effect.acquireRelease(
-  Effect.sync(() => {
-    session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) =>
-      callback(false),
-    );
-    session.defaultSession.setPermissionCheckHandler(() => false);
-  }),
-  () =>
+const guardPermissions = (home: URL) =>
+  Effect.acquireRelease(
     Effect.sync(() => {
-      session.defaultSession.setPermissionRequestHandler(null);
-      session.defaultSession.setPermissionCheckHandler(null);
+      session.defaultSession.setPermissionRequestHandler(
+        (_contents, permission, callback, details) =>
+          callback(
+            allowsPermission(home, {
+              permission,
+              requestingUrl: details.requestingUrl,
+              mediaTypes: "mediaTypes" in details ? (details.mediaTypes ?? []) : [],
+            }),
+          ),
+      );
+      session.defaultSession.setPermissionCheckHandler(
+        (_contents, permission, requestingOrigin, details) =>
+          allowsPermission(home, {
+            permission,
+            requestingUrl: requestingOrigin,
+            mediaTypes:
+              details.mediaType === "video" || details.mediaType === "audio"
+                ? [details.mediaType]
+                : [],
+          }),
+      );
     }),
-);
+    () =>
+      Effect.sync(() => {
+        session.defaultSession.setPermissionRequestHandler(null);
+        session.defaultSession.setPermissionCheckHandler(null);
+      }),
+  );
 
 const openExternally = (verdict: NavigationVerdict) =>
   NavigationVerdict.match(verdict, {
@@ -221,7 +240,7 @@ const runShell = (source: RendererSource) =>
 
     yield* focusOnSecondInstance;
     yield* Effect.promise(() => app.whenReady());
-    yield* denyPermissions;
+    yield* guardPermissions(home);
 
     if (RendererSource.guards.Bundle(source)) yield* serveBundle(source);
     yield* reopenOnActivate(home);
