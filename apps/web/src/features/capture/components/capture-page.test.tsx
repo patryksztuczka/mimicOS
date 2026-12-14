@@ -87,6 +87,33 @@ describe("CapturePage", () => {
     expect(screen.getByText("119")).toBeInTheDocument();
   });
 
+  it("shows the character while capture runs and closes it when capture stops", async () => {
+    const shownOn = Promise.withResolvers<HTMLCanvasElement>();
+    const closed = Promise.withResolvers<string>();
+
+    const { container } = renderPage(sessionOf(Stream.never), (canvas) =>
+      Effect.acquireRelease(
+        Effect.sync(() => {
+          shownOn.resolve(canvas);
+
+          return { follow: () => Effect.void };
+        }),
+        () => Effect.sync(() => closed.resolve("closed")),
+      ),
+    );
+
+    start();
+
+    const canvas = await shownOn.promise;
+
+    expect(container).toContainElement(canvas);
+
+    fireEvent.click(screen.getByRole("button", { name: "Stop capture" }));
+
+    expect(await closed.promise).toBe("closed");
+    expect(container).not.toContainElement(canvas);
+  });
+
   it("stops capture and starts it a second time", async () => {
     renderPage(sessionOf(Stream.never));
     start();

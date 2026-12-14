@@ -5,6 +5,7 @@ import { AsyncResult, Atom } from "effect/reactivity";
 import type { ReactNode } from "react";
 
 import { m } from "../../../paraglide/messages.js";
+import { CharacterView } from "../../character/index.ts";
 import { CameraView } from "./camera-view.tsx";
 import { captureFailureMessage } from "./capture-failure.ts";
 import { FrameStatisticsLine } from "./frame-statistics-line.tsx";
@@ -59,7 +60,10 @@ export const CapturePage = () => {
       onDefect: () => <Failure message={m.capture_failed()} onRetry={start} />,
       onSuccess: ({ value }) => (
         <>
-          <CameraView preview={value.preview} />
+          <div className="grid gap-4 md:grid-cols-2 lg:-mx-24 xl:-mx-48">
+            <CameraView preview={value.preview} />
+            <CharacterView />
+          </div>
           <FrameStatisticsLine statistics={value.statistics} />
           <div>
             <Button type="button" variant="outline" onClick={stop}>
