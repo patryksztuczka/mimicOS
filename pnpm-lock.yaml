@@ -320,6 +320,9 @@ importers:
 
   packages/three:
     dependencies:
+      '@mimic-os/client-runtime':
+        specifier: workspace:*
+        version: link:../client-runtime
       '@mimic-os/domain':
         specifier: workspace:*
         version: link:../domain

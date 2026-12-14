@@ -9,6 +9,7 @@
     "test": "vp test"
   },
   "dependencies": {
+    "@mimic-os/client-runtime": "workspace:*",
     "@mimic-os/domain": "workspace:*",
     "effect": "catalog:",
     "three": "0.187.0"
