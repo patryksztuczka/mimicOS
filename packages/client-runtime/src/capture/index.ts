@@ -4,6 +4,7 @@ export type { CaptureSession, PoseSourceApi } from "./pose-source.ts";
 
 export {
   CameraAccessDeniedError,
+  CameraListError,
   CameraNotFoundError,
   CameraUnavailableError,
   PoseDetectionError,
@@ -20,6 +21,6 @@ export { pictureTurn, turnedClockwise, turnedCounterclockwise } from "./picture-
 
 export type { PictureTurn } from "./picture-turn.ts";
 
-export { capture, latestFrame } from "./capture.atoms.ts";
+export { cameras, capture, captureSettings, latestFrame } from "./capture.atoms.ts";
 
 export type { Capture } from "./capture.atoms.ts";

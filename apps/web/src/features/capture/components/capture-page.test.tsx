@@ -27,18 +27,26 @@ const frames = (count: number): ReadonlyArray<TrackedFrame> =>
   }));
 
 const sessionOf = (tracked: Stream.Stream<TrackedFrame, CaptureError>) =>
-  Effect.succeed({ preview: new MediaStream(), frames: tracked });
+  Effect.succeed({
+    preview: new MediaStream(),
+    rotation: 0 as const,
+    picture: { width: 640, height: 480 },
+    frames: tracked,
+  });
 
 const showStill: CharacterRendererApi["show"] = () => Effect.succeed({ follow: () => Effect.void });
 
-const renderPage = (open: PoseSourceApi["open"], show = showStill) =>
+const renderPage = (session: ReturnType<PoseSourceApi["open"]>, show = showStill) =>
   render(
     <RegistryProvider
       initialValues={[
         Atom.initialValue(
           clientLayer,
           Layer.mergeAll(
-            Layer.succeed(PoseSource, PoseSource.of({ open })),
+            Layer.succeed(
+              PoseSource,
+              PoseSource.of({ cameras: Stream.never, open: () => session }),
+            ),
             Layer.succeed(CharacterRenderer, CharacterRenderer.of({ show })),
           ),
         ),

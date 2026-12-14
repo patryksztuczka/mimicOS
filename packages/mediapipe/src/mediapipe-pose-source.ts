@@ -2,12 +2,16 @@ import { PoseLandmarker } from "@mediapipe/tasks-vision";
 import wasmLoaderPath from "@mediapipe/tasks-vision/vision_wasm_internal.js?url";
 import wasmBinaryPath from "@mediapipe/tasks-vision/vision_wasm_internal.wasm?url";
 import {
+  CameraListError,
   CameraUnavailableError,
+  pictureTurn,
   PoseDetectionError,
   PoseDetectorLoadError,
   PoseSource,
 } from "@mimic-os/client-runtime/capture";
-import type { CaptureError } from "@mimic-os/client-runtime/capture";
+import type { CaptureError, PictureTurn } from "@mimic-os/client-runtime/capture";
+import type { CameraId } from "@mimic-os/domain/capture/camera";
+import type { CaptureSettings } from "@mimic-os/domain/capture/capture-settings";
 import type { TrackedFrame } from "@mimic-os/domain/capture/tracked-frame";
 import {
   Cause,
@@ -16,24 +20,22 @@ import {
   Effect,
   Layer,
   Option,
+  PubSub,
   Queue,
   Result,
   Scope,
   Stream,
 } from "effect";
 
+import { cameraConstraints } from "./camera-constraints.ts";
 import { cameraFailure } from "./camera-failure.ts";
+import { camerasAmong } from "./listed-cameras.ts";
 import { poseFromResult } from "./mediapipe-pose.ts";
 import { skippedBetween } from "./skipped-frames.ts";
 
 export interface MediapipeOptions {
   readonly modelUrl: URL;
 }
-
-const IDEAL_VIDEO: MediaTrackConstraints = {
-  width: { ideal: 1280 },
-  height: { ideal: 720 },
-};
 
 const NANOS_PER_MILLI = 1_000_000;
 
@@ -56,16 +58,35 @@ const loadLandmarker = (modelUrl: URL) =>
     (landmarker) => Effect.sync(() => landmarker.close()),
   );
 
-const openCamera = Effect.acquireRelease(
-  Effect.tryPromise({
-    try: () => navigator.mediaDevices.getUserMedia({ video: IDEAL_VIDEO, audio: false }),
-    catch: cameraFailure,
-  }),
-  (camera) =>
-    Effect.sync(() => {
-      for (const track of camera.getTracks()) track.stop();
+const openCamera = (chosen: Option.Option<CameraId>) =>
+  Effect.acquireRelease(
+    Effect.tryPromise({
+      try: () => navigator.mediaDevices.getUserMedia(cameraConstraints(chosen)),
+      catch: cameraFailure,
     }),
-);
+    (camera) =>
+      Effect.sync(() => {
+        for (const track of camera.getTracks()) track.stop();
+      }),
+  );
+
+const listCameras = Effect.tryPromise({
+  try: () => navigator.mediaDevices.enumerateDevices(),
+  catch: (cause) => new CameraListError({ cause }),
+}).pipe(Effect.map(camerasAmong));
+
+const camerasFollowing = (sessionOpened: PubSub.PubSub<void>) =>
+  Stream.unwrap(
+    Effect.map(listCameras, (listed) =>
+      Stream.concat(
+        Stream.make(listed),
+        Stream.merge(
+          Stream.fromPubSub(sessionOpened),
+          Stream.fromEventListener(navigator.mediaDevices, "devicechange"),
+        ).pipe(Stream.mapEffect(() => listCameras)),
+      ),
+    ),
+  );
 
 const playing = (camera: MediaStream) =>
   Effect.gen(function* () {
@@ -107,6 +128,7 @@ const trackedFrames = (
   camera: MediaStream,
   landmarker: PoseLandmarker,
   clock: Clock.Clock,
+  turn: PictureTurn,
 ) =>
   Stream.callback<TrackedFrame, CaptureError>(
     (queue) =>
@@ -129,7 +151,7 @@ const trackedFrames = (
               capturedAt: metadata.mediaTime * MILLIS_PER_SECOND,
               trackingMillis: millisOf(clock.monotonicTimeNanosUnsafe() - started),
               skippedFrames: skippedBetween(presented, metadata.presentedFrames),
-              pose: poseFromResult(detection.success),
+              pose: poseFromResult(detection.success, turn),
             });
             presented = Option.some(metadata.presentedFrames);
             request = video.requestVideoFrameCallback(onFrame);
@@ -170,17 +192,29 @@ const make = (options: MediapipeOptions) =>
       Duration.infinity,
     );
 
-    const open = Effect.gen(function* () {
-      const detector = yield* landmarker.pipe(Effect.tapError(() => forgetLandmarker));
-      const camera = yield* openCamera;
-      const video = yield* playing(camera);
+    const sessionOpened = yield* Effect.acquireRelease(PubSub.sliding<void>(1), PubSub.shutdown);
 
-      yield* Effect.fromResult(track(detector, video, clock.monotonicTimeNanosUnsafe()));
+    const open = (settings: CaptureSettings) =>
+      Effect.gen(function* () {
+        const detector = yield* landmarker.pipe(Effect.tapError(() => forgetLandmarker));
+        const camera = yield* openCamera(settings.camera);
 
-      return { preview: camera, frames: trackedFrames(video, camera, detector, clock) };
-    });
+        yield* PubSub.publish(sessionOpened, undefined);
 
-    return PoseSource.of({ open });
+        const video = yield* playing(camera);
+        const turn = pictureTurn(settings.rotation);
+
+        yield* Effect.fromResult(track(detector, video, clock.monotonicTimeNanosUnsafe()));
+
+        return {
+          preview: camera,
+          rotation: settings.rotation,
+          picture: turn.size({ width: video.videoWidth, height: video.videoHeight }),
+          frames: trackedFrames(video, camera, detector, clock, turn),
+        };
+      });
+
+    return PoseSource.of({ cameras: camerasFollowing(sessionOpened), open });
   });
 
 export const MediapipePoseSource = {
