@@ -60,7 +60,9 @@ node scripts/fetch-models.mjs
 
 The image build runs the same script, and so does every CI job that installs. To change a file, change its URL and its checksum in the script together, and keep the line that names its origin and licence true. Nothing else needs a step: the WebAssembly runtime comes from `@mediapipe/tasks-vision` and three.js from `three`, both through the bundler.
 
-Open `/capture` on the web URL and start capture. The browser asks for the camera once per origin; `localhost` counts as a secure origin, so the camera works without HTTPS.
+The web build puts MediaPipe and three.js in chunks of their own, which the browser fetches when `/capture` opens. Keep it that way: `apps/web/src/runtime.ts` imports an adapter package with a dynamic `import()`, never with an `import` statement.
+
+Open `/capture` on the web URL and start capture. The knight appears beside the preview and follows the pose. The browser asks for the camera once per origin; `localhost` counts as a secure origin, so the camera works without HTTPS.
 
 ### A fake camera
 
