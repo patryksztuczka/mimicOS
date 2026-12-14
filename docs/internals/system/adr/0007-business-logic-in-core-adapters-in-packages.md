@@ -4,7 +4,7 @@
 
 A CLI command, an MCP server or a local backend for a desktop app needs the same rules as the api. If the services lived in `apps/api`, each of them would have to call the api over HTTP, import `@mimic-os/api` with all its host dependencies, or implement the rules a second time.
 
-Services and their ports live in `packages/core/src/<context>/`, exported per context as `@mimic-os/core/<context>` through `"./*": "./src/*/index.ts"`. Each adapter capability is its own package that implements core's ports: `packages/database` (repositories, migrations, the Testcontainers Postgres layer), `packages/mail` (Mailpit) and `packages/auth` (better-auth and the authentication middleware). Apps are composition roots: `apps/api` keeps `server.ts`, `app.layer.ts` and the thin HttpApi and RPC handlers, and `apps/cli` takes the migrations from `@mimic-os/database`. Dependencies point one way, `domain ← core ← database, mail, auth ← apps`, and `apps/web` depends on `domain` alone.
+Services and their ports live in `packages/core/src/<context>/`, exported per context as `@mimic-os/core/<context>` through `"./*": "./src/*/index.ts"`. Each adapter capability is its own package that implements core's ports: `packages/database` (repositories, migrations, the Testcontainers Postgres layer), `packages/mail` (Mailpit) and `packages/auth` (better-auth and the authentication middleware). Apps are composition roots: `apps/api` keeps `server.ts`, `app.layer.ts` and the thin HttpApi handlers, and `apps/cli` takes the migrations from `@mimic-os/database`. Dependencies point one way, `domain ← core ← database, mail, auth ← apps`, and `apps/web` depends on `domain` alone.
 
 ## Consequences
 

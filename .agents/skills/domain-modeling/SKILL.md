@@ -60,7 +60,7 @@ These are read from the code and change faster than prose, so a copy in the glos
 - file paths and package names
 - table, column and index names
 - issue and pull request numbers
-- endpoint, route and RPC lists
+- endpoint and route lists
 - config values: limits, timeouts, sizes, environment variable names
 
 ADR numbers are allowed. An ADR records a decision, and a term may say which decision shaped it.

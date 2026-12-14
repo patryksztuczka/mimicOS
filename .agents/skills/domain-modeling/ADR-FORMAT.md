@@ -48,7 +48,7 @@ If a decision is easy to reverse, skip it; you'll just reverse it. If it's not s
 
 ### What qualifies
 
-- **Architectural shape.** "We use a monorepo." "HttpApi and RPC are projected from one contract package."
+- **Architectural shape.** "We use a monorepo." "HttpApi is projected from one contract package."
 - **Integration patterns between contexts.** "Todos reads the current User from Identity's middleware, never from a session table."
 - **Technology choices that carry lock-in.** Database, auth provider, deployment target. Not every library, just the ones that would take a quarter to swap out.
 - **Boundary and scope decisions.** "Identity owns users; other contexts reference them by id only." The explicit no's are as valuable as the yes's.

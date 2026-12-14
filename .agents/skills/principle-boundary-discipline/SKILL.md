@@ -12,7 +12,7 @@ Validate where data enters the system. Inside, trust the types. Validation scatt
 
 | Edge               | Where it is parsed                                                                  |
 | ------------------ | ----------------------------------------------------------------------------------- |
-| HTTP and RPC input | the contract's `input` schema in `packages/domain`, decoded before the handler runs |
+| HTTP input         | the contract's `input` schema in `packages/domain`, decoded before the handler runs |
 | config and secrets | `Config` in a `layerConfig` in an adapter package (`config.pair`)                   |
 | database rows      | the repository decodes rows into domain records (`schema.decode`)                   |
 | other systems      | the adapter in `packages/<system>/` turns their response into a domain type         |

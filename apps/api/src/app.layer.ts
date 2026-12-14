@@ -8,9 +8,8 @@ import { HttpMiddleware, HttpRouter, HttpServerRequest } from "effect/http";
 import type { SqlClient } from "effect/sql";
 
 import { HttpLayer } from "./http/http.layer.ts";
-import { RpcLayer } from "./rpc/rpc.layer.ts";
 
-export const AppLayer = Layer.mergeAll(HttpLayer, RpcLayer).pipe(
+export const AppLayer = HttpLayer.pipe(
   Layer.provide(TodosService.layer),
   Layer.provide(TodoRepositoryLayer),
 );
