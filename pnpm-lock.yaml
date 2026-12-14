@@ -248,6 +248,9 @@ importers:
 
   packages/client-runtime:
     dependencies:
+      '@mimic-os/domain':
+        specifier: workspace:*
+        version: link:../domain
       effect:
         specifier: 'catalog:'
         version: 4.0.7
