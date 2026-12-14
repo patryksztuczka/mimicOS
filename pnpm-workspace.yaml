@@ -8,7 +8,6 @@ minimumReleaseAge: 1440
 allowBuilds:
   agent-browser: false
   electron: false
-  workerd: true
   cpu-features: false
   protobufjs: false
   ssh2: false
@@ -29,7 +28,6 @@ catalog:
   vite-plus: 1.4.0
   "@types/node": 26.6.6
   alchemy: 2.0.0-beta.84
-  "@alchemy.run/cloudflare": 2.0.0-beta.84
   "@alchemy.run/docker": 2.0.0-beta.84
   "@alchemy.run/sql": 2.0.0-beta.84
   react: 19.3.1

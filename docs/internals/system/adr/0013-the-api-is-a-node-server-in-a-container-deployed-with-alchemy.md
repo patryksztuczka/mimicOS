@@ -1,6 +1,6 @@
 # The api is a Node server in a container, deployed with Alchemy
 
-**Status:** accepted, 2026-11-09. Authentication and mail were cut on 2026-12-14 when this project was set up from the template: the api composes neither better-auth nor a mailer, and the stack generates no signing secret.
+**Status:** accepted, 2026-11-09. Authentication and mail were cut on 2026-12-14 when this project was set up from the template: the api composes neither better-auth nor a mailer, and the stack generates no signing secret. The Cloudflare host was removed the same day, so the container is the only host.
 
 mimic-os is a template, and the people who start from it host on a VPS, on AWS, GCP or Azure, on Fly, or on Cloudflare. A template whose api only runs as a Cloudflare Worker makes that vendor its first decision and the first thing to rip out.
 
@@ -11,7 +11,6 @@ Alchemy declares the infrastructure. The default stack, `apps/infra/alchemy.run.
 ## Consequences
 
 - The api, the CLI and the tests run on the same Node. `pnpm dev` runs `server.ts` with `node --watch`; nothing in the dev loop is a container or a Worker.
-- Code in `apps/api` and the packages it uses must also run on workerd while the Cloudflare host exists: web-standard APIs, no `node:` modules outside `server.ts`.
 - The container has no TLS. Put Caddy, Traefik or the cloud's load balancer in front of `API_PORT`.
 - Moving to another cloud replaces `Docker.Container` with that cloud's container resource for the same image: `GCP.Run.Service`, `AWS.ECS.Service`, Fly or Hetzner in Alchemy. Azure has no Alchemy provider; run the image in Container Apps or on AKS through `@alchemy.run/kubernetes`.
 - The deploy builds the image on the target engine, so an Apple Silicon laptop deploying to an amd64 VPS needs no cross-build.

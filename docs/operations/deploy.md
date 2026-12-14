@@ -2,8 +2,6 @@
 
 The api is a Node server in a container image that also serves the built web app (root ADR 0013). Alchemy builds the image and runs it on a Docker host: this machine, or a server you reach over SSH. The database is any Postgres the container can reach. The stack does not create it.
 
-The template also ships a Cloudflare host. A project keeps one of the two; the `keep-or-cut` skill deletes the other.
-
 ## Container
 
 ### Point it at a database
@@ -42,28 +40,6 @@ The deploy builds every package, applies `packages/database/migrations/` to `DAT
 ### Another cloud
 
 The image runs anywhere containers run. To deploy it to a cloud, replace `Docker.Container` in `apps/infra/alchemy.run.ts` with that cloud's resource and keep the image: `GCP.Run.Service` from `@alchemy.run/gcp`, `AWS.ECS.Service` from `@alchemy.run/aws`, or the Fly, Hetzner and Kubernetes packages. Push the image to the cloud's registry with the `registry` option of `Docker.Image`. Azure has no Alchemy provider: run the image in Azure Container Apps yourself, or on AKS through `@alchemy.run/kubernetes`.
-
-## Cloudflare
-
-`apps/infra/cloudflare.run.ts` deploys the same api as one Cloudflare Worker, `apps/infra/src/worker.ts`, which serves `apps/web/dist` as static assets and reaches Postgres through Hyperdrive.
-
-Once per machine, add the provider to an Alchemy profile:
-
-```sh
-pnpm --filter @mimic-os/infra exec alchemy profile edit --add Cloudflare
-```
-
-In CI, set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` instead. Set `DATABASE_URL` as for the container.
-
-Alchemy keeps the state of this stack on Cloudflare, in a Worker and its Durable Object that the first deploy creates. `Cloudflare.state({ name: "mimic-os" })` in `apps/infra/cloudflare.run.ts` names the Worker `alchemy-state-store-` followed by the project name, so nobody takes it for a stray Worker. Deleting it loses the record of what the stack owns. If that happens, `alchemy deploy cloudflare.run.ts --stage prod --adopt` recreates the store and adopts the resources still there. The api Worker has the fixed name `mimic-os`, so the deploy finds it; with Alchemy's default name, a random suffix kept only in the state, it would create a second Worker instead.
-
-Then:
-
-```sh
-pnpm --filter @mimic-os/infra run deploy:cloudflare
-```
-
-`pnpm --filter @mimic-os/infra run dev:cloudflare` runs the Worker locally with `alchemy dev`, in place of the Node server `pnpm dev` starts. When a project keeps only the Cloudflare host, `keep-or-cut` makes these the plain `dev`, `deploy` and `destroy` scripts, so `pnpm dev` and `pnpm run deploy` use them.
 
 ## Before a deploy
 

@@ -41,7 +41,6 @@ const effectRules = {
       allow: [
         "apps/api/src/server.ts",
         "apps/api/src/app.layer.ts",
-        "apps/infra/src/worker.ts",
         "apps/cli/src/main.ts",
         "apps/cli/src/commands/*.ts",
         "apps/desktop/src/main.ts",

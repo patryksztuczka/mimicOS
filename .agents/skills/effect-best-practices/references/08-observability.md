@@ -50,7 +50,7 @@ Logger.layer([Logger.consoleJson, Logger.tracerLogger]);
 Layer.succeed(References.MinimumLogLevel, "Info");
 ```
 
-`console` output goes to the container's stdout (`docker logs`), or to Workers Logs on the Cloudflare host. `Logger.consoleJson` gives one searchable JSON line per log in both.
+`console` output goes to the container's stdout (`docker logs`). `Logger.consoleJson` gives one searchable JSON line per log.
 
 ### obs.errors: report at the boundary, once
 

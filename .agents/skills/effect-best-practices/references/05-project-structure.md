@@ -52,7 +52,6 @@ apps/api/src/                        # a composition root
 apps/cli/src/                        # another composition root
 apps/infra/                          # the Alchemy stacks (root ADR 0013)
   alchemy.run.ts, api.Dockerfile     # default host: the api in a container
-  cloudflare.run.ts, src/worker.ts   # alternative host: the api as a Worker, Postgres through Hyperdrive
 ```
 
 A small context is one module, with its files directly in the context folder. When it grows, split it into module folders (`packages/core/src/todos/sharing/`), each with its own `index.ts`. What the whole context shares sits directly in the context folder, named by what it is.
@@ -86,7 +85,7 @@ A port that is not storage is named after its job: `PasswordHasher`, `MailSender
 
 | Import                                                                                                                                          | Allowed | Rule                                                                                                             |
 | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
-| a root file (`server.ts`, `app.layer.ts`, `apps/infra/src/worker.ts`, `apps/cli/src/main.ts`) → anything its `package.json` lists               | yes     |                                                                                                                  |
+| a root file (`server.ts`, `app.layer.ts`, `apps/cli/src/main.ts`) → anything its `package.json` lists                                           | yes     |                                                                                                                  |
 | `capabilities/`, `http/` → `@mimic-os/core/<context>`, an adapter package's index, `@mimic-os/domain`, `@mimic-os/capability`                   | yes     |                                                                                                                  |
 | an adapter package → `@mimic-os/core/<context>`, `@mimic-os/domain`, a vendor SDK, `effect/sql`                                                 | yes     |                                                                                                                  |
 | any package → a file past a core context's `index.ts`                                                                                           | no      | `exports` in `packages/core/package.json`; `@mimic-os/effect/module-boundaries` (`indexOnly`) for relative paths |

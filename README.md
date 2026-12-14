@@ -21,7 +21,7 @@ It ships a working product, not a hello world: an api served over HttpApi, Postg
 ## Stack
 
 - **Effect 4.0.7** on every server surface: `HttpApi`, CLI, SQL, Schema, Config. Pinned below 4.1.0 because Alchemy 2.0.0-beta.84 needs `effect/Crypto`.
-- **A Node server in a container** for the api and the static SPA, one process on one origin. Cloudflare Workers is the alternative host.
+- **A Node server in a container** for the api and the static SPA, one process on one origin.
 - **Any Postgres**: yours in production, Docker locally, Testcontainers in tests.
 - **Alchemy 2** (beta): the infrastructure is an Effect program in `apps/infra/alchemy.run.ts`.
 - **React 19** with React Router, Effect atoms for data, React Hook Form (validated by the same Effect Schemas the api decodes), Tailwind 4, shadcn components and Paraglide for UI strings (English; add a locale in `apps/web/project.inlang`).
@@ -44,7 +44,7 @@ pnpm build
 pnpm run deploy      # alchemy deploy; plain `pnpm deploy` is a pnpm built-in
 ```
 
-One Alchemy stack builds the api image and runs it on a Docker host, this machine or a server over SSH, against a Postgres you bring. Point `DATABASE_URL` at the database first. [Deploy](docs/operations/deploy.md) covers that and the Cloudflare host.
+One Alchemy stack builds the api image and runs it on a Docker host, this machine or a server over SSH, against a Postgres you bring. Point `DATABASE_URL` at the database first. [Deploy](docs/operations/deploy.md) covers that.
 
 ## Make it yours
 

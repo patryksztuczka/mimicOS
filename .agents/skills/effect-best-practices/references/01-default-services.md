@@ -11,7 +11,7 @@ Effect gives every program five services for free: Clock, Random, Console, Confi
 | `crypto.randomUUID()`, random bytes | the `Crypto.Crypto` service: `randomUUIDv7()`, `randomUUIDv4()`, `randomBytes(n)`       |
 | `console.log`                       | `yield* Effect.logInfo("Constant message", { fields })` ([08](08-observability.md))     |
 | `setTimeout`, `setInterval`         | `Effect.sleep`, `Effect.repeat(Schedule…)`                                              |
-| `process.env.X`, the Worker `env`   | `yield* Config.String("X")`, inside a `layerConfig` only ([07](07-configuration.md))    |
+| `process.env.X`                     | `yield* Config.String("X")`, inside a `layerConfig` only ([07](07-configuration.md))    |
 
 The Effect diagnostics flag each global in the left column at `error`, inside Effect code and in a plain module-level function alike, so a helper that reads the clock or the network fails `pnpm typecheck` before it reaches a service. Code that runs outside any Effect runtime, such as a decorative timer in a React effect, turns one diagnostic off for its file with a reason: `// @effect-diagnostics globalRandom:off -- <why>`.
 
@@ -32,7 +32,7 @@ Do not wrap the clock in a service of your own, such as a `TimeProvider`. `Effec
 
 ### defaults.random: ids and secrets come from `Crypto`
 
-`Random` is seedable and not cryptographically secure: use it for jitter, sampling and shuffles. An id or a token comes from the `Crypto.Crypto` service (`import { Crypto } from "effect"`). Unlike `Random`, it is not a default service, so the composition root provides it: `NodeServices.layer` includes it on Node, and on the Worker and in the browser the composition root builds it once with `Crypto.make` over Web Crypto. `randomUUIDv7()` sorts by creation time, which suits primary keys; never use it as a secret. Its methods fail with `PlatformError`, which a service maps to its own error or treats as a defect.
+`Random` is seedable and not cryptographically secure: use it for jitter, sampling and shuffles. An id or a token comes from the `Crypto.Crypto` service (`import { Crypto } from "effect"`). Unlike `Random`, it is not a default service, so the composition root provides it: `NodeServices.layer` includes it on Node, and in the browser the composition root builds it once with `Crypto.make` over Web Crypto. `randomUUIDv7()` sorts by creation time, which suits primary keys; never use it as a secret. Its methods fail with `PlatformError`, which a service maps to its own error or treats as a defect.
 
 ```ts
 import { Crypto } from "effect";
@@ -45,7 +45,7 @@ Capture `Crypto` in the service's `make`, like any other dependency ([04](04-ser
 
 ### defaults.globals: no ambient globals in Effect code
 
-Effect code never touches `Date.now`, `Math.random`, `console`, timers, `process.env` or a Worker's `env` object. Exempt: `scripts/**`, tool config files (`vite.config.ts`) and Vitest global setup files. Entry points follow every rule; with `runMain` and `Config` they need no exemption.
+Effect code never touches `Date.now`, `Math.random`, `console`, timers or `process.env`. Exempt: `scripts/**`, tool config files (`vite.config.ts`) and Vitest global setup files. Entry points follow every rule; with `runMain` and `Config` they need no exemption.
 
 ### defaults.tests: tests control time and randomness
 

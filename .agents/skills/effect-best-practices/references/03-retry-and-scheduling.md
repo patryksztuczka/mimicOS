@@ -47,15 +47,13 @@ A call to another system gets `Effect.timeout`. It adds `Cause.TimeoutError` to 
 yield * client.send(request).pipe(Effect.timeout("5 seconds"));
 ```
 
-A timeout turns a hang into a typed failure instead of a request that waits until the client gives up. On the Cloudflare host, keep it shorter than the Worker's CPU and wall-clock budget, or Cloudflare kills the isolate first.
+A timeout turns a hang into a typed failure instead of a request that waits until the client gives up.
 
 ## Scheduled work
 
-### jobs.where: a loop on the server, a Cron Trigger on a Worker
+### jobs.where: a loop on the server
 
 The api server is a long-lived Node process, so recurring work is a layer that `server.ts` provides: `Layer.effectDiscard(work.pipe(Effect.repeat(…), Effect.forkScoped))`. Every running container runs its own copy of the loop, so the claim in `jobs.idempotency` decides which one does the work. `apps/cli` can run the same layer.
-
-A Cloudflare Worker lives for one event. `Effect.repeat(Schedule.spaced(…))` inside it stops when the request ends, so on the Cloudflare host recurring work is a Cron Trigger declared in the Cloudflare stack and handled by the Worker as a scheduled event.
 
 ### jobs.shape: a job is `run(period)`; the entry point picks the period
 

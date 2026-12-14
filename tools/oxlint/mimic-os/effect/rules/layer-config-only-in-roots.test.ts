@@ -10,10 +10,6 @@ tester.run("@mimic-os/effect/layer-config-only-in-roots", layerConfigOnlyInRoots
       filename: "apps/api/src/app.layer.ts",
     },
     {
-      code: "export default class Api extends Worker { layer = AppLayer.pipe(Layer.provide(Database.layerConfig)); }",
-      filename: "apps/infra/src/worker.ts",
-    },
-    {
       code: "program.pipe(Effect.provide(Database.layerConfig));",
       filename: "apps/cli/src/commands/migrate.ts",
     },
