@@ -76,6 +76,15 @@ describe("drawSkeleton", () => {
     expect(calls).toContain("arc 150 150");
   });
 
+  it("draws in the turned picture's pixels when the picture stands on its side", () => {
+    const { pen, calls } = recordingPen();
+
+    drawSkeleton(pen, Option.some(poseWith({})), { width: 480, height: 640 });
+
+    expect(calls.at(0)).toBe("clearRect 0 0 480 640");
+    expect(calls).toContain("arc 112.5 200");
+  });
+
   it("leaves out a body point that is not visible, and every bone that ends in it", () => {
     const { pen, calls } = recordingPen();
     const hidden = BONES.filter((bone) => bone.includes("left_wrist"));
