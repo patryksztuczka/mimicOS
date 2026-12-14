@@ -17,6 +17,9 @@
       "path": "packages/mediapipe"
     },
     {
+      "path": "packages/three"
+    },
+    {
       "path": "packages/ui"
     },
     {

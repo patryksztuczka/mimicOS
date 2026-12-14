@@ -8,6 +8,9 @@ const clientStateMessage =
 const poseSourceMessage =
   "Only apps/web/src/runtime.ts chooses the Pose Source (Capture ADR 0001). Read poses from @mimic-os/client-runtime/capture.";
 
+const characterRendererMessage =
+  "Only apps/web/src/runtime.ts chooses the Character Renderer (Character ADR 0001). Show a character through @mimic-os/client-runtime/character.";
+
 const reactQueryImports = {
   paths: [{ name: "@tanstack/react-query", message: clientStateMessage }],
   patterns: [{ group: ["@tanstack/react-query/*"], message: clientStateMessage }],
@@ -177,7 +180,7 @@ const lint = {
       },
     },
     {
-      files: ["packages/mediapipe/**"],
+      files: ["packages/mediapipe/**", "packages/three/**"],
       env: { browser: true },
     },
     {
@@ -189,10 +192,12 @@ const lint = {
             paths: [
               ...reactQueryImports.paths,
               { name: "@mimic-os/mediapipe", message: poseSourceMessage },
+              { name: "@mimic-os/three", message: characterRendererMessage },
             ],
             patterns: [
               ...reactQueryImports.patterns,
               { group: ["@mimic-os/mediapipe/*"], message: poseSourceMessage },
+              { group: ["@mimic-os/three/*"], message: characterRendererMessage },
             ],
           },
         ],

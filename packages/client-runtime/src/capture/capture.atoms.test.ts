@@ -4,6 +4,7 @@ import { Deferred, Effect, Layer, Option, Stream } from "effect";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 
 import { clientLayer } from "../atom-runtime/index.ts";
+import { CharacterRenderer } from "../character/index.ts";
 import { capture, latestFrame } from "./capture.atoms.ts";
 import type { Capture } from "./capture.atoms.ts";
 import { CameraAccessDeniedError, PoseDetectionError } from "./capture.errors.ts";
@@ -25,7 +26,13 @@ const registryWith = (open: PoseSourceApi["open"]) =>
     Effect.sync(() =>
       AtomRegistry.make({
         initialValues: [
-          Atom.initialValue(clientLayer, Layer.succeed(PoseSource, PoseSource.of({ open }))),
+          Atom.initialValue(
+            clientLayer,
+            Layer.mergeAll(
+              Layer.succeed(PoseSource, PoseSource.of({ open })),
+              Layer.mock(CharacterRenderer, {}),
+            ),
+          ),
         ],
       }),
     ),

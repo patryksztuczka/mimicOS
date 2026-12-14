@@ -33,7 +33,7 @@ A named place on the body that a Pose locates, such as the left wrist or the rig
 _Avoid_: Joint, keypoint
 
 **Landmark**:
-Where one Body Point is in one Pose. It gives the position twice, in the camera picture and in space around the person's hips, with a Visibility.
+Where one Body Point is in one Pose. It gives the position twice, in the camera picture and in space around the person's hips, with a Visibility. The position in space is in metres from the middle of the hips, with x toward the right edge of the picture, y down and z away from the Camera. Every Pose Source reports it this way.
 _Avoid_: Keypoint, coordinate
 
 **Visibility**:

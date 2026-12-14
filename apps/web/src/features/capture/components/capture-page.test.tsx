@@ -6,6 +6,8 @@ import {
   PoseSource,
 } from "@mimic-os/client-runtime/capture";
 import type { CaptureError, PoseSourceApi } from "@mimic-os/client-runtime/capture";
+import { CharacterRenderer } from "@mimic-os/client-runtime/character";
+import type { CharacterRendererApi } from "@mimic-os/client-runtime/character";
 import type { TrackedFrame } from "@mimic-os/domain/capture/tracked-frame";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Effect, Layer, Option, Stream } from "effect";
@@ -27,11 +29,19 @@ const frames = (count: number): ReadonlyArray<TrackedFrame> =>
 const sessionOf = (tracked: Stream.Stream<TrackedFrame, CaptureError>) =>
   Effect.succeed({ preview: new MediaStream(), frames: tracked });
 
-const renderPage = (open: PoseSourceApi["open"]) =>
+const showStill: CharacterRendererApi["show"] = () => Effect.succeed({ follow: () => Effect.void });
+
+const renderPage = (open: PoseSourceApi["open"], show = showStill) =>
   render(
     <RegistryProvider
       initialValues={[
-        Atom.initialValue(clientLayer, Layer.succeed(PoseSource, PoseSource.of({ open }))),
+        Atom.initialValue(
+          clientLayer,
+          Layer.mergeAll(
+            Layer.succeed(PoseSource, PoseSource.of({ open })),
+            Layer.succeed(CharacterRenderer, CharacterRenderer.of({ show })),
+          ),
+        ),
       ]}
     >
       <CapturePage />
@@ -75,6 +85,33 @@ describe("CapturePage", () => {
     expect(await screen.findByText("25.0 frames per second")).toBeInTheDocument();
     expect(screen.getByText("12.3 ms")).toBeInTheDocument();
     expect(screen.getByText("119")).toBeInTheDocument();
+  });
+
+  it("shows the character while capture runs and closes it when capture stops", async () => {
+    const shownOn = Promise.withResolvers<HTMLCanvasElement>();
+    const closed = Promise.withResolvers<string>();
+
+    const { container } = renderPage(sessionOf(Stream.never), (canvas) =>
+      Effect.acquireRelease(
+        Effect.sync(() => {
+          shownOn.resolve(canvas);
+
+          return { follow: () => Effect.void };
+        }),
+        () => Effect.sync(() => closed.resolve("closed")),
+      ),
+    );
+
+    start();
+
+    const canvas = await shownOn.promise;
+
+    expect(container).toContainElement(canvas);
+
+    fireEvent.click(screen.getByRole("button", { name: "Stop capture" }));
+
+    expect(await closed.promise).toBe("closed");
+    expect(container).not.toContainElement(canvas);
   });
 
   it("stops capture and starts it a second time", async () => {

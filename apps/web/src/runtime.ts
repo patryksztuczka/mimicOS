@@ -1,10 +1,37 @@
 import { clientLayer } from "@mimic-os/client-runtime/atom-runtime";
 import type { ClientLayer } from "@mimic-os/client-runtime/atom-runtime";
-import { MediapipePoseSource } from "@mimic-os/mediapipe";
+import { Effect, Layer } from "effect";
 import { Atom } from "effect/reactivity";
 
-const WebClientLayer: ClientLayer = MediapipePoseSource.layer({
-  modelUrl: new URL("/models/pose_landmarker_full.task", globalThis.location.origin),
-});
+const origin = globalThis.location.origin;
+
+const loadMediapipe = () => import("@mimic-os/mediapipe");
+
+const loadThree = () => import("@mimic-os/three");
+
+export const loadCaptureAdapters = (): Promise<void> =>
+  Promise.all([loadMediapipe(), loadThree()]).then(() => undefined);
+
+const WebClientLayer: ClientLayer = Layer.mergeAll(
+  Layer.unwrap(
+    Effect.promise(loadMediapipe).pipe(
+      Effect.map(({ MediapipePoseSource }) =>
+        MediapipePoseSource.layer({
+          modelUrl: new URL("/models/pose_landmarker_full.task", origin),
+        }),
+      ),
+    ),
+  ),
+  Layer.unwrap(
+    Effect.promise(loadThree).pipe(
+      Effect.map(({ KNIGHT, ThreeCharacterRenderer }) =>
+        ThreeCharacterRenderer.layer({
+          modelUrl: new URL("/models/knight.glb", origin),
+          rig: KNIGHT,
+        }),
+      ),
+    ),
+  ),
+);
 
 export const clientAtoms = [Atom.initialValue(clientLayer, WebClientLayer)];

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prepare": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy baseLocale --emit-ts-declarations && node ../../scripts/fetch-pose-model.mjs",
+    "prepare": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy baseLocale --emit-ts-declarations && node ../../scripts/fetch-models.mjs",
     "dev": "vp dev",
     "build": "vp build",
     "preview": "vp preview",
@@ -16,6 +16,7 @@
     "@mimic-os/client-runtime": "workspace:*",
     "@mimic-os/domain": "workspace:*",
     "@mimic-os/mediapipe": "workspace:*",
+    "@mimic-os/three": "workspace:*",
     "@mimic-os/ui": "workspace:*",
     "effect": "catalog:",
     "react": "catalog:",
