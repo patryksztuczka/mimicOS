@@ -45,13 +45,20 @@ The window and the Dock show Electron's default icon until the app has one of it
 
 ## Capture
 
-Capture needs the pose model, a 9 MB file that is not in Git. `pnpm install` downloads it: the web app's `prepare` script runs `scripts/fetch-pose-model.mjs`, which fetches the pinned MediaPipe model, checks its SHA-256 and writes it to `apps/web/public/models/`. The script skips the download when the file is already there with the right checksum, so an install without a network works once the file exists. To fetch it by hand:
+Capture needs two files that are not in Git. `pnpm install` downloads them: the web app's `prepare` script runs `scripts/fetch-models.mjs`, which fetches each one from a pinned URL, checks its SHA-256 and writes it to `apps/web/public/models/`.
+
+| File                        | Size   | What it is                                                                                                                    |
+| --------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `pose_landmarker_full.task` | 9 MB   | the MediaPipe Pose Landmarker model, Apache-2.0, from Google's model storage                                                  |
+| `knight.glb`                | 3.7 MB | the Knight of the KayKit Adventurers Character Pack 1.0 by Kay Lousberg, CC0, from the pack's GitHub repository at one commit |
+
+The script skips a file that is already there with the right checksum, so an install without a network works once both exist. To fetch them by hand:
 
 ```sh
-node scripts/fetch-pose-model.mjs
+node scripts/fetch-models.mjs
 ```
 
-The image build runs the same script, and so does every CI job that installs. To change the model, change the URL and the checksum in the script together. The WebAssembly runtime needs no step: it comes from `@mediapipe/tasks-vision` through the bundler.
+The image build runs the same script, and so does every CI job that installs. To change a file, change its URL and its checksum in the script together, and keep the line that names its origin and licence true. Nothing else needs a step: the WebAssembly runtime comes from `@mediapipe/tasks-vision` and three.js from `three`, both through the bundler.
 
 Open `/capture` on the web URL and start capture. The browser asks for the camera once per origin; `localhost` counts as a secure origin, so the camera works without HTTPS.
 
