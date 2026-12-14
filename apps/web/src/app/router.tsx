@@ -1,10 +1,19 @@
 import { createBrowserRouter } from "react-router";
 import type { RouteObject } from "react-router";
 
-import { CapturePage } from "../features/capture/index.ts";
 import { HomePage } from "../features/home/index.ts";
+import { loadCaptureAdapters } from "../runtime.ts";
 import { AppLayout } from "./app-layout.tsx";
 import { NotFoundPage, RouteError } from "./route-error.tsx";
+
+const loadCapturePage = async () => {
+  const [{ CapturePage }] = await Promise.all([
+    import("../features/capture/index.ts"),
+    loadCaptureAdapters(),
+  ]);
+
+  return { Component: CapturePage };
+};
 
 export const routes: Array<RouteObject> = [
   {
@@ -13,7 +22,7 @@ export const routes: Array<RouteObject> = [
     errorElement: <RouteError />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: "capture", element: <CapturePage /> },
+      { path: "capture", lazy: loadCapturePage },
       { path: "*", element: <NotFoundPage /> },
     ],
   },
