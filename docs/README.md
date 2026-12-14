@@ -4,7 +4,7 @@ Find what you need by who you are.
 
 ## I use the product
 
-- [Capture](user/capture.md): choose a camera, turn its picture upright, see your skeleton drawn over it and a knight that moves as you do, and what the frame rate, tracking time and skipped frames mean
+- [Capture](user/capture.md): choose a camera, turn its picture upright, see your skeleton drawn over it and a soldier that moves as you do, and what the frame rate, tracking time and skipped frames mean
 
 ## I run or deploy it
 

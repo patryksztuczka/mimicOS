@@ -5,7 +5,7 @@ Character shows a 3D figure and makes it take the Pose that Capture finds, frame
 ## Language
 
 **Character**:
-A 3D figure that can follow a Pose: a model file and its Rig. The knight is the first.
+A 3D figure that can follow a Pose: a model file and its Rig. The soldier is the only one.
 _Avoid_: Avatar, puppet, model, mesh
 
 **Joint**:
@@ -13,7 +13,7 @@ A named part of a Character: the hips, the chest, the head, each upper and lower
 _Avoid_: Bone (in Capture a Bone is a line between two Body Points), node
 
 **Rig**:
-What mimicOS knows about one Character's model file: which named part of the file is each Joint, and which parts stay hidden. It is data. How a Joint rests is read from the file.
+What mimicOS knows about one Character's model file: which named part of the file is each Joint, and whether the figure in the file faces forward, toward the viewer, or back. It is data. How a Joint rests is read from the file. A Character whose file faces back is turned when it is shown, so every Shown Character faces the viewer.
 _Avoid_: Skeleton (Capture's drawing), armature, mapping
 
 **Aim**:
