@@ -107,7 +107,7 @@ const limb = (
   parent: Object3D,
   options: FigureOptions,
   joints: ReadonlyArray<readonly [name: string, at: Metres]>,
-): void => {
+): Object3D => {
   const heading = new Vector3();
   let attached = parent;
 
@@ -127,6 +127,8 @@ const limb = (
       new Quaternion().setFromUnitVectors(LIMB_AXIS[options.limbsRestAlong], heading),
     );
   }
+
+  return attached;
 };
 
 export const figure = (options: FigureOptions): Object3D => {
@@ -140,11 +142,13 @@ export const figure = (options: FigureOptions): Object3D => {
     ["l", 1],
     ["r", -1],
   ] as const) {
-    limb(chest, options, [
+    const hand = limb(chest, options, [
       [`upperarm${letter}`, [across * 0.2, 0.95, 0]],
       [`lowerarm${letter}`, [across * 0.45, 0.95, 0]],
       [`wrist${letter}`, [across * 0.7, 0.95, 0]],
     ]);
+
+    part(hand, `fingers${letter}`, [across * 0.8, 0.95, 0]);
     limb(hips, options, [
       [`upperleg${letter}`, [across * 0.1, 0.5, 0]],
       [`lowerleg${letter}`, [across * 0.1, 0.27, 0]],

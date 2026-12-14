@@ -263,6 +263,19 @@ describe("bindRig", () => {
     expect(Result.isSuccess(bindRig(figure({ limbsRestAlong: "y" }), FIGURE_RIG))).toBe(true);
   });
 
+  it("leaves room for an arm raised straight up, with what its hand carries", () => {
+    const { reach } = bound(figure({ limbsRestAlong: "y" }));
+
+    expect(reach.max.y).toBeCloseTo(0.95 + 0.6, 5);
+  });
+
+  it("leaves room for an arm stretched out to either side", () => {
+    const { reach } = bound(figure({ limbsRestAlong: "x" }));
+
+    expect(reach.max.x).toBeCloseTo(0.2 + 0.6, 5);
+    expect(reach.min.x).toBeCloseTo(-0.2 - 0.6, 5);
+  });
+
   it("names every node the rig asks for and the model lacks", () => {
     const root = figure({ limbsRestAlong: "y" });
 

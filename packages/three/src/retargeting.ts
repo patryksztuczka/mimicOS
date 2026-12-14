@@ -1,6 +1,6 @@
 import type { BodyPoint } from "@mimic-os/domain/capture/body-point";
 import { Predicate, Result } from "effect";
-import { Matrix4, PropertyBinding, Quaternion, Vector3 } from "three";
+import { Box3, Matrix4, PropertyBinding, Quaternion, Vector3 } from "three";
 import type { Object3D } from "three";
 
 import { FOLLOWED_FROM } from "./pose-positions.ts";
@@ -108,6 +108,11 @@ export const AIMS: ReadonlyArray<Aim> = [
 
 const SOLES: ReadonlyArray<Joint> = ["leftFoot", "leftToes", "rightFoot", "rightToes"];
 
+const ARMS: ReadonlyArray<readonly [shoulder: Joint, elbow: Joint, hand: Joint]> = [
+  ["leftUpperArm", "leftLowerArm", "leftHand"],
+  ["rightUpperArm", "rightLowerArm", "rightHand"],
+];
+
 export const BEND_TRUSTED_FROM = 0.2;
 
 const DIRECTIONS: Readonly<Record<Direction, readonly [x: number, y: number, z: number]>> = {
@@ -137,6 +142,7 @@ export interface BoundRig {
   readonly aims: ReadonlyArray<BoundAim>;
   readonly soles: ReadonlyArray<BoundSole>;
   readonly standsAt: number;
+  readonly reach: Box3;
 }
 
 const basis = new Matrix4();
@@ -178,7 +184,8 @@ export const bindRig = (
   root.updateWorldMatrix(true, true);
 
   const rootInverse = root.getWorldQuaternion(new Quaternion()).invert();
-  const restAt = (joint: Joint) => root.worldToLocal(nodes[joint].getWorldPosition(new Vector3()));
+  const restOf = (node: Object3D) => root.worldToLocal(node.getWorldPosition(new Vector3()));
+  const restAt = (joint: Joint) => restOf(nodes[joint]);
 
   const restDirection = (heading: RestHeading) =>
     Predicate.isString(heading)
@@ -201,11 +208,28 @@ export const bindRig = (
     };
   }).toSorted((first, second) => depthOf(first.node) - depthOf(second.node));
 
+  const reach = new Box3();
+
+  for (const [shoulder, elbow, hand] of ARMS) {
+    const from = restAt(shoulder);
+    const wrist = restAt(hand);
+    const carried: Array<number> = [];
+
+    nodes[hand].traverse((part) => carried.push(restOf(part).distanceTo(wrist)));
+
+    const length =
+      from.distanceTo(restAt(elbow)) + restAt(elbow).distanceTo(wrist) + Math.max(...carried);
+
+    reach.expandByPoint(new Vector3(from.x - length, from.y, from.z));
+    reach.expandByPoint(new Vector3(from.x + length, from.y + length, from.z));
+  }
+
   return Result.succeed({
     root,
     aims,
     soles: SOLES.map((joint) => ({ node: nodes[joint], restHeight: restAt(joint).y })),
     standsAt: root.position.y,
+    reach,
   });
 };
 

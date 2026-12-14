@@ -69,7 +69,7 @@ const make = (options: ThreeCharacterOptions) =>
 
         const view = yield* Effect.acquireRelease(
           Effect.try({
-            try: () => openView(canvas, figure),
+            try: () => openView(canvas, figure, rig.reach),
             catch: (cause) => new CharacterViewUnavailableError({ cause }),
           }),
           (opened) => Effect.sync(() => opened.close()),
