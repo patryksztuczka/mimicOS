@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vite-plus/test";
+import { afterEach, vi } from "vite-plus/test";
 
 const reducedMotion = (query: string): MediaQueryList => ({
   matches: query.includes("prefers-reduced-motion"),
@@ -14,5 +14,9 @@ const reducedMotion = (query: string): MediaQueryList => ({
 });
 
 window.matchMedia = reducedMotion;
+
+vi.stubGlobal("MediaStream", class MediaStream {});
+
+HTMLCanvasElement.prototype.getContext = () => null;
 
 afterEach(cleanup);
