@@ -1,6 +1,6 @@
 # Inspired by rat-stack
 
-[rat-stack](https://github.com/joelhooks/rat-stack) by Joel Hooks, MIT, is the biggest inspiration for mimic-os. Its license is reproduced below.
+[rat-stack](https://github.com/joelhooks/rat-stack) by Joel Hooks, MIT, is the biggest inspiration for boberstack, the template mimicOS started from. Its license is reproduced below.
 
 Much of the project's shape comes from it: services in `packages/core` with each adapter in its own package, one contract per operation projected onto every transport, and the `no-comments` lint rule. `packages/capability` keeps parts of rat-stack's code, adapted for this repository. Root ADR 0014 records how it differs.
 

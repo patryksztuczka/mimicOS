@@ -6,6 +6,8 @@ A bounded context is a folder. A file's name says what role it plays: a record, 
 
 ### structure.tree: the tree
 
+The tree shows the shape with `todos`, the template's example context. Setup cut it, and `packages/core` with it, so the first context of this project takes the same places.
+
 ```
 packages/domain/src/                 # the contract every side imports (06, schema.sharing)
   api.ts                             # HttpApi: every group
@@ -14,10 +16,6 @@ packages/domain/src/                 # the contract every side imports (06, sche
     todo.ts                          # Todo, TodoId, TodoTitle, NewTodo, TodoPatch
     todo.errors.ts                   # errors that cross the wire, with httpApiStatus
     todos.contracts.ts               # a defineContract per operation; TodosHttpApi
-  identity/
-    user.ts, current-user.ts         # User, UserId, the CurrentUser service tag
-    authentication.ts                # HttpApi middleware tag
-    authentication.errors.ts
 
 packages/core/src/                   # bounded contexts: services, ports, pure functions (root ADR 0007)
   todos/
@@ -26,10 +24,6 @@ packages/core/src/                   # bounded contexts: services, ports, pure f
     todo.service.ts                  # TodosService
     todo.service.test.ts             # unit tests, Layer.mock for single failures
     todo-title.ts                    # pure functions
-  mail/
-    index.ts                         # @mimic-os/core/mail
-    mailer.ts                        # port Mailer
-    templates/                       # pure functions from data to subject, HTML and text
 
 packages/database/                   # adapter: the only SQL (root ADR 0003)
   src/
@@ -37,11 +31,9 @@ packages/database/                   # adapter: the only SQL (root ADR 0003)
     todo.repository.ts               # provides TodoStore
     todo.repository.integration.test.ts
     testing/pg-test.ts               # Testcontainers Postgres layer (12)
-  migrations/                        # NNNN_name.sql, app and better-auth tables (root ADR 0011)
-packages/mail/src/                   # adapter: Mailpit provides Mailer
-packages/auth/src/                   # adapter: better-auth, the authentication middleware layers
+  migrations/                        # NNNN_name.sql (root ADR 0011)
 packages/capability/src/             # defineContract, implement, the projections onto each transport (root ADR 0014)
-packages/client-runtime/src/         # what the apps share: api clients per context, their atoms (x.atoms.ts), clientRuntime, ApiOrigin, SessionExpiry
+packages/client-runtime/src/         # what the apps share: api clients per context, their atoms (x.atoms.ts), clientRuntime, ApiOrigin
 
 apps/api/src/                        # a composition root
   server.ts                          # entry point on Node (10)
@@ -125,7 +117,7 @@ A new adapter package needs no lint config change: the Effect rules cover every 
 
 A module that keeps state asks for it through `XStore` in `x.store.ts`. The adapter is `XRepository` in `packages/database/src/x.repository.ts`: `{ layer: Layer.effect(XStore, …) }`. It takes `SqlClient`, runs the queries, decodes each row with Schema and maps a `SqlError` or `SchemaError` to the module's storage error.
 
-A table is named in the plural (`todos`, `users`), and so are the `modelName`s better-auth gets for its tables. `packages/database/src/migrations.integration.test.ts` fails on a singular table name.
+A table is named in the plural (`todos`, `users`). `packages/database/src/migrations.integration.test.ts` fails on a singular table name.
 
 ```ts
 // packages/core/src/todos/todo.store.ts
@@ -179,8 +171,6 @@ The id is the package's import path without the `@`, then the path below `src`, 
 | `packages/core/src`      | `mimic-os/core/`      | `mimic-os/core/todos/TodosService`     |
 | `packages/<adapter>/src` | `mimic-os/<adapter>/` | `mimic-os/auth/Auth`                   |
 | `packages/domain/src`    | `mimic-os/domain/`    | `mimic-os/domain/identity/CurrentUser` |
-
-`scripts/init.mjs` renames the `mimic-os` prefix with the project.
 
 ### structure.web: the browser app
 
