@@ -183,6 +183,9 @@ importers:
       '@mimic-os/mediapipe':
         specifier: workspace:*
         version: link:../../packages/mediapipe
+      '@mimic-os/three':
+        specifier: workspace:*
+        version: link:../../packages/three
       '@mimic-os/ui':
         specifier: workspace:*
         version: link:../../packages/ui

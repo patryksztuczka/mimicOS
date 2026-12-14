@@ -9,3 +9,5 @@ export {
 } from "./character.errors.ts";
 
 export type { CharacterError } from "./character.errors.ts";
+
+export { character } from "./character.atoms.ts";

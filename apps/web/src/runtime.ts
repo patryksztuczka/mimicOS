@@ -7,14 +7,29 @@ const origin = globalThis.location.origin;
 
 const loadMediapipe = () => import("@mimic-os/mediapipe");
 
-export const loadCaptureAdapters = (): Promise<void> => loadMediapipe().then(() => undefined);
+const loadThree = () => import("@mimic-os/three");
 
-const WebClientLayer: ClientLayer = Layer.unwrap(
-  Effect.promise(loadMediapipe).pipe(
-    Effect.map(({ MediapipePoseSource }) =>
-      MediapipePoseSource.layer({
-        modelUrl: new URL("/models/pose_landmarker_full.task", origin),
-      }),
+export const loadCaptureAdapters = (): Promise<void> =>
+  Promise.all([loadMediapipe(), loadThree()]).then(() => undefined);
+
+const WebClientLayer: ClientLayer = Layer.mergeAll(
+  Layer.unwrap(
+    Effect.promise(loadMediapipe).pipe(
+      Effect.map(({ MediapipePoseSource }) =>
+        MediapipePoseSource.layer({
+          modelUrl: new URL("/models/pose_landmarker_full.task", origin),
+        }),
+      ),
+    ),
+  ),
+  Layer.unwrap(
+    Effect.promise(loadThree).pipe(
+      Effect.map(({ KNIGHT, ThreeCharacterRenderer }) =>
+        ThreeCharacterRenderer.layer({
+          modelUrl: new URL("/models/knight.glb", origin),
+          rig: KNIGHT,
+        }),
+      ),
     ),
   ),
 );

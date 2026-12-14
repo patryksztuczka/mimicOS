@@ -16,6 +16,7 @@
     "@mimic-os/client-runtime": "workspace:*",
     "@mimic-os/domain": "workspace:*",
     "@mimic-os/mediapipe": "workspace:*",
+    "@mimic-os/three": "workspace:*",
     "@mimic-os/ui": "workspace:*",
     "effect": "catalog:",
     "react": "catalog:",

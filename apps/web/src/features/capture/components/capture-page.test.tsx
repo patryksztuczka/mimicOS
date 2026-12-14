@@ -6,6 +6,8 @@ import {
   PoseSource,
 } from "@mimic-os/client-runtime/capture";
 import type { CaptureError, PoseSourceApi } from "@mimic-os/client-runtime/capture";
+import { CharacterRenderer } from "@mimic-os/client-runtime/character";
+import type { CharacterRendererApi } from "@mimic-os/client-runtime/character";
 import type { TrackedFrame } from "@mimic-os/domain/capture/tracked-frame";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Effect, Layer, Option, Stream } from "effect";
@@ -27,11 +29,19 @@ const frames = (count: number): ReadonlyArray<TrackedFrame> =>
 const sessionOf = (tracked: Stream.Stream<TrackedFrame, CaptureError>) =>
   Effect.succeed({ preview: new MediaStream(), frames: tracked });
 
-const renderPage = (open: PoseSourceApi["open"]) =>
+const showStill: CharacterRendererApi["show"] = () => Effect.succeed({ follow: () => Effect.void });
+
+const renderPage = (open: PoseSourceApi["open"], show = showStill) =>
   render(
     <RegistryProvider
       initialValues={[
-        Atom.initialValue(clientLayer, Layer.succeed(PoseSource, PoseSource.of({ open }))),
+        Atom.initialValue(
+          clientLayer,
+          Layer.mergeAll(
+            Layer.succeed(PoseSource, PoseSource.of({ open })),
+            Layer.succeed(CharacterRenderer, CharacterRenderer.of({ show })),
+          ),
+        ),
       ]}
     >
       <CapturePage />
