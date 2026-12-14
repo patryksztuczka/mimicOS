@@ -13,7 +13,7 @@ Capture is a bounded context. Its pose data (Body Point, Landmark, Pose, Tracked
 - The pose Schemas are `Schema.Struct`, not classes, and the adapter builds each Tracked Frame as plain objects of their types. Nothing validates or constructs a class 30 times a second inside one process. Decode at the first edge a pose crosses, such as a saved clip or a phone; there is none yet.
 - The port names `MediaStream`, a platform type, as the Preview. `packages/client-runtime` takes the `dom` lib for it, and a Pose Source that cannot produce one, such as a detector in another process, will change the port.
 - Frames are newest-wins. A camera frame that arrives while tracking is busy is a Skipped Frame: counted, never queued.
-- The WebAssembly files come from the npm package through the bundler, and `scripts/fetch-pose-model.mjs` downloads the model once, checks its SHA-256 and puts it in a gitignored folder of the web app. Nothing is loaded from another origin at run time, so capture works offline and from the desktop bundle.
+- The WebAssembly files come from the npm package through the bundler, and `scripts/fetch-models.mjs` downloads the model once, checks its SHA-256 and puts it in a gitignored folder of the web app. Nothing is loaded from another origin at run time, so capture works offline and from the desktop bundle.
 - The MediaPipe layer has no unit test: it needs a camera and WebGL. Its pure parts are tested, and the layer is proven by running the app on Chromium's fake camera ([development](../../../operations/development.md#capture)).
 
 ## Considered options

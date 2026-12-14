@@ -36,6 +36,7 @@ packages/capability/src/             # defineContract, implement, the projection
 packages/client-runtime/src/         # what the apps share: api clients and browser ports per context, their atoms (x.atoms.ts), clientRuntime, ApiOrigin
   capture/pose-source.ts             # a browser port: PoseSource (Capture ADR 0001)
 packages/mediapipe/src/              # browser adapter: provides PoseSource; only apps/web/src/runtime.ts imports it
+packages/three/src/                  # browser adapter: provides CharacterRenderer; only apps/web/src/runtime.ts imports it
 
 apps/api/src/                        # a composition root
   server.ts                          # entry point on Node (10)
@@ -89,8 +90,8 @@ A port that is not storage is named after its job: `PasswordHasher`, `MailSender
 | a core module → `@mimic-os/auth`, `@mimic-os/mail`, `better-auth`, `alchemy`, `pg`, `fetch`, `node:http`                                        | no      | `@mimic-os/effect/no-domain-adapters`                                                                            |
 | a core module, tests included → `effect/sql`, `@effect/sql-pg`, `@mimic-os/database`, `packages/database/`; a core file named `*.repository.ts` | no      | `@mimic-os/effect/no-domain-sql`                                                                                 |
 | `apps/web` → `@mimic-os/core` or an adapter package of the api                                                                                  | no      | not in `apps/web/package.json`, so pnpm cannot resolve it                                                        |
-| `apps/web/src/runtime.ts` → a browser adapter package's index (`@mimic-os/mediapipe`)                                                           | yes     |                                                                                                                  |
-| any other file in `apps/` or `packages/` → `@mimic-os/mediapipe`                                                                                | no      | `no-restricted-imports` in `tools/oxlint/lint.config.ts`                                                         |
+| `apps/web/src/runtime.ts` → a browser adapter package's index (`@mimic-os/mediapipe`, `@mimic-os/three`)                                        | yes     |                                                                                                                  |
+| any other file in `apps/` or `packages/` → `@mimic-os/mediapipe`, `@mimic-os/three`                                                             | no      | `no-restricted-imports` in `tools/oxlint/lint.config.ts`                                                         |
 | a browser adapter package → `@mimic-os/client-runtime/<context>`, `@mimic-os/domain`, a vendor SDK                                              | yes     |                                                                                                                  |
 | any file outside `tools/oxlint` → `node:fs`, `node:path`, `node:child_process`, `node:timers`                                                   | no      | Effect diagnostic `nodeBuiltinImport`                                                                            |
 | `packages/*` → an app                                                                                                                           | no      | review                                                                                                           |
