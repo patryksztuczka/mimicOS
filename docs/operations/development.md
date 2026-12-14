@@ -41,7 +41,7 @@ DESKTOP_APP_URL=<api URL from pnpm dev> DESKTOP_USER_DATA_DIR=$PWD/.dev/desktop-
 
 Electron downloads its binary the first time it starts, not at install. Run it from a terminal that does not set `ELECTRON_RUN_AS_NODE`: an Electron-based editor can set it, and then the window starts as plain Node. `pnpm dev:desktop` removes it for you.
 
-The window and the Dock show `apps/desktop/resources/icon.png`. Packaging comes later: electron-builder will turn that file into the macOS `.icns` and the Windows `.ico`, and sign the app.
+The window and the Dock show Electron's default icon until the app has one of its own. Packaging comes later: electron-builder will build the macOS `.icns` and the Windows `.ico` from that icon, and sign the app.
 
 ## Before you push
 

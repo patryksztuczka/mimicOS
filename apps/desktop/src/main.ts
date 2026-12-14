@@ -122,13 +122,12 @@ const guardNavigation = (contents: WebContents, home: URL) => {
   contents.on("will-attach-webview", (event) => event.preventDefault());
 };
 
-const openMainWindow = Effect.fn("Desktop.openMainWindow")(function* (home: URL, icon: string) {
+const openMainWindow = Effect.fn("Desktop.openMainWindow")(function* (home: URL) {
   const window = yield* Effect.sync(
     () =>
       new BrowserWindow({
         width: 1200,
         height: 800,
-        icon,
         show: false,
         webPreferences: {
           contextIsolation: true,
@@ -158,7 +157,7 @@ const focusMainWindow = () => {
   window.focus();
 };
 
-const reopenOnActivate = (home: URL, icon: string) =>
+const reopenOnActivate = (home: URL) =>
   Effect.gen(function* () {
     const context = yield* Effect.context<never>();
 
@@ -167,7 +166,7 @@ const reopenOnActivate = (home: URL, icon: string) =>
 
       // BRIDGE: Electron emits activate as a plain event; the new window loads in its own fiber
       Effect.runForkWith(context)(
-        openMainWindow(home, icon).pipe(
+        openMainWindow(home).pipe(
           Effect.catchTag("RendererLoadError", (error) =>
             Effect.logError("window not reopened").pipe(
               Effect.annotateLogs({ reason: error.reason }),
@@ -215,34 +214,26 @@ const listenForQuit = Effect.gen(function* () {
   return requested;
 });
 
-const showIcon = (icon: string) =>
-  Effect.sync(() => {
-    if (process.platform === "darwin") app.dock?.setIcon(icon);
-  });
-
-const runShell = (source: RendererSource, icon: string) =>
+const runShell = (source: RendererSource) =>
   Effect.gen(function* () {
     const home = appUrl(source);
     const quitRequested = yield* listenForQuit;
 
     yield* focusOnSecondInstance;
     yield* Effect.promise(() => app.whenReady());
-    yield* showIcon(icon);
     yield* denyPermissions;
 
     if (RendererSource.guards.Bundle(source)) yield* serveBundle(source);
-    yield* reopenOnActivate(home, icon);
-    yield* openMainWindow(home, icon);
+    yield* reopenOnActivate(home);
+    yield* openMainWindow(home);
     yield* Deferred.await(quitRequested);
   }).pipe(Effect.scoped);
 
 const APP_NAME = "mimic-os";
 
 const program = Effect.gen(function* () {
-  const path = yield* Path.Path;
   const source = yield* rendererSource;
   const userData = yield* Config.String("DESKTOP_USER_DATA_DIR").pipe(Config.option);
-  const icon = path.resolve(app.getAppPath(), "resources", "icon.png");
 
   yield* Effect.sync(() => app.setName(APP_NAME));
 
@@ -250,7 +241,7 @@ const program = Effect.gen(function* () {
 
   const isPrimary = yield* Effect.sync(() => app.requestSingleInstanceLock());
 
-  if (isPrimary) yield* runShell(source, icon);
+  if (isPrimary) yield* runShell(source);
 
   yield* Effect.sync(() => app.quit());
 });

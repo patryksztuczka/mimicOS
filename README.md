@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="apps/web/src/assets/beaver-animated.svg?v=9451bd7e" width="220" alt="The mimic-os beaver: a beaver in an orange hard hat carrying a stack of logs on its shoulder">
-</p>
-
 <h1 align="center">mimic-os</h1>
 
 <p align="center">
@@ -20,7 +16,7 @@
 
 A beaver does not ask the river to behave; it builds a dam that holds. This starter works the same way. Every rule that a tool can check is a lint rule, a type, an Effect diagnostic, a hook or a CI step, so a mistake fails `pnpm verify` on your machine instead of waiting for a reviewer. Whatever no tool can check is written down once, short, in [AGENTS.md](AGENTS.md).
 
-It ships a working product, not a hello world: an api served over HttpApi, Postgres migrations tested against a real database, a desktop shell, and a welcome page with the beaver. Each piece shows how that layer is meant to be written, and each one can be cut (see [Keep or cut](.agents/skills/keep-or-cut/SKILL.md#6-keep-or-cut)).
+It ships a working product, not a hello world: an api served over HttpApi, Postgres migrations tested against a real database, a desktop shell, and a home page. Each piece shows how that layer is meant to be written, and each one can be cut (see [Keep or cut](.agents/skills/keep-or-cut/SKILL.md#6-keep-or-cut)).
 
 ## Stack
 

@@ -1,14 +1,13 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
-  "app_title": "mimic-os",
-  "welcome_beaver_label": "Poke the beaver",
-  "welcome_title": "Mistakes stop at the dam",
-  "welcome_lead": "A starter that helps coding agents write good code and keep your project in shape.",
+  "app_title": "mimicOS",
+  "home_title": "mimicOS",
+  "home_lead": "Real-time motion capture from ordinary cameras, driving a 3D character live.",
   "nav_github": "GitHub",
   "nav_home": "Back to home",
-  "error_title": "We sprang a leak",
+  "error_title": "Something went wrong",
   "error_body": "Something broke on our side. Reload the page and try again.",
-  "not_found_title": "Nothing built here yet",
+  "not_found_title": "Page not found",
   "not_found_body": "This page does not exist, or it moved somewhere else.",
   "error_reload": "Reload page"
 }

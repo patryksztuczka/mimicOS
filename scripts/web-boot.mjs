@@ -22,7 +22,7 @@ const CONTENT_TYPES = {
 
 const PAGES = [
   { path: "/", element: "main h2", landsOn: "/" },
-  { path: "/no-such-page", element: 'img[src*="not-found"]', landsOn: "/no-such-page" },
+  { path: "/no-such-page", element: 'main a[href="/"]', landsOn: "/no-such-page" },
 ];
 
 function assetPath(dist, pathname) {
