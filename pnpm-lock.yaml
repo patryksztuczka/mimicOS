@@ -323,6 +323,9 @@ importers:
       '@mimic-os/domain':
         specifier: workspace:*
         version: link:../domain
+      effect:
+        specifier: 'catalog:'
+        version: 4.0.7
       three:
         specifier: 0.187.0
         version: 0.187.0

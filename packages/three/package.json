@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@mimic-os/domain": "workspace:*",
+    "effect": "catalog:",
     "three": "0.187.0"
   },
   "devDependencies": {
