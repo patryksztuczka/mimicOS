@@ -59,7 +59,7 @@ const make = (options: ThreeCharacterOptions) =>
     const show = (canvas: HTMLCanvasElement) =>
       Effect.gen(function* () {
         const loaded = yield* model.pipe(Effect.tapError(() => forgetModel));
-        const figure = castFigure(loaded, options.rig.hidden);
+        const figure = castFigure(loaded, options.rig);
 
         const rig = yield* Effect.fromResult(bindRig(figure, options.rig)).pipe(
           Effect.mapError(
@@ -69,7 +69,7 @@ const make = (options: ThreeCharacterOptions) =>
 
         const view = yield* Effect.acquireRelease(
           Effect.try({
-            try: () => openView(canvas, figure),
+            try: () => openView(canvas, figure, rig.reach),
             catch: (cause) => new CharacterViewUnavailableError({ cause }),
           }),
           (opened) => Effect.sync(() => opened.close()),

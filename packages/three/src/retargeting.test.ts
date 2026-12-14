@@ -2,10 +2,11 @@ import { Result } from "effect";
 import { Object3D, Quaternion, Vector3 } from "three";
 import { describe, expect, it } from "vite-plus/test";
 
+import { castFigure } from "./figure.ts";
 import { emptyPosePositions, readPose } from "./pose-positions.ts";
 import { bindRig, poseRig, standOnGround } from "./retargeting.ts";
 import type { BoundRig } from "./retargeting.ts";
-import { figure, FIGURE_RIG, standing } from "./testing/index.ts";
+import { facingBack, figure, FIGURE_RIG, standing } from "./testing/index.ts";
 
 const UP = new Vector3(0, 1, 0);
 
@@ -164,6 +165,20 @@ describe("poseRig", () => {
     ).toBeLessThan(CLOSE);
   });
 
+  it("poses a model whose file faces back like one that faces forward", () => {
+    const root = posed(
+      castFigure(facingBack({ limbsRestAlong: "y" }), { ...FIGURE_RIG, faces: "back" }),
+      standing({ left_elbow: [0.2, -0.8, 0], left_wrist: [0.2, -1.05, 0] }),
+    );
+
+    expect(facing(root).angleTo(FORWARD)).toBeLessThan(CLOSE);
+    expect(heading(root, "upperarml", "lowerarml").angleTo(UP)).toBeLessThan(CLOSE);
+    expect(heading(root, "upperarmr", "lowerarmr").angleTo(LEFT.clone().negate())).toBeLessThan(
+      CLOSE,
+    );
+    expect(heading(root, "footl", "toesl").z).toBeGreaterThan(0.9);
+  });
+
   it("turns the head to the side the person looks to", () => {
     const root = posed(
       figure({ limbsRestAlong: "y" }),
@@ -261,6 +276,19 @@ describe("standOnGround", () => {
 describe("bindRig", () => {
   it("finds a joint whose name three.js rewrote, such as upperarm.l", () => {
     expect(Result.isSuccess(bindRig(figure({ limbsRestAlong: "y" }), FIGURE_RIG))).toBe(true);
+  });
+
+  it("leaves room for an arm raised straight up, with what its hand carries", () => {
+    const { reach } = bound(figure({ limbsRestAlong: "y" }));
+
+    expect(reach.max.y).toBeCloseTo(0.95 + 0.6, 5);
+  });
+
+  it("leaves room for an arm stretched out to either side", () => {
+    const { reach } = bound(figure({ limbsRestAlong: "x" }));
+
+    expect(reach.max.x).toBeCloseTo(0.2 + 0.6, 5);
+    expect(reach.min.x).toBeCloseTo(-0.2 - 0.6, 5);
   });
 
   it("names every node the rig asks for and the model lacks", () => {

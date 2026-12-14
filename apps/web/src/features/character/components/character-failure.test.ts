@@ -11,12 +11,12 @@ describe("characterFailureMessage", () => {
   it("tells the user what to do for each way the character can fail", () => {
     expect(
       characterFailureMessage(
-        new CharacterModelLoadError({ asset: "/models/knight.glb", cause: "404" }),
+        new CharacterModelLoadError({ asset: "/models/soldier.glb", cause: "404" }),
       ),
     ).toMatch(/character did not load/);
     expect(
       characterFailureMessage(
-        new CharacterRigError({ asset: "/models/knight.glb", missing: ["head"] }),
+        new CharacterRigError({ asset: "/models/soldier.glb", missing: ["head"] }),
       ),
     ).toMatch(/Download the models again/);
     expect(

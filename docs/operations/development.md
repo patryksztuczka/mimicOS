@@ -47,10 +47,12 @@ The window and the Dock show Electron's default icon until the app has one of it
 
 Capture needs two files that are not in Git. `pnpm install` downloads them: the web app's `prepare` script runs `scripts/fetch-models.mjs`, which fetches each one from a pinned URL, checks its SHA-256 and writes it to `apps/web/public/models/`.
 
-| File                        | Size   | What it is                                                                                                                    |
-| --------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `pose_landmarker_full.task` | 9 MB   | the MediaPipe Pose Landmarker model, Apache-2.0, from Google's model storage                                                  |
-| `knight.glb`                | 3.7 MB | the Knight of the KayKit Adventurers Character Pack 1.0 by Kay Lousberg, CC0, from the pack's GitHub repository at one commit |
+| File                        | Size   | What it is                                                                                                                         |
+| --------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `pose_landmarker_full.task` | 9 MB   | the MediaPipe Pose Landmarker model, Apache-2.0, from Google's model storage                                                       |
+| `soldier.glb`               | 2.2 MB | the Vanguard character from Adobe Mixamo, as the three.js examples ship it, from the three.js repository at the commit behind r187 |
+
+The soldier is not CC0 and not ours to hand out. Mixamo's terms allow using a character inside a project and do not allow redistributing its file as an asset. So `soldier.glb` is never committed and never published on its own. The script downloads it, and it reaches a user only inside the running app.
 
 The script skips a file that is already there with the right checksum, so an install without a network works once both exist. To fetch them by hand:
 
@@ -58,11 +60,11 @@ The script skips a file that is already there with the right checksum, so an ins
 node scripts/fetch-models.mjs
 ```
 
-The image build runs the same script, and so does every CI job that installs. To change a file, change its URL and its checksum in the script together, and keep the line that names its origin and licence true. Nothing else needs a step: the WebAssembly runtime comes from `@mediapipe/tasks-vision` and three.js from `three`, both through the bundler.
+The image build runs the same script, and so does every CI job that installs. To change a file, change its URL and its checksum in the script together, and keep the line that names its origin and licence true. The script does not delete a file it no longer lists, so remove a retired one from `apps/web/public/models/` by hand. Nothing else needs a step: the WebAssembly runtime comes from `@mediapipe/tasks-vision` and three.js from `three`, both through the bundler.
 
 The web build puts MediaPipe and three.js in chunks of their own, which the browser fetches when `/capture` opens. Keep it that way: `apps/web/src/runtime.ts` imports an adapter package with a dynamic `import()`, never with an `import` statement.
 
-Open `/capture` on the web URL and start capture. The knight appears beside the preview and follows the pose. The browser asks for the camera once per origin; `localhost` counts as a secure origin, so the camera works without HTTPS.
+Open `/capture` on the web URL and start capture. The soldier appears beside the preview and follows the pose. The browser asks for the camera once per origin; `localhost` counts as a secure origin, so the camera works without HTTPS.
 
 ### A fake camera
 

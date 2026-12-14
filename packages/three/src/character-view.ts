@@ -46,6 +46,8 @@ const GROUND_OPACITY = 0.12;
 
 const GROUND_SEGMENTS = 64;
 
+const GROUND_PER_HEIGHT = 0.3;
+
 const QUARTER_TURN = Math.PI / 2;
 
 const lights = (): ReadonlyArray<Object3D> => {
@@ -56,9 +58,9 @@ const lights = (): ReadonlyArray<Object3D> => {
   return [new HemisphereLight(SKY_COLOR, FLOOR_COLOR, SKY_STRENGTH), sun];
 };
 
-const groundUnder = (space: Box3): Mesh<CircleGeometry, MeshBasicMaterial> => {
+const groundUnder = (body: Box3): Mesh<CircleGeometry, MeshBasicMaterial> => {
   const ground = new Mesh(
-    new CircleGeometry((space.max.x - space.min.x) / 2, GROUND_SEGMENTS),
+    new CircleGeometry((body.max.y - body.min.y) * GROUND_PER_HEIGHT, GROUND_SEGMENTS),
     new MeshBasicMaterial({ color: GROUND_COLOR, transparent: true, opacity: GROUND_OPACITY }),
   );
 
@@ -79,15 +81,23 @@ const frame = (camera: PerspectiveCamera, space: Box3, aspect: number): void => 
   camera.updateProjectionMatrix();
 };
 
-export const openView = (canvas: HTMLCanvasElement, figure: Object3D): CharacterView => {
+export const openView = (
+  canvas: HTMLCanvasElement,
+  figure: Object3D,
+  reach: Box3,
+): CharacterView => {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   const scene = new Scene();
   const camera = new PerspectiveCamera(FIELD_OF_VIEW_DEGREES, 1, NEAREST, FARTHEST);
 
-  figure.updateWorldMatrix(true, true);
+  // VENDOR: three.js measures a SkinnedMesh through its bind matrix, which only
+  // updateMatrixWorld refreshes. After updateWorldMatrix a mesh under a scaled or
+  // turned parent measures as if that parent were applied twice.
+  figure.updateMatrixWorld(true);
 
-  const space = new Box3().setFromObject(figure);
-  const ground = groundUnder(space);
+  const body = new Box3().setFromObject(figure);
+  const ground = groundUnder(body);
+  const space = body.clone().union(reach);
   const drawn = new Vector2();
 
   scene.add(figure, ground, ...lights());

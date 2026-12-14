@@ -12,10 +12,11 @@ const MODELS = [
     needs: "capture cannot track",
   },
   {
-    url: "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
-    sha256: "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
-    path: "apps/web/public/models/knight.glb",
-    origin: "the Knight of KayKit : Adventurers Character Pack 1.0 by Kay Lousberg, CC0",
+    url: "https://raw.githubusercontent.com/mrdoob/three.js/7e89746a687bb88271253698fa108b1dd59825d0/examples/models/gltf/Soldier.glb",
+    sha256: "dfb230fc1f942f259dd00281a1186953ad602fc5d69067ce63e24b2aa439736b",
+    path: "apps/web/public/models/soldier.glb",
+    origin:
+      "the Vanguard character from Adobe Mixamo, as the three.js examples at r187 ship it; not CC0: Mixamo's terms allow use inside a project and do not allow redistributing the file",
     needs: "the character cannot be shown",
   },
 ];
