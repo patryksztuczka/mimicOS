@@ -9,6 +9,7 @@ coverage/
 .wrangler/
 .vite-hooks/_/
 apps/web/src/paraglide/
+apps/web/public/models/
 .scratch/
 .DS_Store
 .dev/
