@@ -1,0 +1,17 @@
+{
+  "name": "@mimic-os/mediapipe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vp test"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.4.0",
+    "@mimic-os/domain": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}
