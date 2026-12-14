@@ -19,13 +19,12 @@ const READY_TIMEOUT_MS = 180_000;
 const STOP_GRACE_MS = 5_000;
 
 const USAGE =
-  "Usage: node scripts/dev.mjs [up|stop|status|ports|desktop|mobile|db:up|db:migrate|db:down]\n" +
+  "Usage: node scripts/dev.mjs [up|stop|status|ports|desktop|db:up|db:migrate|db:down]\n" +
   "  up          Postgres, migrations, the api and the web app (default)\n" +
   "  stop        stops a pnpm dev started from this worktree\n" +
   "  status      prints .dev/state.json when pnpm dev is running\n" +
   "  ports       prints the ports and URLs this worktree uses, without starting anything\n" +
   "  desktop ... builds apps/desktop and opens it on the running pnpm dev; arguments after -- go to Electron\n" +
-  "  mobile ...  builds apps/mobile for the iOS simulator and runs it on the running pnpm dev; arguments after -- go to expo run:ios\n" +
   "  db:up       starts this worktree's Postgres container\n" +
   "  db:migrate  applies packages/database/migrations to it\n" +
   "  db:down     stops the container and keeps its volume\n" +
@@ -107,7 +106,7 @@ const migrate = (root, variables, log) =>
   runLogged(
     root,
     "pnpm",
-    ["--silent", "--filter", "@boberstack/cli", "start", "db", "migrate"],
+    ["--silent", "--filter", "@mimic-os/cli", "start", "db", "migrate"],
     variables,
     log,
   );
@@ -203,7 +202,7 @@ function prepareDatabase(root, variables) {
 
   if (composeUp(root, variables, log) !== 0) {
     process.stderr.write(
-      `dev: Postgres or Mailpit did not start (log: ${logPath(root, "db")}). If port ${variables[PORT_VARIABLES.postgres]} is taken, set ${PORT_VARIABLES.postgres}.\n`,
+      `dev: Postgres did not start (log: ${logPath(root, "db")}). If port ${variables[PORT_VARIABLES.postgres]} is taken, set ${PORT_VARIABLES.postgres}.\n`,
     );
     log.end();
 
@@ -242,13 +241,13 @@ async function up(root) {
   }
 
   process.stdout.write(
-    `dev: worktree ${root}\ndev: web ${urls.web}, api ${urls.api}, mail ${urls.mailpit}, postgres ${urls.database} (compose project ${environment.composeProject})\n`,
+    `dev: worktree ${root}\ndev: web ${urls.web}, api ${urls.api}, postgres ${urls.database} (compose project ${environment.composeProject})\n`,
   );
 
   if (prepareDatabase(root, variables) !== 0) return 1;
 
-  const api = startChild(root, "api", ["--filter", "@boberstack/infra", "run", "dev"], variables);
-  const web = startChild(root, "web", ["--filter", "@boberstack/web", "run", "dev"], variables);
+  const api = startChild(root, "api", ["--filter", "@mimic-os/infra", "run", "dev"], variables);
+  const web = startChild(root, "web", ["--filter", "@mimic-os/web", "run", "dev"], variables);
   const children = [api, web];
 
   const state = {
@@ -291,7 +290,7 @@ async function up(root) {
   if (await waitUntilReady(urls, children)) {
     writeState(root, { ...state, status: "ready" });
     process.stdout.write(
-      `dev: ready. Open ${urls.web}; mail lands in ${urls.mailpit}. State in .dev/state.json, logs in .dev/logs/. Stop with Ctrl-C or pnpm dev:stop.\n`,
+      `dev: ready. Open ${urls.web}. State in .dev/state.json, logs in .dev/logs/. Stop with Ctrl-C or pnpm dev:stop.\n`,
     );
   } else if (!stopping) {
     process.stderr.write("dev: the api or the web app did not answer /api/health in time\n");
@@ -361,7 +360,7 @@ function desktop(root, args) {
     DESKTOP_USER_DATA_DIR: join(root, ".dev", "desktop"),
   };
 
-  const build = spawnSync("pnpm", ["--silent", "--filter", "@boberstack/desktop", "run", "build"], {
+  const build = spawnSync("pnpm", ["--silent", "--filter", "@mimic-os/desktop", "run", "build"], {
     cwd: root,
     stdio: "inherit",
   });
@@ -372,51 +371,11 @@ function desktop(root, args) {
 
   const electron = spawnSync(
     "pnpm",
-    ["--silent", "--filter", "@boberstack/desktop", "exec", "electron", ".", ...args],
+    ["--silent", "--filter", "@mimic-os/desktop", "exec", "electron", ".", ...args],
     { cwd: root, stdio: "inherit", env: { ...environment, ...variables } },
   );
 
   return electron.status ?? 1;
-}
-
-function mobile(root, args) {
-  const state = runningState(root);
-
-  if (state === undefined || state.status !== "ready") {
-    process.stderr.write("dev: the dev stack of this checkout is not ready; run pnpm dev first\n");
-
-    return 1;
-  }
-
-  const { ports } = devEnvironment(root, process.env);
-
-  const variables = {
-    APP_VARIANT: "development",
-    EXPO_PUBLIC_API_URL: state.urls.web,
-    RCT_METRO_PORT: String(ports.metro),
-  };
-
-  process.stdout.write(
-    `dev: mobile app on api ${state.urls.web}, Metro on port ${String(ports.metro)}\n`,
-  );
-
-  const expo = spawnSync(
-    "pnpm",
-    [
-      "--silent",
-      "--filter",
-      "@boberstack/mobile",
-      "exec",
-      "expo",
-      "run:ios",
-      "--port",
-      String(ports.metro),
-      ...args,
-    ],
-    { cwd: root, stdio: "inherit", env: { ...process.env, ...variables } },
-  );
-
-  return expo.status ?? 1;
 }
 
 async function main(argv) {
@@ -452,20 +411,13 @@ async function main(argv) {
     );
   }
 
-  if (task === "mobile") {
-    return mobile(
-      root,
-      argv.slice(1).filter((argument) => argument !== "--"),
-    );
-  }
-
   if (task === "cli") {
     const result = spawnSync(
       "pnpm",
       [
         "--silent",
         "--filter",
-        "@boberstack/cli",
+        "@mimic-os/cli",
         "start",
         ...argv.slice(1).filter((argument) => argument !== "--"),
       ],

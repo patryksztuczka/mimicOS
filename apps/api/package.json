@@ -1,5 +1,5 @@
 {
-  "name": "@boberstack/api",
+  "name": "@mimic-os/api",
   "private": true,
   "type": "module",
   "exports": {
@@ -11,17 +11,10 @@
     "test": "vp test"
   },
   "dependencies": {
-    "@alchemy.run/better-auth": "catalog:",
-    "@boberstack/auth": "workspace:*",
-    "@boberstack/capability": "workspace:*",
-    "@boberstack/core": "workspace:*",
-    "@boberstack/database": "workspace:*",
-    "@boberstack/domain": "workspace:*",
-    "@boberstack/mail": "workspace:*",
     "@effect/platform-node": "catalog:",
     "@effect/sql-pg": "catalog:",
-    "effect": "catalog:",
-    "pg": "8.23.1"
+    "@mimic-os/domain": "workspace:*",
+    "effect": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",

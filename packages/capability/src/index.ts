@@ -25,20 +25,3 @@ export {
 export { toHttpApiGroup, type EndpointOf, type HttpApiGroupOf } from "./http-api.ts";
 
 export { toHttpApiHandlers, type HttpApiHandlersLayer } from "./http-api-handlers.ts";
-
-export {
-  toRpcGroup,
-  toRpcHandlers,
-  type RpcGroupOf,
-  type RpcHandlersLayer,
-  type RpcOf,
-} from "./rpc.ts";
-
-export {
-  toToolkit,
-  toToolkitHandlers,
-  type ToolkitHandlersLayer,
-  type ToolkitOf,
-  type ToolOf,
-  type ToolsOf,
-} from "./toolkit.ts";

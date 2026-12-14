@@ -19,12 +19,6 @@ const SOURCES = [
     read: "packages/alchemy/src, packages/*/src, examples/",
   },
   {
-    name: "better-auth",
-    repository: "https://github.com/better-auth/better-auth.git",
-    tag: (version) => `v${version}`,
-    read: "packages/better-auth/src, docs/content/docs",
-  },
-  {
     name: "electron",
     repository: "https://github.com/electron/electron.git",
     tag: (version) => `v${version}`,

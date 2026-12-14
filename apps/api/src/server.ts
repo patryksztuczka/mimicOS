@@ -1,15 +1,12 @@
 // @effect-diagnostics nodeBuiltinImport:off -- NodeHttpServer listens on a server that node:http creates
 import { createServer } from "node:http";
 
-import { Postgres as AuthPostgres } from "@alchemy.run/better-auth/Postgres";
-import { Auth } from "@boberstack/auth";
-import { layerSubprocess } from "@boberstack/capability/code-mode";
-import { NodeHttpServer, NodeRuntime, NodeServices } from "@effect/platform-node";
+import { NodeHttpServer, NodeRuntime } from "@effect/platform-node";
 import { PgClient } from "@effect/sql-pg";
 import { Config, Effect, Layer, Option } from "effect";
 import { HttpServer, HttpServerRequest, HttpStaticServer } from "effect/http";
 
-import { ApiHandler, AuthLayer, isApiPath } from "./app.layer.ts";
+import { ApiHandler, isApiPath } from "./app.layer.ts";
 
 const DatabaseUrl = Config.Redacted("DATABASE_URL");
 
@@ -18,12 +15,6 @@ const ServerLayer = Layer.unwrap(
     NodeHttpServer.layer(createServer, { port }),
   ),
 );
-
-const ServerAuthLayer = Layer.unwrap(
-  Effect.map(DatabaseUrl, (url) => AuthLayer(Auth.layerConfig, AuthPostgres(url))),
-);
-
-const SandboxLayer = layerSubprocess().pipe(Layer.provide(NodeServices.layer));
 
 const WebApp = Effect.gen(function* () {
   const root = yield* Config.String("WEB_ROOT").pipe(Config.option);
@@ -49,8 +40,6 @@ const Handler = Effect.gen(function* () {
 });
 
 Layer.unwrap(Effect.map(Handler, ({ fetch }) => HttpServer.serve(fetch))).pipe(
-  Layer.provide(ServerAuthLayer),
-  Layer.provide(SandboxLayer),
   Layer.provide(ServerLayer),
   Layer.launch,
   NodeRuntime.runMain,

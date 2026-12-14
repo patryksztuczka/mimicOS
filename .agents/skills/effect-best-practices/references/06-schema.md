@@ -46,7 +46,7 @@ SignInOutcome.match(outcome, {
 
 ### schema.ids: every identifier is branded
 
-A field named `*Id` is a branded schema, never a plain `Schema.String` or `Schema.Number` (`@boberstack/effect/branded-ids`).
+A field named `*Id` is a branded schema, never a plain `Schema.String` or `Schema.Number` (`@mimic-os/effect/branded-ids`).
 
 ```ts
 export const TodoId = Schema.String.pipe(Schema.brand("TodoId"));
@@ -57,7 +57,7 @@ todos.update(owner, user.id, patch); // compile error: UserId is not a TodoId
 
 ### schema.decode: decode at the boundary, trust types inside
 
-Input from outside the process (HTTP bodies, RPC payloads, DB rows, `localStorage`, env) is decoded once, at the boundary, with `Schema.decodeUnknownEffect`. HttpApi and RPC decode payloads and encode answers for you from the contract. Internal code trusts types and never validates again.
+Input from outside the process (HTTP bodies, DB rows, `localStorage`, env) is decoded once, at the boundary, with `Schema.decodeUnknownEffect`. HttpApi decodes payloads and encodes answers for you from the contract. Internal code trusts types and never validates again.
 
 ```ts
 // good
@@ -71,11 +71,11 @@ const row = JSON.parse(text) as TodoRow;
 const row = Schema.decodeUnknownSync(TodoRow)(raw);
 ```
 
-`decodeUnknownSync`, `decodeSync` and `decodeUnknownPromise` are allowed only in scripts and tests (`@boberstack/effect/no-decode-sync`). A type assertion needs a `// SAFETY:` comment naming the invariant (`anti-slop/require-safety-comment-for-type-assertion`); getting around a type is never one.
+`decodeUnknownSync`, `decodeSync` and `decodeUnknownPromise` are allowed only in scripts and tests (`@mimic-os/effect/no-decode-sync`). A type assertion needs a `// SAFETY:` comment naming the invariant (`anti-slop/require-safety-comment-for-type-assertion`); getting around a type is never one.
 
 ### schema.sharing: a contract that crosses an app boundary lives in `packages/domain`
 
-Records, ids, wire errors, every contract and its projections (`x.contracts.ts`), the `HttpApi`, and the auth middleware tags live in `packages/domain`. The api implements them, the web app and the CLI call them, and all three validate with the same definition. `packages/domain` imports only `effect` and `@boberstack/capability`, so the browser can bundle it. Why: root ADR 0014.
+Records, ids, wire errors, every contract and its projections (`x.contracts.ts`), the `HttpApi`, and the auth middleware tags live in `packages/domain`. The api implements them, the web app and the CLI call them, and all three validate with the same definition. `packages/domain` imports only `effect` and `@mimic-os/capability`, so the browser can bundle it. Why: root ADR 0014.
 
 ### schema.forms: a form validates with the contract's schema
 

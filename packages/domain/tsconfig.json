@@ -4,10 +4,5 @@
     "rootDir": "src",
     "outDir": "node_modules/.cache/tsc"
   },
-  "include": ["src"],
-  "references": [
-    {
-      "path": "../capability"
-    }
-  ]
+  "include": ["src"]
 }

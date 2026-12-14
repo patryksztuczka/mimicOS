@@ -8,22 +8,7 @@
   "include": ["src"],
   "references": [
     {
-      "path": "../../packages/auth"
-    },
-    {
-      "path": "../../packages/capability"
-    },
-    {
-      "path": "../../packages/core"
-    },
-    {
-      "path": "../../packages/database"
-    },
-    {
       "path": "../../packages/domain"
-    },
-    {
-      "path": "../../packages/mail"
     }
   ]
 }

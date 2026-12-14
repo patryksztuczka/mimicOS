@@ -1,8 +1,8 @@
 # The desktop app is a thin Electron client of the deployed app
 
-**Status:** accepted, 2026-11-08.
+**Status:** accepted, 2026-11-08. Authentication was cut on 2026-12-14 when this project was set up from the template: there is no better-auth, session cookie or social sign-in, so the parts below about them describe the template. The shell and its origin rule stand.
 
-We wanted a desktop app without a second front end or a second api. The web app already talks to one origin: `HttpApi`, RPC and better-auth all use `location.origin` plus `/api`, and the session lives in a same-origin cookie. better-auth's client refuses any origin that is not `http:` or `https:`, and it sends absolute callback URLs built from `location.origin` that end up in emails. A custom scheme such as `app://` breaks both.
+We wanted a desktop app without a second front end or a second api. The web app already talks to one origin: `HttpApi` and better-auth both use `location.origin` plus `/api`, and the session lives in a same-origin cookie. better-auth's client refuses any origin that is not `http:` or `https:`, and it sends absolute callback URLs built from `location.origin` that end up in emails. A custom scheme such as `app://` breaks both.
 
 `apps/desktop` is an Electron shell around the same SPA, and the window takes the place of the deployed app's own origin. In development the window opens this checkout's Vite server, so it behaves like a browser tab. In bundle mode it opens `DESKTOP_APP_URL`, and `protocol.handle` for that origin's scheme serves `apps/web/dist` from disk. `/api` requests and every other host go to the network unchanged, with the session cookies Chromium keeps for that origin. The api, CORS, cookie scope and trusted origins do not change. The main process is an Effect program (root ADR 0002). It runs no local backend: the services stay in the api.
 
@@ -16,6 +16,6 @@ We wanted a desktop app without a second front end or a second api. The web app 
 
 ## Considered options
 
-- A custom `boberstack://app` scheme with `/api` forwarded by the main process: the better-auth client refuses the origin, and email links would point at it.
-- A made-up `https://app.boberstack.invalid` origin: callback URLs fail better-auth's trusted-origin check and the links in emails lead nowhere.
+- A custom `mimic-os://app` scheme with `/api` forwarded by the main process: the better-auth client refuses the origin, and email links would point at it.
+- A made-up `https://app.mimic-os.invalid` origin: callback URLs fail better-auth's trusted-origin check and the links in emails lead nowhere.
 - Loading the deployed URL straight from the network: no window without a connection, and every release of the web app changes the desktop app under the user.

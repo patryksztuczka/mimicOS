@@ -1,5 +1,5 @@
 {
-  "name": "@boberstack/web",
+  "name": "@mimic-os/web",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,20 +10,14 @@
     "test": "vp test"
   },
   "dependencies": {
-    "@better-auth/oauth-provider": "1.7.14",
-    "@boberstack/client-runtime": "workspace:*",
-    "@boberstack/domain": "workspace:*",
-    "@boberstack/ui": "workspace:*",
     "@effect/atom-react": "catalog:",
     "@fontsource-variable/archivo": "5.3.0",
     "@fontsource-variable/jetbrains-mono": "5.3.0",
-    "@hookform/resolvers": "6.0.2",
-    "better-auth": "catalog:",
+    "@mimic-os/client-runtime": "workspace:*",
+    "@mimic-os/ui": "workspace:*",
     "effect": "catalog:",
-    "lucide-react": "1.64.0",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-hook-form": "7.91.0",
     "react-router": "8.5.1"
   },
   "devDependencies": {
@@ -33,7 +27,6 @@
     "@tailwindcss/vite": "4.3.3",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
-    "@testing-library/user-event": "14.6.8",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "6.1.2",

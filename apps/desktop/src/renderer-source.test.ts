@@ -34,7 +34,7 @@ describe("appUrl", () => {
 
 describe("resolveBundleRequest", () => {
   it("sends /api and everything under it to the app's api", () => {
-    expect(resolve("https://app.example.com/api/todos?limit=5")).toEqual(
+    expect(resolve("https://app.example.com/api/takes?limit=5")).toEqual(
       Resolution.cases.Api.make({}),
     );
     expect(resolve("https://app.example.com/api")).toEqual(Resolution.cases.Api.make({}));
@@ -59,8 +59,8 @@ describe("resolveBundleRequest", () => {
   it("falls back to index.html for the root and for a route without an extension", () => {
     for (const url of [
       "https://app.example.com/",
-      "https://app.example.com/todos/42",
-      "https://app.example.com/sign-in?x=1",
+      "https://app.example.com/takes/42",
+      "https://app.example.com/settings?x=1",
     ]) {
       expect(resolve(url)).toEqual(file("index.html"));
     }

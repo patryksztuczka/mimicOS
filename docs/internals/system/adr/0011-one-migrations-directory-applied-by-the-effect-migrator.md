@@ -1,6 +1,6 @@
 # One migrations directory, applied by the Effect migrator everywhere
 
-**Status:** accepted, 2026-11-08.
+**Status:** accepted, 2026-11-08. The better-auth tables were dropped by `0004_drop_better_auth.sql` on 2026-12-14 when authentication was cut; the parts below about them describe the template.
 
 A schema changes in production, locally and in every test database. Two migration runners, such as a database vendor's at deploy and another one in tests, would keep two bookkeeping tables that can disagree about what a database has.
 

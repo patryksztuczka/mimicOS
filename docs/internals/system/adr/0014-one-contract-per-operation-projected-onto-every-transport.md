@@ -1,6 +1,6 @@
 # One contract per operation, projected onto every transport
 
-**Status:** accepted, 2026-11-13.
+**Status:** accepted, 2026-11-13. The MCP and RPC projections (`toToolkit`, `toRpcGroup` and their handlers) were cut on 2026-12-14 when this project was set up from the template: contracts project onto HttpApi only. The todos example and authentication were cut the same day, so no contract and no Current User exist until the first context adds them.
 
 Root ADR 0005 put the `HttpApi` and the `RpcGroup` in `packages/domain` and accepted that an operation is declared once per transport. Root ADR 0012 added MCP as a third. A Todos operation was then written three times in `packages/domain` (an endpoint, an RPC and a tool) and handled three times in `apps/api`, each copy calling the same service method. The copies agreed only because someone kept them in step, and every new transport would have added a fourth.
 
@@ -8,9 +8,9 @@ Each operation is now one contract: `defineContract` in `packages/domain/src/<co
 
 ## Consequences
 
-- `packages/domain` imports `effect` and `@boberstack/capability`, and nothing else. `packages/capability` imports only `effect`, so the browser can still bundle the domain.
+- `packages/domain` imports `effect` and `@mimic-os/capability`, and nothing else. `packages/capability` imports only `effect`, so the browser can still bundle the domain.
 - An HTTP route names its path parameters from the input's fields. The other fields go in the query for `GET` and `DELETE` and in the body otherwise. A route's `status` sets the success status; an output of `Schema.Void` answers 204. A failure without an `httpApiStatus` answers 422.
-- An output is an object, never a bare array, because an MCP tool's structured result must be one: `listTodos` answers `{ todos }` on every transport.
+- An output is an object, never a bare array, because an MCP tool's structured result must be one: an operation that lists rows answers an object that holds the array on every transport.
 - The projection functions erase each capability's types inside a loop and restore them at their return type. Those casts live in `packages/capability` only, each with a `SAFETY` comment, and its tests run every projection over a sample domain.
 - A service a transport provides per request, such as the Current User, is excluded from the handler layer's requirements: `HttpApi` and RPC read it from the group's middleware, and `toToolkitHandlers` takes it as a list and dies, naming it, when the MCP middleware did not provide it.
 - Every capability call runs in a span named `capability.<name>`.

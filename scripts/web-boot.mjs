@@ -20,18 +20,9 @@ const CONTENT_TYPES = {
   ".woff2": "font/woff2",
 };
 
-const SIGNED_OUT_API = new Map([
-  ["/api/auth/get-session", null],
-  [
-    "/api/sign-in-methods",
-    { emailVerificationRequired: true, socialProviders: ["github", "google"] },
-  ],
-]);
-
 const PAGES = [
-  { path: "/", element: 'a[href="/sign-up"]', landsOn: "/" },
-  { path: "/todos", element: 'input[type="email"]', landsOn: "/sign-in?redirectTo=%2Ftodos" },
-  { path: "/no-such-page", element: 'img[src*="not-found"]', landsOn: "/no-such-page" },
+  { path: "/", element: "main h2", landsOn: "/" },
+  { path: "/no-such-page", element: 'main a[href="/"]', landsOn: "/no-such-page" },
 ];
 
 function assetPath(dist, pathname) {
@@ -45,15 +36,7 @@ function serve(dist, unexpectedApiCalls) {
   const server = createServer((request, response) => {
     const { pathname } = new URL(request.url ?? "/", "http://web-boot.local");
 
-    if (SIGNED_OUT_API.has(pathname)) {
-      response
-        .writeHead(200, { "content-type": "application/json" })
-        .end(JSON.stringify(SIGNED_OUT_API.get(pathname)));
-
-      return;
-    }
-
-    if (pathname.startsWith("/api/") || pathname.startsWith("/.well-known/")) {
+    if (pathname.startsWith("/api/")) {
       unexpectedApiCalls.push(`${request.method ?? "GET"} ${pathname}`);
       response.writeHead(503).end();
 
@@ -147,7 +130,7 @@ async function main() {
         "console errors",
         consoleErrors.map((message) => message.text),
       ),
-      noneOf("api calls besides the signed-out ones it answers", unexpectedApiCalls),
+      noneOf("api calls", unexpectedApiCalls),
     );
   } finally {
     await browser(["close"]).catch(() => undefined);
