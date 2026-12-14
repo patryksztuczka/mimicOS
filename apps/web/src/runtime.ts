@@ -24,10 +24,10 @@ const WebClientLayer: ClientLayer = Layer.mergeAll(
   ),
   Layer.unwrap(
     Effect.promise(loadThree).pipe(
-      Effect.map(({ KNIGHT, ThreeCharacterRenderer }) =>
+      Effect.map(({ SOLDIER, ThreeCharacterRenderer }) =>
         ThreeCharacterRenderer.layer({
-          modelUrl: new URL("/models/knight.glb", origin),
-          rig: KNIGHT,
+          modelUrl: new URL("/models/soldier.glb", origin),
+          rig: SOLDIER,
         }),
       ),
     ),

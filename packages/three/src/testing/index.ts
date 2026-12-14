@@ -85,7 +85,6 @@ export const FIGURE_RIG: Rig = {
     rightFoot: "foot.r",
     rightToes: "toes.r",
   },
-  hidden: ["sword"],
   faces: "forward",
 };
 
@@ -157,10 +156,6 @@ export const figure = (options: FigureOptions): Object3D => {
       [`toes${letter}`, [across * 0.1, 0.02, 0.15]],
     ]);
   }
-
-  const sword = root.getObjectByName("wristr");
-
-  if (sword !== undefined) part(sword, "sword", [-0.7, 0.95, 0.1]);
 
   return root;
 };

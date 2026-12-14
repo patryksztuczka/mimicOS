@@ -63,7 +63,7 @@ describe("CharacterView", () => {
 
   it("says what to do when the character file does not load", async () => {
     renderView(() =>
-      Effect.fail(new CharacterModelLoadError({ asset: "/models/knight.glb", cause: "404" })),
+      Effect.fail(new CharacterModelLoadError({ asset: "/models/soldier.glb", cause: "404" })),
     );
 
     expect(await screen.findByRole("alert")).toHaveTextContent(/character did not load/);

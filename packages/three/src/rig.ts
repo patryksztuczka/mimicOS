@@ -22,6 +22,5 @@ export type Joint = (typeof JOINTS)[number];
 
 export interface Rig {
   readonly joints: Readonly<Record<Joint, string>>;
-  readonly hidden: ReadonlyArray<string>;
   readonly faces: "forward" | "back";
 }

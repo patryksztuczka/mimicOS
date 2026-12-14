@@ -22,13 +22,6 @@ const heading = (root: Object3D, from: string, to: string) => {
 };
 
 describe("castFigure", () => {
-  it("leaves out what the rig hides and keeps the joints", () => {
-    const cast = castFigure(figure({ limbsRestAlong: "y" }), FIGURE_RIG);
-
-    expect(cast.getObjectByName("sword")).toBeUndefined();
-    expect(cast.getObjectByName("wristr")).toBeDefined();
-  });
-
   it("turns a model that faces back, so that the figure faces forward before any pose", () => {
     const cast = castFigure(facingBack({ limbsRestAlong: "y" }), BACK_RIG);
 

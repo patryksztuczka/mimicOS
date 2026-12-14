@@ -184,7 +184,7 @@ describe("character", () => {
   it.effect("fails with the renderer's error when the model does not load", () =>
     Effect.gen(function* () {
       const registry = yield* registryWith(noCamera, () =>
-        Effect.fail(new CharacterModelLoadError({ asset: "/models/knight.glb", cause: "404" })),
+        Effect.fail(new CharacterModelLoadError({ asset: "/models/soldier.glb", cause: "404" })),
       );
 
       const error = yield* showOn(registry).pipe(Effect.flip);
