@@ -5,6 +5,14 @@ const skill = ".agents/skills/effect-best-practices/references";
 const clientStateMessage =
   "Client state lives in Effect atoms from @mimic-os/client-runtime (root ADR 0010), not React Query.";
 
+const poseSourceMessage =
+  "Only apps/web/src/runtime.ts chooses the Pose Source (Capture ADR 0001). Read poses from @mimic-os/client-runtime/capture.";
+
+const reactQueryImports = {
+  paths: [{ name: "@tanstack/react-query", message: clientStateMessage }],
+  patterns: [{ group: ["@tanstack/react-query/*"], message: clientStateMessage }],
+};
+
 const antiSlopRules = {
   "anti-slop/no-array-filter-map": "error",
   "anti-slop/no-chained-type-assertions": "error",
@@ -169,16 +177,30 @@ const lint = {
       },
     },
     {
+      files: ["packages/mediapipe/**"],
+      env: { browser: true },
+    },
+    {
       files: ["apps/**", "packages/**"],
       rules: {
         "no-restricted-imports": [
           "error",
           {
-            paths: [{ name: "@tanstack/react-query", message: clientStateMessage }],
-            patterns: [{ group: ["@tanstack/react-query/*"], message: clientStateMessage }],
+            paths: [
+              ...reactQueryImports.paths,
+              { name: "@mimic-os/mediapipe", message: poseSourceMessage },
+            ],
+            patterns: [
+              ...reactQueryImports.patterns,
+              { group: ["@mimic-os/mediapipe/*"], message: poseSourceMessage },
+            ],
           },
         ],
       },
+    },
+    {
+      files: ["apps/web/src/runtime.ts"],
+      rules: { "no-restricted-imports": ["error", reactQueryImports] },
     },
     {
       files: ["apps/api/**", "apps/cli/**", "apps/desktop/**", "apps/infra/**", "packages/**"],
