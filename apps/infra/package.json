@@ -17,7 +17,6 @@
     "@alchemy.run/sql": "catalog:",
     "@mimic-os/api": "workspace:*",
     "@mimic-os/auth": "workspace:*",
-    "@mimic-os/capability": "workspace:*",
     "alchemy": "catalog:",
     "effect": "catalog:"
   }

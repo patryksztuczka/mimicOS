@@ -1,6 +1,6 @@
 # better-auth is the authorization server for MCP clients
 
-**Status:** accepted, 2026-11-08.
+**Status:** superseded, 2026-12-14: MCP and the OAuth provider were cut when this project was set up from the template, and migration `0002_drop_oauth_provider.sql` drops the provider's tables. To bring them back, read the README's "Origin" section.
 
 An MCP client has no Session cookie. The MCP authorization spec expects OAuth 2.1: the client finds the authorization server through `/.well-known/oauth-protected-resource`, signs the User in through the browser, asks for Consent, and sends a bearer access token bound to the MCP endpoint. We already run better-auth (Identity ADR 0001), and its `mcp()` plugin turns that instance into the authorization server, with `jwt()` signing the tokens.
 

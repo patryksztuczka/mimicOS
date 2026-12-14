@@ -8,22 +8,17 @@ import { HttpMiddleware, HttpRouter, HttpServerRequest } from "effect/http";
 import type { SqlClient } from "effect/sql";
 
 import { HttpLayer } from "./http/http.layer.ts";
-import { McpLayer } from "./mcp/mcp.layer.ts";
 import { RpcLayer } from "./rpc/rpc.layer.ts";
 
-export const AppLayer = Layer.mergeAll(HttpLayer, RpcLayer, McpLayer).pipe(
+export const AppLayer = Layer.mergeAll(HttpLayer, RpcLayer).pipe(
   Layer.provide(TodosService.layer),
   Layer.provide(TodoRepositoryLayer),
 );
 
-export const isApiPath = (pathname: string) =>
-  pathname === "/api" || pathname.startsWith("/api/") || pathname.startsWith("/.well-known/");
+export const isApiPath = (pathname: string) => pathname === "/api" || pathname.startsWith("/api/");
 
 const isAuthPath = (pathname: string) =>
-  pathname === "/api/auth" ||
-  pathname.startsWith("/api/auth/") ||
-  pathname.startsWith("/.well-known/oauth-") ||
-  pathname.startsWith("/.well-known/openid-configuration");
+  pathname === "/api/auth" || pathname.startsWith("/api/auth/");
 
 const MailerLayer = Layer.unwrap(
   Effect.map(

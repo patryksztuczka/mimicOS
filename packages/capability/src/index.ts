@@ -33,12 +33,3 @@ export {
   type RpcHandlersLayer,
   type RpcOf,
 } from "./rpc.ts";
-
-export {
-  toToolkit,
-  toToolkitHandlers,
-  type ToolkitHandlersLayer,
-  type ToolkitOf,
-  type ToolOf,
-  type ToolsOf,
-} from "./toolkit.ts";

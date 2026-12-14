@@ -80,16 +80,4 @@ describe("redirectSignedIn", () => {
 
     expect(await screen.findByText("private todos")).toBeInTheDocument();
   });
-
-  it("shows Sign-in to a signed-in user when an MCP client asks them to sign in again", async () => {
-    const request = new URLSearchParams({
-      client_id: "client-123",
-      prompt: "login",
-      sig: "signature",
-    });
-
-    renderSignInAt(`/sign-in?${request.toString()}`);
-
-    expect(await screen.findByText("sign in page")).toBeInTheDocument();
-  });
 });

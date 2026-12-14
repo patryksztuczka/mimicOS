@@ -1,4 +1,4 @@
-import { defineContract, toHttpApiGroup, toRpcGroup, toToolkit } from "@mimic-os/capability";
+import { defineContract, toHttpApiGroup, toRpcGroup } from "@mimic-os/capability";
 import { Schema } from "effect";
 import { OpenApi } from "effect/http-api";
 
@@ -57,5 +57,3 @@ export class TodosHttpApi extends toHttpApiGroup("todos", TodosContracts)
   .annotateMerge(OpenApi.annotations({ title: "Todos" })) {}
 
 export class TodosRpcs extends toRpcGroup(TodosContracts).middleware(RpcAuthentication) {}
-
-export const TodosToolkit = toToolkit(TodosContracts);

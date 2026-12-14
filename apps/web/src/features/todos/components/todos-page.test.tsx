@@ -1,6 +1,6 @@
 import { RegistryProvider } from "@effect/atom-react";
 import { clientLayer } from "@mimic-os/client-runtime/atom-runtime";
-import { McpClientDirectory, SignInMethodsClient } from "@mimic-os/client-runtime/identity";
+import { SignInMethodsClient } from "@mimic-os/client-runtime/identity";
 import { TodosClient } from "@mimic-os/client-runtime/todos";
 import { Todo, TodoId } from "@mimic-os/domain/todos/todo";
 import { render, screen } from "@testing-library/react";
@@ -34,7 +34,6 @@ const todosInMemory = Layer.mergeAll(
     ),
   ),
   Layer.mock(SignInMethodsClient, {}),
-  Layer.mock(McpClientDirectory, {}),
 );
 
 describe("TodosPage", () => {

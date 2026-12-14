@@ -1,10 +1,7 @@
 import { ApiOrigin } from "@mimic-os/client-runtime/api-origin";
 import { clientLayer } from "@mimic-os/client-runtime/atom-runtime";
 import type { ClientLayer } from "@mimic-os/client-runtime/atom-runtime";
-import {
-  McpClientDirectoryHttpLayer,
-  SignInMethodsHttpClientLayer,
-} from "@mimic-os/client-runtime/identity";
+import { SignInMethodsHttpClientLayer } from "@mimic-os/client-runtime/identity";
 import { TodosHttpClientLayer, TodosRpcClientLayer } from "@mimic-os/client-runtime/todos";
 import { Layer } from "effect";
 import { FetchHttpClient } from "effect/http";
@@ -18,7 +15,6 @@ export const TODOS_TRANSPORT: TodosTransport =
 const WebClientLayer: ClientLayer = Layer.mergeAll(
   TODOS_TRANSPORT === "rpc" ? TodosRpcClientLayer : TodosHttpClientLayer,
   SignInMethodsHttpClientLayer,
-  McpClientDirectoryHttpLayer,
 ).pipe(
   Layer.provide(ApiOrigin.layer(globalThis.location.origin)),
   Layer.provide(FetchHttpClient.layer),

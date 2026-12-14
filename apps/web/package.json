@@ -10,7 +10,6 @@
     "test": "vp test"
   },
   "dependencies": {
-    "@better-auth/oauth-provider": "1.7.14",
     "@effect/atom-react": "catalog:",
     "@fontsource-variable/archivo": "5.3.0",
     "@fontsource-variable/jetbrains-mono": "5.3.0",

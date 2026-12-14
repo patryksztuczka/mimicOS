@@ -26,7 +26,7 @@ const serve = (sessionOf: typeof Auth.Service.sessionOf, logged: Array<LoggedErr
       HttpLayer.pipe(
         Layer.provide(Layer.mock(TodosService)({ list: () => Effect.succeed([]) })),
         Layer.provide(SocialSignIn.layer({ github: Option.none(), google: Option.none() })),
-        Layer.provide(Layer.mock(Auth)({ sessionOf, mcpResourceServer: Option.none() })),
+        Layer.provide(Layer.mock(Auth)({ sessionOf })),
         Layer.provide(HttpServer.layerServices),
         Layer.provide(Logger.layer([capture])),
       ),

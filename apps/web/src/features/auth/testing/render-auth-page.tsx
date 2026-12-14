@@ -1,16 +1,11 @@
 import { RegistryProvider } from "@effect/atom-react";
 import { clientLayer } from "@mimic-os/client-runtime/atom-runtime";
-import {
-  McpClientDirectory,
-  McpClientProfile,
-  SignInMethodsClient,
-} from "@mimic-os/client-runtime/identity";
-import type { McpClientDirectoryApi } from "@mimic-os/client-runtime/identity";
+import { SignInMethodsClient } from "@mimic-os/client-runtime/identity";
 import { TodosClient } from "@mimic-os/client-runtime/todos";
 import { SignInMethods } from "@mimic-os/domain/identity/sign-in-methods";
 import type { SocialProvider } from "@mimic-os/domain/identity/sign-in-methods";
 import { render } from "@testing-library/react";
-import { Effect, Layer, Option } from "effect";
+import { Effect, Layer } from "effect";
 import { Atom } from "effect/reactivity";
 import type { ReactElement } from "react";
 import { createMemoryRouter, RouterProvider } from "react-router";
@@ -30,20 +25,12 @@ export const fakeAuthGateway = (overrides: Partial<AuthGateway> = {}): AuthGatew
   sendVerificationEmail: ok,
   requestPasswordReset: ok,
   resetPassword: ok,
-  answerConsent: stay,
   followRedirect: () => undefined,
   ...overrides,
 });
 
-export const unnamedMcpClient: McpClientDirectoryApi["profileOf"] = (clientId) =>
-  Effect.succeed(new McpClientProfile({ clientId, name: Option.none() }));
-
-const clientsFor = (
-  providers: ReadonlyArray<SocialProvider>,
-  profileOf: McpClientDirectoryApi["profileOf"],
-) =>
+const clientsFor = (providers: ReadonlyArray<SocialProvider>) =>
   Layer.mergeAll(
-    Layer.succeed(McpClientDirectory, McpClientDirectory.of({ profileOf })),
     Layer.succeed(
       SignInMethodsClient,
       SignInMethodsClient.of({
@@ -61,7 +48,6 @@ export const renderAuthPage = (
     readonly path: string;
     readonly gateway?: AuthGateway;
     readonly providers?: ReadonlyArray<SocialProvider>;
-    readonly mcpClients?: McpClientDirectoryApi["profileOf"];
   },
 ) => {
   const router = createMemoryRouter(
@@ -74,12 +60,7 @@ export const renderAuthPage = (
 
   render(
     <RegistryProvider
-      initialValues={[
-        Atom.initialValue(
-          clientLayer,
-          clientsFor(options.providers ?? [], options.mcpClients ?? unnamedMcpClient),
-        ),
-      ]}
+      initialValues={[Atom.initialValue(clientLayer, clientsFor(options.providers ?? []))]}
     >
       <AuthGatewayProvider gateway={options.gateway ?? fakeAuthGateway()}>
         <RouterProvider router={router} />

@@ -7,8 +7,6 @@
   },
   "dependencies": {
     "@alchemy.run/better-auth": "catalog:",
-    "@better-auth/mcp": "1.7.14",
-    "@better-auth/oauth-provider": "1.7.14",
     "@mimic-os/core": "workspace:*",
     "@mimic-os/domain": "workspace:*",
     "alchemy": "catalog:",

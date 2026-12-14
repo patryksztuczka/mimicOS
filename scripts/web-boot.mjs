@@ -53,7 +53,7 @@ function serve(dist, unexpectedApiCalls) {
       return;
     }
 
-    if (pathname.startsWith("/api/") || pathname.startsWith("/.well-known/")) {
+    if (pathname.startsWith("/api/")) {
       unexpectedApiCalls.push(`${request.method ?? "GET"} ${pathname}`);
       response.writeHead(503).end();
 
