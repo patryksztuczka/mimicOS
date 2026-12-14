@@ -4,13 +4,13 @@ Find what you need by who you are.
 
 ## I use the product
 
-No user pages yet. The first feature adds its page under `user/`.
+- [Capture](user/capture.md): see the camera with your skeleton drawn over it, and what the frame rate, tracking time and skipped frames mean
 
 ## I run or deploy it
 
 The [README](../README.md) has the quickstart. The runbooks:
 
-- [Local development](operations/development.md): the dev stack, ports, environment variables, the desktop app
+- [Local development](operations/development.md): the dev stack, ports, environment variables, the desktop app, the pose model and a fake camera for capture
 - [Deploy](operations/deploy.md): Alchemy, the container and the database
 - [CI](operations/ci.md): the stages and what each one checks
 - [Pull request evidence](operations/pr-evidence.md): upload screenshots and recordings to R2 and paste them into a pull request
@@ -22,6 +22,7 @@ Start with [AGENTS.md](../AGENTS.md) for the commands, where code goes and the s
 Then the [Context Map](../CONTEXT-MAP.md): it names the bounded contexts, how they relate, and links each one's folder under `internals/`. Each folder holds the context's glossary (`GLOSSARY.md`), its decisions (`adr/`) and, once written, one file per module recording the decisions and traps the code does not show.
 
 - [System-wide ADRs](internals/system/adr): the monorepo, Effect, the container host and Postgres, SQL and tests, comments, migrations, the shared contract, packages, the desktop app, client state in Effect atoms
+- [Capture](internals/capture): its [glossary](internals/capture/GLOSSARY.md) and [ADRs](internals/capture/adr): the Pose Source port and the MediaPipe adapter package
 - [ADR template](internals/adr-template.md)
 
 How Effect code is written is in the [`effect-best-practices` skill](../.agents/skills/effect-best-practices/SKILL.md). Code carries no comments except `VENDOR:` notes about defects in software we do not own ([root ADR 0004](internals/system/adr/0004-keep-only-comments-about-other-peoples-defects.md)).
