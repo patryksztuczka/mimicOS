@@ -84,7 +84,10 @@ export const openView = (canvas: HTMLCanvasElement, figure: Object3D): Character
   const scene = new Scene();
   const camera = new PerspectiveCamera(FIELD_OF_VIEW_DEGREES, 1, NEAREST, FARTHEST);
 
-  figure.updateWorldMatrix(true, true);
+  // VENDOR: three.js measures a SkinnedMesh through its bind matrix, which only
+  // updateMatrixWorld refreshes. After updateWorldMatrix a mesh under a scaled or
+  // turned parent measures as if that parent were applied twice.
+  figure.updateMatrixWorld(true);
 
   const space = new Box3().setFromObject(figure);
   const ground = groundUnder(space);
